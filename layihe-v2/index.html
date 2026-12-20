@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xəzər sahilləri — tam layihə təklifi (v2)</title>
+<style>
+:root {
+  --bg:#050b12; --panel:#0c1823; --line:rgba(120,160,190,.16); --line-strong:rgba(120,170,205,.3);
+  --text:#e7f0f7; --muted:#93a9bb; --accent:#38bdf8;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0; padding:0 18px 64px;
+  background:
+    radial-gradient(1100px 520px at 78% -12%, rgba(56,189,248,.12), transparent 60%),
+    radial-gradient(900px 460px at 8% 4%, rgba(74,222,128,.07), transparent 55%), var(--bg);
+  color:var(--text); font:15px/1.65 "Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+a { color:var(--accent); }
+header.top {
+  position:sticky; top:0; z-index:5; display:flex; gap:14px; align-items:center; flex-wrap:wrap;
+  padding:12px 4px; margin:0 -18px 26px; padding-left:22px; padding-right:22px;
+  background:rgba(5,11,18,.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
+}
+header.top .brand { font-weight:700; letter-spacing:.01em; }
+header.top .brand span { color:var(--muted); font-weight:500; }
+header.top .spacer { flex:1; }
+.btn {
+  display:inline-block; padding:8px 14px; border-radius:10px; border:1px solid var(--line-strong);
+  background:rgba(56,189,248,.12); color:#dff3ff; font-weight:600; font-size:13px; text-decoration:none;
+}
+.btn:hover { background:rgba(56,189,248,.2); text-decoration:none; }
+.btn.ghost { background:transparent; color:var(--muted); }
+main { max-width:960px; margin:0 auto; }
+.doc-title { font-size:30px; line-height:1.22; margin:0 0 8px; letter-spacing:-.01em; }
+.doc-sub { color:var(--muted); font-size:16px; margin:0 0 26px; }
+h2 {
+  font-size:21px; margin:38px 0 12px; padding-top:14px; border-top:1px solid var(--line);
+  scroll-margin-top:80px;
+}
+h2:first-of-type { border-top:0; padding-top:0; }
+h3 { font-size:16px; margin:24px 0 8px; color:#cfe8f7; }
+p { margin:0 0 12px; }
+p.bullet { padding-left:20px; position:relative; margin-bottom:8px; }
+p.bullet::before { content:"—"; position:absolute; left:2px; color:var(--accent); }
+ol.sources { padding-left:26px; }
+ol.sources li { margin-bottom:8px; color:#cbdae6; }
+.tw { overflow-x:auto; margin:14px 0 20px; border:1px solid var(--line); border-radius:12px; }
+table { border-collapse:collapse; width:100%; font-size:13.5px; }
+th, td { padding:9px 11px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line); }
+th { background:rgba(56,189,248,.1); font-weight:600; color:#dff3ff; }
+tr:last-child td { border-bottom:0; }
+footer { max-width:960px; margin:44px auto 0; color:var(--muted); font-size:13px; border-top:1px solid var(--line); padding-top:16px; }
+@media (max-width:640px) { .doc-title { font-size:23px; } h2 { font-size:18px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Xəzər sahilləri <span>· tam layihə təklifi v2</span></div>
+  <div class="spacer"></div>
+  <a class="btn" href="layihe-v2.docx" download>DOCX yüklə</a>
+  <a class="btn ghost" href="../xezer/">Xəzər monitorinq ↗</a>
+  <a class="btn ghost" href="../">Əsas sayt</a>
+</header>
+<main>
+<h1 class="doc-title">Xəzər dənizinin səviyyə dəyişməsi şəraitində Azərbaycan sahillərinin müşahidəsi və adaptiv idarə olunması</h1>
+<p class="doc-sub">Su səviyyəsi sahil xətti yaşayış və sulaq ekosistemlər üçün sübuta əsaslanan qərar sistemi</p>
+<p>Tam layihə təklifi</p>
+<p>Müddət: 24 ay, 2027-ci ilin martından planlaşdırılır</p>
+<p>Müraciətçi: Bakı Dövlət Universiteti, Coğrafi ekologiya kafedrası</p>
+<p>Layihə rəhbərləri: Şahnaz Amanova və Türkan Məmişova</p>
+<p>Əhatə: Azərbaycan Xəzər sahili üzrə ümumi skrininq və iki pilot sahədə ətraflı tədqiqat</p>
+<p>Versiya: v2. İlkin sənədə 8-ci bölmə (açılan dib sahələri), əlaqəli cədvəl sətirləri və yeni mənbələr əlavə edilib.</p>
+<p>Status: Qrant və tərəfdaş müzakirəsi üçün təklif. Tərəfdaşlıq və məlumat razılaşmaları ayrıca təsdiqlənməlidir.</p>
+<h2>Layihənin qısa xülasəsi</h2>
+<p>Xəzər dənizinin səviyyəsi son onilliklərdə enib. Bu dəyişmə sahil xəttinə, limanlara çıxışa, dayaz sulaq ərazilərə, qrunt sularına və sahil icmalarına təsir edir. Xəzər okeanla birbaşa əlaqəsi olmayan qapalı hövzədir; buna görə onun səviyyəsini ümumi okean səviyyəsinin qalxması ilə proqnozlaşdırmaq olmaz. Əsas amillər çay axını, dəniz səthinə düşən yağıntı, buxarlanma və insan istifadəsidir [1, 3, 5].</p>
+<p>Layihə Azərbaycan sahili üzrə ilkin həssaslıq xəritəsi hazırlayacaq. Daha sonra iki fərqli pilot sahədə təsirləri detallı yoxlayacaq: bir şəhər və infrastruktur sahəsi, bir sulaq və ekoloji sahə. İlkin namizədlər Bakı–Sumqayıt sahil dəhlizi və Qızılağac sulaq ərazisidir. Yekun seçim 1–4-cü aylarda məlumat əlçatanlığı, sahə işinə giriş, ekoloji dəyər və risk meyarları ilə təsdiqlənəcək.</p>
+<p>Layihə peyk və stansiya müşahidələrini, sahə ölçmələrini, səviyyə ssenarilərini, yaşayış və ekosistem təsirlərini bir qərar çərçivəsində birləşdirəcək. Hər pilot üçün tədbir variantları, onları başlamaq üçün izlənəcək göstəricilər və növbəti addıma keçid şərtləri hazırlanacaq. Yekun məhsullara xəritələr və interaktiv atlas, metodika, sahilyanı idarəetmə təlimatı, siyasət arayışı və elmi məqaləyə göndəriləcək əlyazma daxildir.</p>
+<h2>Layihənin pasportu</h2>
+<div class="tw"><table><tr><th>Göstərici</th><th>Layihə üzrə məlumat</th></tr><tr><td>Mövzu</td><td>Xəzər dənizinin səviyyə enməsi və mümkün geri qalxmasının Azərbaycan sahillərinə təsiri</td></tr><tr><td>Müddət</td><td>24 ay, 2027-ci ilin martından planlaşdırılır</td></tr><tr><td>Coğrafiya</td><td>Azərbaycan sahili üzrə ümumi skrininq; iki pilot sahədə detallı tədqiqat</td></tr><tr><td>Əsas istiqamətlər</td><td>Peyk və stansiya müşahidələri; sahil və ekosistem dəyişməsi; yaşayış və infrastruktur riski; adaptasiya variantları</td></tr><tr><td>Əsas son məhsullar</td><td>Açıq metodika, risk xəritələri, ssenari atlası, adaptasiya yolları, siyasət arayışı və elmi məqalə</td></tr></table></div>
+<h2 id="b1">1 Problem və elmi əsaslandırma</h2>
+<p>Xəzərdə səviyyə dəyişməsi sahil xəttinin yerini, sulaq sahələrin su ilə əlaqəsini, liman və yanaşma kanallarının dərinliyini, eləcə də sahil akviferləri ilə dəniz arasındakı əlaqəni dəyişir. Təsirlər ərazidən asılıdır. Alçaq və maililiyi zəif sahillərdə şaquli səviyyə dəyişməsi böyük üfüqi sahə dəyişikliyi yarada bilər. Qayalı və ya bərkidilmiş sahillərdə nəticə fərqlənə bilər.</p>
+<p>Mövcud layihə qaralaması tarixi, peyk və topoqrafik məlumatları birləşdirməyi, sahil həssaslığı xəritələri və adaptasiya variantları hazırlamağı təklif edir. Bu layihə həmin yanaşmanı iki istiqamətdə gücləndirir. Birincisi, səviyyə enməsi ilə mümkün geri qalxmanı birlikdə qiymətləndirir. İkincisi, sahil xəttinin yerdəyişməsini yaşayış, liman, sulaq sahə və qrunt suyu göstəriciləri ilə əlaqələndirir. Bu dərinləşdirmənin üçüncü istiqaməti səviyyə enməsi ilə açılan dib sahələrinin idarə olunmasıdır (8-ci bölmə).</p>
+<p>Beynəlxalq araşdırmalarda 2100-cü il üçün Xəzər proqnozları əhəmiyyətli dərəcədə fərqlənir. Samant və Prange 15 CMIP6 modelinə əsaslanan qiymətləndirmədə SSP2-4.5 ssenarisi üçün təxminən 8 m enmə və 2–15 m model aralığı, SSP5-8.5 üçün təxminən 14 m enmə və 11–21 m aralığı bildirir [1]. Dünya Bankının Aktau limanı hesabatı başqa zaman üfüqü və fərziyyələrlə 2050-ci ilədək təxminən 2 m-ə qədər əlavə enmə ehtimalını nəzərdən keçirir [3]. Bu qiymətlər bir “dəqiq proqnoz” kimi qarışdırılmayacaq. Hər nəticə öz zaman dövrü, şaquli datumı və qeyri-müəyyənliyi ilə təqdim ediləcək.</p>
+<p>Azərbaycanın 2024-cü il Milli Adaptasiya Planı 1995-ci ildən 2024-cü ilin iyulunadək səviyyə fərqini təxminən 2,27 m, 1977–1995-ci illərdəki qalxma mərhələsini isə təxminən 2,5 m kimi göstərir [6]. Buna görə layihə geri qalxma və lokal yüksək su ssenarisini də sınaqdan keçirəcək. +1 m qiyməti gələcək üçün təsdiqlənmiş proqnoz deyil, dayanıqlılığı yoxlamaq üçün stress-testdir.</p>
+<h2 id="b2">2 Məqsəd və vəzifələr</h2>
+<p>Ümumi məqsəd Xəzər dənizinin səviyyə enməsi və geri qalxmasının Azərbaycan sahillərində məskunlaşmaya, infrastruktura və ekosistemlərə təsirini müşahidə və sahə məlumatları ilə qiymətləndirmək, sonra pilot sahələr üçün qeyri-müəyyənliyi nəzərə alan adaptasiya tədbirləri hazırlamaqdır.</p>
+<p>Vəzifələr</p>
+<p class="bullet">1993–2026-cı illər üçün peyk altimetriyası və rəsmi stansiya qeydlərini, 1984–2026-cı illər üçün uyğun peyk təsvirlərini və topoqrafik məlumatları vahid, metadatalı GIS bazasında birləşdirmək.</p>
+<p class="bullet">Azərbaycan sahilini ilkin risk skrininqindən keçirmək və pilot sahələri şəffaf meyarlarla seçmək.</p>
+<p class="bullet">Səviyyə dəyişməsinə görə sahil xətti, quruda açılan sahə, liman və nəqliyyat infrastrukturu, sulaq ərazi əlaqəliliyi və yaşayış məntəqələrinin təsirini qiymətləndirmək.</p>
+<p class="bullet">Seçilmiş sahələrdə peyk və yüksəklik məlumatlarını sahə ölçmələri ilə yoxlamaq; qrunt suyu və duzluluq üçün ilkin göstəricilər toplamaq.</p>
+<p class="bullet">Sahil mühafizəsi, təbiətəsaslı tədbirlər, istifadə qaydaları, infrastrukturun uyğunlaşdırılması və uyğun sahələrdə mərhələli geri çəkilmə variantlarını müqayisə etmək.</p>
+<p class="bullet">Səviyyə enməsi ilə açılan dib sahələrini xəritələmək, şoranlıq, toz və mümkün çirklənmə riskini ölçmək, həmçinin onların idarə olunması üçün zona əsaslı qərar xəritəsi hazırlamaq.</p>
+<p class="bullet">Qərar qəbul edənlər, yerli icmalar və tədqiqatçılar üçün yoxlana bilən xəritələr, metodika və qərar təlimatı hazırlamaq.</p>
+<h2 id="b3">3 Tədqiqat sualları</h2>
+<p class="bullet">1993–2026-cı illərdə Xəzər səviyyəsi və Azərbaycan sahil xəttinin dəyişməsi hansı məkan fərqlərini göstərir?</p>
+<p class="bullet">Hansı sahillərdə səviyyə enməsi torpağın açılması, sulaq ərazi əlaqəsinin itməsi, limana çıxışın dayazlaşması və ya qrunt suyu duzluluğunun dəyişməsi ilə daha çox əlaqəlidir?</p>
+<p class="bullet">2030-cu, 2050-ci və əsrin sonu ssenarilərində hansı ərazilər və aktivlər daha həssasdır, nəticələrin qeyri-müəyyənliyi nə qədərdir?</p>
+<p class="bullet">Səviyyə enməsi ilə açılan dib sahələri hansı toz, şoranlıq və ekoloji riski yaradır və hansı sahədə hansı tədbir uyğundur?</p>
+<p class="bullet">Hansı tədbir hansı sahədə, hansı müşahidə göstəricisi dəyişəndə başlanmalıdır?</p>
+<h2 id="b4">4 Elmi yenilik və fərqləndirici töhfə</h2>
+<p>Layihə “dünyada ilk” iddiası vermir. Xəzər üzrə proqnozlar, ekosistem həssaslığı və liman uyğunlaşdırılması artıq araşdırılıb [1, 3, 4]. Fərqləndirici töhfə Azərbaycan sahilində ölçmə ilə qərar arasında əlaqə yaratmaqdır:</p>
+<p class="bullet">Enmə və geri qalxma ssenarilərini eyni metodla xəritələmək; okean səviyyəsinin qalxması üçün hazırlanmış alətləri Xəzərə olduğu kimi köçürməmək.</p>
+<p class="bullet">Altimetriya, peyk təsvirləri, yüksəklik və batimetriya, yerüstü yoxlama və ekoloji müşahidələri birləşdirmək.</p>
+<p class="bullet">Səviyyə dəyişməsinin yaratdığı sahil xətti yerdəyişməsini dalğa və çöküntü proseslərinin yaratdığı eroziyadan ayırmaq.</p>
+<p class="bullet">Yaşayış və infrastruktur təsirlərini sulaq ərazi əlaqəsi, suyun qalma müddəti və qurumuş dibin mümkün toz riski ilə birlikdə qiymətləndirmək.</p>
+<p class="bullet">Açılan dib sahələrini ayrıca idarəetmə obyekti kimi qiymətləndirmək və “Xəzər Açılan Sahillər Atlası” ilə zona əsaslı qərar təqdim etmək.</p>
+<p class="bullet">Hər pilot sahədə “indiki tədbir, izlənəcək göstərici, növbəti addıma keçid şərti” formatında adaptasiya yolu hazırlamaq.</p>
+<h2 id="b5">5 Tədqiqat sahəsi və pilot seçimi</h2>
+<p>Azərbaycanın Xəzər sahili üzrə ümumi skrininq aparılacaq. Ətraflı tədqiqat üçün iki fərqli sahə seçiləcək: bir şəhər və infrastruktur sahəsi, bir sulaq və ekoloji sahə. Namizədlər Bakı–Sumqayıt sahil dəhlizi, Qızılağac sulaq ərazisi, Samur–Dəvəçi sulaq zonası və məlumat əldə olunarsa Ələt limanıdır. Bu siyahı ilkin təklifdir. Yekun seçim tərəfdaş razılığı və məlumat auditi ilə təsdiqlənəcək. Hər iki pilotda açılan dib sahəsi ayrıca alt-sahə kimi işarələnəcək və 8-ci bölmədəki modul üzrə yoxlanacaq.</p>
+<div class="tw"><table><tr><th>Seçim meyarı</th><th>Yoxlanacaq məlumat</th><th>Sahə seçiminə təsiri</th></tr><tr><td>Fiziki həssaslıq</td><td>Yüksəklik, maillik, batimetriya, sahil tipi</td><td>Səviyyə dəyişməsindən yaranan sahə dəyişməsini müəyyən etmək</td></tr><tr><td>İnsan və aktivlər</td><td>Binalar, yollar, liman, ictimai xidmət, torpaq istifadəsi</td><td>Sosial və infrastruktur təsirini hesablamaq</td></tr><tr><td>Ekoloji dəyər</td><td>Sulaq ərazi, qorunan sahə, yaşayış mühiti</td><td>Ekoloji əlaqə və su qalma müddətini ölçmək</td></tr><tr><td>Məlumat və icazə</td><td>Rəsmi ölçmələr, batimetriya, sahə işinə giriş</td><td>Modeli yoxlamaq imkanını qiymətləndirmək</td></tr><tr><td>Qərar üçün əhəmiyyət</td><td>Şəhər planı, liman işi, yerli problem</td><td>Nəticələrin istifadəyə çevrilməsini təmin etmək</td></tr></table></div>
+<h2 id="b6">6 Metodologiya və model sistemi</h2>
+<p>Uzunmüddətli su səviyyəsi su balansı və iqlim modelləri ilə qiymətləndiriləcək. Su xəttinin mövqeyi və aktivlərin məruz qalması GIS və məsafədən zondlama ilə hesablanacaq. Dalğa, axın və çöküntü prosesləri yalnız batimetriya və uyğun giriş məlumatı olan pilot sahələrdə fiziki model ilə araşdırılacaq.</p>
+<div class="tw"><table><tr><th>Model hissəsi</th><th>Məlumat və metod</th><th>Tətbiq</th></tr><tr><td>Müşahidə səviyyəsi</td><td>DAHITI, G-REALM, Hydroweb və rəsmi ölçmələr; zaman sırası və keyfiyyət yoxlaması</td><td>1993–2026 müşahidəsi, mövsüm və məkan fərqləri</td></tr><tr><td>Su balansı və ssenari</td><td>CMIP6 temperatur, yağıntı, buxarlanma, çay axını; model ansamblı</td><td>2030-cu, 2050-ci və əsrin sonu üçün orta və kənar qiymətləndirmə</td></tr><tr><td>Sahil dəyişməsi</td><td>Landsat və Sentinel təsvirləri, su xəttinin təsnifatı, DSAS statistikası</td><td>Sahil yerdəyişməsi, dəyişmə sürəti və ölçmə xətası</td></tr><tr><td>Məruz qalma</td><td>DEM, batimetriya, bina, yol, liman, qorunan ərazi; GIS əlaqələndirməsi</td><td>Hər ssenaridə ərazi və aktivlərə təsir</td></tr><tr><td>Hidrodinamika və morfologiya</td><td>TELEMAC-3D və ya Delft3D-FM; XBeach yalnız dalğa və fırtına prosesi tələb edən sahədə</td><td>Seçilmiş liman və sahil sahəsi; bütün hövzəyə tətbiq edilmir</td></tr><tr><td>Qrunt suyu və duzluluq</td><td>Quyu/pyezometr dərinliyi, su və torpaq nümunələri; məlumat olarsa MODFLOW/SEAWAT</td><td>Ölçmə və kalibrləmə mümkün olan pilot</td></tr><tr><td>Ekosistem</td><td>Mövsümi su sahəsi, suyun qalma müddəti, əlaqəlilik; sahə yoxlaması</td><td>Sulaq ərazi və yaşayış mühitinin dəyişməsi</td></tr></table></div>
+<p>2026-cı il araşdırması Xəzər üçün 1993–2025-ci illəri əhatə edən məkan üzrə paylanmış altimetriya məhsulu hazırlayıb. Müəlliflər qlobal okean üçün nəzərdə tutulan bəzi düzəlişlərin Xəzərdə mövsümi dəyişməni zəif göstərə biləcəyini qeyd edirlər [5]. Layihə bu məhsulu DAHITI, G-REALM, Hydroweb və Azərbaycan sahilindəki stansiya qeydləri ilə müqayisə edəcək; mövcud məhsulu əsaslandırma olmadan təkrar qurmayacaq.</p>
+<h3>Keyfiyyətə nəzarət</h3>
+<p class="bullet">Bütün yüksəklik, batimetriya və su səviyyəsi məlumatları vahid rəsmi şaquli datumda göstəriləcək. Mənbə datumı və çevirmə metadatada qeyd olunacaq.</p>
+<p class="bullet">Copernicus DEM kimi açıq rəqəmsal yüksəklik modeli ilkin skrininq üçün istifadə edilə bilər. Dəqiq sahil xəritəsi üçün yüksək ayırdetməli DEM, batimetriya və GNSS/RTK sahə yoxlaması tələb olunur.</p>
+<p class="bullet">Sahil xəttinin dəyişməsi yalnız su səviyyəsinin enməsi ilə izah edilməyəcək. Mövsüm, təsvir vaxtı, dalğa və çöküntü proseslərinin təsiri ayrıca nəzərə alınacaq.</p>
+<p class="bullet">Hər ssenaridə mərkəzi qiymətlə yanaşı məlumat və model qeyri-müəyyənliyi göstəriləcək.</p>
+<p class="bullet">Sahə ölçmələri modelin kalibrlənməsi və müstəqil yoxlanması üçün ayrı istifadə olunacaq.</p>
+<h2 id="b7">7 Ssenarilər və ölçüləcək göstəricilər</h2>
+<p>Ssenarilər yenilənmiş rəsmi ölçmələrə əsaslanan başlanğıc səviyyəsi ilə müqayisə ediləcək və şaquli datum açıq yazılacaq. İlkin layihədəki −0,5 m, −1,5 m və +1,0 m səviyyələri yerli stress-test kimi saxlanıla bilər. Onlar CMIP6 və Dünya Bankının zaman üfüqü və qeyri-müəyyənlik aralığı ilə genişləndiriləcək [1, 3, 5]. Açılan dib sahələri üçün göstəricilər 8.5-ci bölmədə verilib.</p>
+<div class="tw"><table><tr><th>Göstərici</th><th>Qiymətləndirmə üsulu</th><th>Hesabatda göstəriləcək</th></tr><tr><td>Su səviyyəsi</td><td>Altimetriya və stansiya sırası; trend və ssenari aralığı</td><td>Başlanğıc sıra, mövsümi fərq və qeyri-müəyyənlik</td></tr><tr><td>Sahil xəttinin dəyişməsi</td><td>Tarixli su sərhədi, DSAS, sahə yoxlaması</td><td>Dəyişmə sürəti və etibar aralığı</td></tr><tr><td>Quruda açılan sahə</td><td>DEM/batimetriya və səviyyə ssenarisi</td><td>Hər ssenaridə dəyişən sahə</td></tr><tr><td>Sulaq ərazi əlaqəsi</td><td>Suyun müşahidə tezliyi, mövsümi sahə və əlaqə xəritəsi</td><td>Əlaqəsi kəsilmə riski olan sahələr</td></tr><tr><td>Əhali və infrastruktur</td><td>Binalar, yollar, sosial obyektlər və liman</td><td>Ssenari üzrə təsirə düşən say, uzunluq və sahə</td></tr><tr><td>Qrunt suyu və duzluluq</td><td>Pyezometr, quyu səviyyəsi, su və torpaq laboratoriyası</td><td>Başlanğıc göstərici və sahələrarası fərq</td></tr><tr><td>Sosial istifadə</td><td>Razılıqla müsahibə və müzakirə</td><td>İstifadə, həssaslıq və tədbir təklifləri</td></tr></table></div>
+<h2 id="b8">8 Yeni açılan dib sahələrinin idarə olunması</h2>
+<p>Səviyyə enməsi dəniz dibinin bir hissəsini quruya çevirir. Açılan sahələr avtomatik olaraq tikinti, sənaye və ya kənd təsərrüfatı üçün yararlı sayıla bilməz. Onların səthi tez dəyişir, duzlaşma və toz riski yüksək ola bilər, hüquqi statusu və ekoloji dəyəri isə ayrıca yoxlama tələb edir. Bu bölmə 6–7-ci bölmələrdəki metod və ssenari çərçivəsini dəyişmədən açılan sahələri ayrıca idarəetmə obyekti kimi layihəyə əlavə edir.</p>
+<h3>8.1 Problemin izahı</h3>
+<p>Yeni açılan sahə “boş torpaq” deyil. Dəniz suyu ilə doymuş çöküntülər quruduqca duzlar səthə çıxır, qabıq və ya boş, küləklə sovrulan qum-gil yatağı yaranır. Belə səthdə tikinti üçün daşıyıcılıq, əkin üçün isə şoranlıq və su rejimi əvvəlcədən bilinmir.</p>
+<p>Şoranlıq təkcə səthdə qalmır. Sahil akviferlərində duzlu suyun daxil olması Cənubi Xəzər sahilində bir neçə üsulla qeydə alınıb [24]; səviyyə dəyişdikcə şirin-duzlu su sərhədi də yerini dəyişir. Buna görə açılan sahənin altındakı qrunt suyunun səviyyəsi və duzluluğu tədbirin seçimini birbaşa müəyyən edir.</p>
+<p>Toz riski səthin vəziyyətindən asılıdır. Salton dənizi hövzəsində aparılan ölçmələr göstərir ki, qabığın tipi, boş və eroziyaya açıq qumun olması, torpaq nəmliyi və qabıq örtüyü toz emissiyasına əhəmiyyətli təsir edir [23]; eyni hövzədə emissiya məkanca da güclü dəyişir [22]. Yəni səthi pozan hər fəaliyyət (nəqliyyat, tikinti, qazıntı) tozu artıra bilər.</p>
+<p>Toz fırtınaları beynəlxalq gündəmdə də yer alır: UNEP-in 2024-cü il tarixli “Combating sand and dust storms” qərarı toz mənbələri ilə işi üzv dövlətlərin diqqətinə çatdırır [30].</p>
+<p>Beynəlxalq təcrübədə qurumuş göl dibində tozun azaldılması ayrıca proqramın predmetidir: Kaliforniyada Salton dənizi proqramı habitat və tozun azaldılması layihələrini birlikdə aparır [17].</p>
+<p>Mümkün çirklənmə də nəzərə alınmalıdır. Sahil zolağında neft-qaz obyektləri, liman və sənaye sahələri olduğu üçün açılan çöküntülərdə karbohidrogen və ağır metalların olub-olmaması fərziyyə ilə deyil, ölçmə ilə müəyyən edilir. Layihə bu yoxlamanı ilkin mərhələdə aparır və nəticəni tədbir seçiminə daxil edir.</p>
+<p>Açılan dayaz sahələr ekoloji baxımdan dəyərli ola bilər: quruyan zolaqlar quşların yemlənmə və yuvalama sahəsinə, duza davamlı bitki örtüyünə çevrilə bilər. Buna görə “istifadə” qərarı ekoloji qiymətləndirmədən sonra verilir; bəzi sahələrdə ən düzgün qərar qoruma və yalnız müşahidədir.</p>
+<p>Nəhayət, yeni açılan sahənin mülkiyyət və hüquqi statusu, icazə rejimi və məsul qurum aydın olmaya bilər. Bu məsələ 1–4-cü aylarda tərəfdaşlarla dəqiqləşdirilməli və qərar xəritəsində ayrıca qeyd olunmalıdır.</p>
+<h3>8.2 Tədqiqat üsulları</h3>
+<p>Üsullar layihənin mövcud iş paketlərinə bağlanır; bu modul üçün ayrıca iş paketi yaradılmır.</p>
+<p class="bullet">İP2 (3–9-cu aylar): Landsat və Sentinel təsvirlərinin su xətti sırası 1984–2026-cı illər üçün çıxarılır, açılan sahələr poliqon kimi rəqəmsallaşdırılır, DEM və batimetriya ilə kəsişdirilir. Hər poliqona sahə, forma, dənizlə əlaqə və yaşayış məntəqəsinə məsafə göstəriciləri verilir.</p>
+<p class="bullet">İP2: dəyişmə aşkarlanması eyni datumda və eyni təsvir seçimi qaydası ilə aparılır; duz qabığı, boş qum, lil və bitki örtüyü sinifləri ayrıca kodlanır.</p>
+<p class="bullet">İP3 (6–14-cü aylar): sahə nöqtələri səth tipinə görə təbəqələşdirilir. Hər təbəqədə torpaq teksturası, şoranlıq (EC), səth kobudluğu və nəmlik ölçülür; təbəqələşdirmə nəticənin təmsilçiliyini artırır.</p>
+<p class="bullet">İP3: mümkün neft çirklənməsi və ağır metallar üçün sahədə ilkin skrininq (məsələn, XRF) və akkreditə olunmuş laboratoriyada təsdiqləmə aparılır; hər nümunə üçün zəncirvari sənədləşmə saxlanılır.</p>
+<p class="bullet">İP3: qrunt suyunun səviyyəsi və duzluluğu dayaz pyezometrlərlə izlənir; nəticə akviferin dənizlə əlaqəsi ilə birlikdə şərh olunur [24].</p>
+<p class="bullet">İP3: səth toz potensialı ölçülür (mümkün olduqda daşınan külək tuneli, olmadıqda çöküntü tələləri və meteoroloji stansiya məlumatı). Ölçmə mövsümü küləyin güclü olduğu dövrü əhatə edir [22, 23].</p>
+<p class="bullet">İP4 (12–20-ci aylar): hər sahə üçün uyğunluq matrisi doldurulur, tədbir variantları müqayisə edilir və seçilmiş variant üçün pilot sınaq protokolu yazılır.</p>
+<p class="bullet">Keyfiyyətə nəzarət: kor nümunələr, təkrar ölçmələr, aşkarlama həddi, laboratoriya akkreditasiyası və ölçmə qeyri-müəyyənliyi bütün nəticələrdə göstərilir. Çirklənmə aşkar olunarsa, həmin sahədə tədbir dayandırılır və məsul quruma məlumat verilir.</p>
+<p>İki pilot sahə bu modul üçün də əsasdır: Bakı–Sumqayıt (şəhər və sənaye təsiri) və Qızılağac (suluq və ekologiya). Hər pilotda açılan dib sahəsi ayrıca alt-sahə kimi işarələnir ki, nəticələr müqayisə oluna bilsin.</p>
+<h3>8.3 Tədbir variantları</h3>
+<p>Tədbir əvvəlcədən seçilmir. Əvvəlcə sahənin uyğunluğu yoxlanılır, sonra variantlar müqayisə edilir. Eyni tədbiri bütün ərazilərə tətbiq etmək qəbul edilmir.</p>
+<p class="bullet">Səthin küləyə davamlı kobudlaşdırılması: çınqıl və ya yerli materialla örtük, mikrorelyef, qabığın qorunması və nəqliyyatın məhdudlaşdırılması. Əsas səbəb: qabıq, boş qum və nəmlik toz emissiyasını təyin edən amillərdir [23], ona görə örtük və giriş nəzarəti birlikdə planlaşdırılır.</p>
+<p class="bullet">Fiziki külək maneələri: çoxsıralı HDPE maneələr küləyin sürətini və qum axınını azaldır (külək tuneli tədqiqatı) [26]. Sıra sayı, hündürlük və istiqamət sahənin külək rejiminə görə seçilir; texniki xidmət tələb olunur.</p>
+<p class="bullet">Yerli və duza davamlı bitkilərlə sınaq: şoran torpaqların bitki ilə bərpası mümkündür, lakin növ seçimi torpaq və su rejimindən asılıdır [27]. Xəzər sahili üçün uyğunluq sınaq sahələrində yoxlanılır: cücərmə, yaşama faizi, örtük və duz balansı izlənir.</p>
+<p class="bullet">Sulaq ərazi bərpası: yalnız hidroloji şərait və ekoloji əsaslandırma olduqda, suyun mövcudluğu və keyfiyyəti yoxlanıldıqdan sonra baxılır.</p>
+<p class="bullet">Aral təcrübəsi: qurumuş dibdə saxaul plantasiyaları 2009–2019-cu illərdə salınıb, lakin yaşama faizi sahələr üzrə fərqlənir [25]; bərpanın fayda və xərci də ayrıca qiymətləndirilib [29]. Bu, istiqamətin mümkünlüyünü göstərir, amma Azərbaycan sahili üçün hazır həll sayılmır.</p>
+<p class="bullet">İstisna: manqrov. Manqrovlar əsasən tropik və subtropik qurşaqda yayılır, arealının sərhədlərində isə aşağı temperatur və şaxta ilə məhdudlaşır [28]. Buna görə manqrov Xəzər sahili üçün uyğunluğu sübut olunmadan tədbir kimi təklif edilmir.</p>
+<p class="bullet">Saxaul da yalnız sınaq variantı kimi saxlanılır. Genişmiqyaslı əkin yalnız yerli sınaq nəticələri müsbət olduqda müzakirə olunur.</p>
+<p>Hər sahə üçün uyğunluq matrisi aşağıdakı kimidir:</p>
+<div class="tw"><table><tr><th>Tədbir</th><th>Uyğun olduğu şərt</th><th>Əvvəlcədən yoxlanmalı</th></tr><tr><td>Səth örtüyü və kobudlaşdırma</td><td>Qabıq pozulub, boş qum var, sahəyə giriş nəzarət olunur</td><td>Toz potensialı, materialın mövcudluğu, ekoloji təsir</td></tr><tr><td>Fiziki külək maneələri</td><td>Güclü külək, açıq səth, infrastruktur yaxındır</td><td>Külək rejimi, maneənin dayanıqlığı, texniki xidmət</td></tr><tr><td>Bitki sınağı</td><td>Şoranlıq ölçülüb, su rejimi uyğundur, növ seçimi mövcuddur</td><td>Torpaq teksturası, EC, növlərin yerli uyğunluğu</td></tr><tr><td>Sulaq bərpası</td><td>Su mövcuddur, hidroloji əlaqə bərpa oluna bilər</td><td>Su balansı, keyfiyyət, ekoloji əsaslandırma</td></tr><tr><td>Yalnız müşahidə və qoruma</td><td>Ekoloji dəyər yüksəkdir və ya çirklənmə riski var</td><td>Ekoloji qiymətləndirmə, çirklənmə skrininqi</td></tr></table></div>
+<h3>8.4 Qərar xəritəsi: “Xəzər Açılan Sahillər Atlası”</h3>
+<p>Layihənin nəticəsi kimi ayrıca atlas təklif olunur. Hər açılan sahə poliqonu dörd zonadan birinə aid edilir; qərarın meyarı, məlumat mənbəyi və tarixi göstərilir. Atlas Azərbaycan və ingilis dillərində, GIS qatları və izahlı PDF kimi hazırlanır və 12-ci bölmədəki nəticələrə daxil edilir. Atlasın meyarları Azərbaycanın 2024-cü il Milli Adaptasiya Planı [6] və Tehran Konvensiyasının [21] yanaşması ilə uyğunlaşdırılır.</p>
+<div class="tw"><table><tr><th>Zona</th><th>Meyar</th><th>İcazə verilən fəaliyyət</th></tr><tr><td>Qoruma</td><td>Yüksək ekoloji dəyər, qorunan ərazi və ya yuvalama sahəsi; çirklənmə aşkar olunmayıb</td><td>Müşahidə və elmi tədqiqat; tikinti, qazıntı və torpaq işləri yoxdur</td></tr><tr><td>Tozun azaldılması</td><td>Yüksək toz potensialı; yaşayış məntəqəsi və yol yaxınlığı</td><td>Səth örtüyü, maneələr, bitki sınağı; nəzarətli giriş</td></tr><tr><td>Əlavə tədqiqat</td><td>Məlumat boşluğu, çirklənmə şübhəsi, qrunt suyu rejimi bilinmir</td><td>Yalnız ölçmə və nümunə götürmə; istifadə qadağandır</td></tr><tr><td>Məhdud istifadə</td><td>Risk aşağıdır, mülkiyyət və icazə aydındır</td><td>Şərti istifadə: icazə, monitorinq və texniki tələblər</td></tr></table></div>
+<p>Zonanın təyin edilməsində aşağıdakı qərar qaydaları tətbiq olunur:</p>
+<p class="bullet">Çirklənmə aşkar olunan və ya qorunan statusu olan sahə heç bir halda “istifadə” zonasına keçirilmir.</p>
+<p class="bullet">Məlumat çatışmazlığı olduqda standart qərar “əlavə tədqiqat”dır; sahə yoxlaması olmadan zona təyin edilmir.</p>
+<p class="bullet">Toz riski yüksək, eyni zamanda ekoloji dəyəri də yüksək olan sahədə tədbir minimum müdaxilə ilə seçilir.</p>
+<p class="bullet">Hər poliqon üçün qərarın əsası, məlumat tarixi və qeyri-müəyyənliyi atlasda yazılır; atlas hər monitorinq mövsümündən sonra versiyalanır.</p>
+<p>Atlas layihənin digər hissələri ilə bağlanır: 7-ci bölmədəki ssenari xəritələri, 10-cu bölmədəki iş qrafiki və 12-ci bölmədəki nəticələr eyni poliqon bazasından istifadə edir.</p>
+<h3>8.5 Nəticələr və göstəricilər</h3>
+<p>Göstəricilər elə seçilir ki, tədbirin nəticəsi ölçülə bilsin və qərar qaydasına bağlansın. Baza ölçmələri 3–9-cu aylarda aparılır, təkrar ölçmələr mövsümə uyğun planlaşdırılır. Hədd dəyərləri 1–4-cü aylarda tərəfdaşlarla və milli standartlara əsasən müəyyən edilir; bu sənəddə əvvəlcədən rəqəm yazılmır.</p>
+<div class="tw"><table><tr><th>Göstərici</th><th>Vahid və üsul</th><th>Tezlik</th><th>Qərar üçün istifadə</th></tr><tr><td>Açılan sahənin ölçüsü</td><td>km² və ha; peyk su xətti, poliqon</td><td>Rüblük və illik</td><td>Zonanın yenilənməsi, təsir sahəsinin hesablanması</td></tr><tr><td>Torpaq şoranlığı</td><td>EC, dS/m; 1:5 ekstrakt və ya doymuş pasta</td><td>Baza və mövsümi</td><td>Şoranlıq həddi keçərsə, bitki variantı seçilmir</td></tr><tr><td>Səth toz potensialı</td><td>mg/m²/s (külək tuneli) və ya çöküntü axını; meteoroloji məlumat</td><td>Mövsümi, küləkli dövrdə</td><td>Toz zonasına keçid və tədbirin başlanması</td></tr><tr><td>Bitki örtüyünün tutması</td><td>Örtük faizi və yaşama faizi; transekt</td><td>Mövsümi</td><td>Sınaq nəticəsinin qiymətləndirilməsi</td></tr><tr><td>Qrunt suyu səviyyəsi və duzluluğu</td><td>m və EC; pyezometr</td><td>Aylıq</td><td>Şoranlaşma riski və su rejiminin şərhi</td></tr><tr><td>Ekoloji vəziyyət</td><td>Habitat tipi, bitki və quş müşahidəsi; sahə protokolu</td><td>İllik</td><td>Qoruma zonasının təyini</td></tr><tr><td>Çirklənmə göstəricisi</td><td>Karbohidrogen və ağır metallar; skrininq və laboratoriya</td><td>Baza və təsdiqləmə</td><td>İstifadə qadağası və dayandırma qaydası</td></tr></table></div>
+<p>Bu göstəricilər 10-cu bölmədəki iş planına, 12-ci bölmədəki gözlənilən nəticələrə, 13-cü bölmədəki risk cədvəlinə və 16-cı bölmədəki büdcəyə əlavə edilib.</p>
+<h2 id="b9">9 Beynəlxalq təcrübə</h2>
+<div class="tw"><table><tr><th>Nümunə</th><th>Əsas yanaşma</th><th>Layihədə istifadəsi</th></tr><tr><td>Niderlandın Delta Proqramı</td><td>Qeyri-müəyyənlik şəraitində bir neçə tədbir yolunu və qərar dəyişmə həddini planlaşdırır.</td><td>Ölçmə göstəricilərinə bağlı mərhələli tədbirlər hazırlamaq.</td></tr><tr><td>Sand Motor, Niderland</td><td>Qumun dalğa, külək və cərəyanla sahil boyunca yayılmasından istifadə edir.</td><td>Yalnız qumlu sahil, çöküntü və ekologiya şərtləri uyğun olduqda qiymətləndirmək.</td></tr><tr><td>MOSE, Venesiya</td><td>Yüksək su zamanı bağlanan hərəkətli baryer sistemidir.</td><td>Yalnız müvəqqəti yüksək su və mümkün geri qalxma ssenarilərində müqayisə etmək.</td></tr><tr><td>Medmerry, Birləşmiş Krallıq</td><td>Sahilin bir hissəsində müdafiə xəttini içəri çəkərək yeni yaşayış mühiti yaradır.</td><td>Torpaq istifadəsi, aktivlərin dəyəri və icma razılığı uyğun olduqda idarə olunan geri çəkilmə variantı.</td></tr><tr><td>Böyük Göllər, ABŞ və Kanada</td><td>Göl səviyyəsi dəyişmələrinə uyğun sulaq ərazi və bitki örtüyü idarəçiliyi.</td><td>Qapalı su hövzəsində sahil ekologiyasını müqayisə etmək.</td></tr><tr><td>Salton Sea, ABŞ</td><td>Göl çəkildikcə açılan dibdə toz və yaşayış mühiti risklərini azaltmağa çalışır.</td><td>Açıq dibin torpaq, toz və ekosistem risklərini araşdırmaq.</td></tr><tr><td>Aktau, Qazaxıstan</td><td>Dünya Bankının araşdırması su balansı, TELEMAC-3D, lillənmə və liman tədbirlərini əhatə edir.</td><td>Azərbaycan limanları üçün müqayisə bazası; yaşayış və sulaq ərazi təsirlərini əlavə etmək.</td></tr></table></div>
+<p>Sulaq ərazilərin bərpası üçün manqrovları əvvəlcədən həll kimi yazmaq olmaz. Yerli iqlim, duzluluq, torpaq və bitki tərkibinə uyğun növlər ekoloji qiymətləndirmə ilə seçilməlidir. Bənd, kanal və su qapıları da sahənin relyefi, ekoloji təsiri və həyat dövrü xərci müqayisə edildikdən sonra nəzərdən keçirilməlidir.</p>
+<h2 id="b10">10 İş paketləri və 24 aylıq qrafik</h2>
+<p>Açılan dib sahələri modulu ayrıca iş paketi yaratmır; aşağıdakı əlavə işlər İP2–İP4 daxilində icra olunur:</p>
+<p class="bullet">İP2: açılan sahələrin poliqonları, səth sinifləri və dəyişmə xəritəsi (3–9-cu aylar).</p>
+<p class="bullet">İP3: şoranlıq, tekstura, qrunt suyu, toz potensialı və çirklənmə skrininqi (6–14-cü aylar).</p>
+<p class="bullet">İP4: uyğunluq matrisi, tədbir müqayisəsi və pilot sınaq protokolu (12–20-ci aylar).</p>
+<div class="tw"><table><tr><th>İş paketi</th><th>Aylar</th><th>Əsas iş</th><th>Nəticə</th></tr><tr><td>İP1 Məlumat və ərazi seçimi</td><td>1–4</td><td>Məlumat auditi, icazələr, datum, tərəfdaşlardan məlumat istəyi və pilot seçim matrisi.</td><td>Məlumat reyestri, iki pilotun əsaslandırılması və yoxlama planı.</td></tr><tr><td>İP2 Müşahidə və baza xəritəsi</td><td>3–9</td><td>Altimetriya, stansiya, Landsat/Sentinel, DEM və batimetriyanın emalı; sahil xəttinin tarixçəsi.</td><td>1993–2026 baza sırası, sahil xəritəsi və xəta aralığı.</td></tr><tr><td>İP3 Sahə işi və təsirlər</td><td>6–14</td><td>GNSS/RTK, su və torpaq nümunələri, sulaq sahə müşahidələri, aktiv və istifadəçi məlumatları.</td><td>Pilot sahələr üzrə ekoloji, qrunt suyu və infrastruktur hesabatı.</td></tr><tr><td>İP4 Ssenarilər və adaptasiya yolu</td><td>12–20</td><td>2030, 2050 və 2090 ətrafı ssenarilər; tədbirləri xərc, ekologiya və sosial təsirə görə müqayisə.</td><td>Tədbir matrisi, qərar hədləri və ssenari xəritələri.</td></tr><tr><td>İP5 Məhsullar və yayım</td><td>19–24</td><td>GIS atlası, təlimat, siyasət arayışı, seminar və metod/məlumatların paylaşılması.</td><td>Yekun hesabat, iki dilli atlas, təlimat və jurnala göndərilmiş məqalə.</td></tr><tr><td>İP2–İP4 əlavə işləri: açılan dib sahələri modulu</td><td>3–20</td><td>Açılan sahələrin xəritələnməsi (İP2), sahə ölçmələri (İP3), uyğunluq matrisi və sınaq protokolu (İP4).</td><td>Atlas üçün poliqon bazası, göstərici cədvəli və tədbir protokolu.</td></tr></table></div>
+<h2 id="b11">11 Komanda və əməkdaşlıq</h2>
+<div class="tw"><table><tr><th>Rol</th><th>Məsuliyyət</th></tr><tr><td>Layihə rəhbərliyi</td><td>Qrafik, tərəfdaşlıq, keyfiyyətə nəzarət və hesabat</td></tr><tr><td>Hidrologiya və iqlim</td><td>Baza səviyyəsi, su balansı, ssenari və qeyri-müəyyənliyin izahı</td></tr><tr><td>GIS və məsafədən zondlama</td><td>Təsvirlər, sahil xətti, aktiv və ekosistem xəritələri, interaktiv atlas</td></tr><tr><td>Sahil mühəndisliyi</td><td>Batimetriya, lokal hidrodinamik/morfoloji modellər və mühəndis variantları</td></tr><tr><td>Ekologiya və sulaq ərazilər</td><td>Yaşayış mühiti, bitki, su əlaqəsi, sahə yoxlaması və icazələr</td></tr><tr><td>Sosial-iqtisadi tədqiqat</td><td>Yerli iştirak, təsirə məruz qalma, ədalət və tədbirlərin qəbul edilməsi</td></tr><tr><td>Məlumat koordinatoru</td><td>Metadata, lisenziya, versiya nəzarəti və təhlükəsiz saxlama</td></tr></table></div>
+<p>Potensial tərəfdaşlara Milli Hidrometeorologiya Xidməti, Fövqəladə Hallar Nazirliyi, Dövlət Şəhərsalma və Arxitektura Komitəsi, Bakı şəhər qurumları, Coğrafiya İnstitutu, liman rəhbərliyi, bələdiyyələr və qorunan ərazi idarələri daxildir. Hər qurumdan əvvəl məlumat sahibi, format, dövr, məhdudiyyət və istifadə icazəsi yazılı dəqiqləşdiriləcək. Rəsmi razılaşma alınmadan qurumlar təsdiqlənmiş tərəfdaş kimi göstərilməyəcək.</p>
+<h2 id="b12">12 Gözlənilən nəticələr və göstəricilər</h2>
+<p class="bullet">Mənbə, dövr, vahid, datum, lisenziya və keyfiyyət qeydləri olan GIS məlumat bazası.</p>
+<p class="bullet">İki pilot üçün sahil xəttinin zaman sırası, dəyişmə sürəti və qeyri-müəyyənlik xəritəsi.</p>
+<p class="bullet">Hər ssenaridə quru sahəsi, binalar, yollar, liman və sulaq ərazi göstəricilərinin təsir xəritələri.</p>
+<p class="bullet">GNSS/RTK və ekoloji/qrunt suyu sahə yoxlamasının qeydləri, metod və məhdudiyyətlərlə birlikdə.</p>
+<p class="bullet">Hər pilot üçün tədbir müqayisəsi, atılacaq addım, izlənəcək göstərici və növbəti tədbir barədə təlimat.</p>
+<p class="bullet">Azərbaycan və ingilis dillərində atlasın istifadəçi təqdimatı, metadata və metodika.</p>
+<p class="bullet">“Xəzər Açılan Sahillər Atlası”: dörd zona üzrə təsnifat, meyarlar və məlumat mənbələri ilə, Azərbaycan və ingilis dillərində.</p>
+<p class="bullet">Açılan sahələr üzrə baza göstəriciləri: sahə, şoranlıq, səth toz potensialı, bitki örtüyü və ekoloji vəziyyət.</p>
+<p class="bullet">Hər pilot üçün tədbir uyğunluğu matrisi və sınaq protokolu (səth örtüyü, maneələr, bitki sınağı).</p>
+<p class="bullet">Bir elmi məqalənin seçilmiş jurnala göndərilməsi. İkinci məqalə məlumat və müddət imkan verərsə hazırlanacaq.</p>
+<p>Məqalənin müəyyən jurnalda dərc olunması əvvəlcədən vəd edilməyəcək. Layihənin ölçülə bilən nəşr nəticəsi bir əlyazmanın jurnala təqdim edilməsidir.</p>
+<h2 id="b13">13 Risklər və azaldılma tədbirləri</h2>
+<div class="tw"><table><tr><th>Risk</th><th>Təsir</th><th>Azaldılma tədbiri</th></tr><tr><td>Rəsmi səviyyə, batimetriya və liman məlumatı gecikir</td><td>Pilot modelinin dəqiqliyi azalır</td><td>Məlumat sorğularını ilk ayda göndərmək; açıq məlumat və sahə ölçməsi alternativi hazırlamaq.</td></tr><tr><td>Yüksəklik datumları fərqlidir</td><td>Su sərhədi xəritədə səhv yerləşə bilər</td><td>Şaquli datumı qeyd etmək, çevirməni yoxlatmaq və GNSS/RTK ilə təsdiqləmək.</td></tr><tr><td>İqlim proqnozları bir-birindən fərqlənir</td><td>Tək rəqəm dəqiq proqnoz kimi anlaşılır</td><td>Ansambl, dövr, ssenari və aralığı göstərmək; stress-testləri ayrıca qeyd etmək.</td></tr><tr><td>Qorunan sahəyə icazə alınmır</td><td>Sahə işi məhdudlaşır</td><td>İcazəni erkən almaq; alternativ sahə və məsafədən müşahidə planı hazırlamaq.</td></tr><tr><td>Hidrodinamik model üçün məlumat azdır</td><td>Model nəticəsi etibarsız ola bilər</td><td>Modeli yalnız məlumat və kalibrləmə kifayət edən pilotda qurmaq.</td></tr><tr><td>Təbiətəsaslı tədbir sahəyə uyğun deyil</td><td>Ekoloji zərər və ya yüksək xərc yaranır</td><td>Yerli növləri, su rejimini, torpağı və həyat dövrü xərcini qiymətləndirmək.</td></tr><tr><td>Yerli iştirak azdır</td><td>Təklif olunan tədbirlər qəbul edilməyə bilər</td><td>Liman, balıqçı və sakinlərlə erkən müzakirə aparmaq; təklifləri qeydə almaq.</td></tr><tr><td>Açılan sahədə neft və ya ağır metal çirklənməsi aşkar olunur</td><td>Tədbir planı dayandırılır, nəticələr etibarsız olur</td><td>İlkin skrininqi 6–9-cu aylarda aparmaq, laboratoriya təsdiqləməsi və dayandırma qaydası tətbiq etmək.</td></tr><tr><td>Toz ölçmələri mövsümi küləklə uzlaşmır</td><td>Toz riski yanlış qiymətləndirilir</td><td>Ölçməni küləkli mövsümdə təkrarlamaq, meteoroloji məlumatla əlaqələndirmək və qeyri-müəyyənliyi göstərmək.</td></tr></table></div>
+<h2 id="b14">14 Ətraf mühit etikasına və məlumat idarəçiliyinə yanaşma</h2>
+<p>Sahə işi üçün təşkilat, qorunan ərazi və mülkiyyət icazələri əvvəlcədən alınacaq. Nümunə həcmi və götürülmə yeri icazəyə uyğun olacaq, heyvan və bitkilərə mane olmayan üsullar seçiləcək. Müsahibələrdə məqsəd izah edilərək razılıq alınacaq; ad, telefon və şəxsi yer məlumatı yayımlanmayacaq.</p>
+<p>Məlumat bazası ilkin faylları, işlənmiş versiyaları, metadatanı, metodları, lisenziyaları və məhdudiyyət qeydlərini saxlayacaq. Dərc hüququ olmayan ilkin məlumat açıq paketə daxil edilməyəcək. İctimai atlasda həssas bina və şəxsi mülkiyyət məlumatları ümumiləşdiriləcək və ya gizlədiləcək.</p>
+<h2 id="b15">15 Yayım və davamlı istifadə</h2>
+<p class="bullet">Birinci ildə dövlət qurumları, liman, tədqiqatçılar və yerli istifadəçilərlə aralıq nəticələri müzakirə etmək.</p>
+<p class="bullet">Atlasın təlimatını, ssenari izahını, qeyri-müəyyənlik və məhdudiyyətləri Azərbaycan və ingilis dillərində vermək.</p>
+<p class="bullet">Hər pilot üçün sahil xətti, təsir və tədbir variantlarını xülasə edən bir səhifəlik qərar arayışı hazırlamaq.</p>
+<p class="bullet">Sonrakı yenilənmələr üçün məlumat sahibi qurumu və yenilənmə tezliyini tövsiyə etmək.</p>
+<p>Tənzimləyici çərçivədə Azərbaycanın 2024-cü il Milli Adaptasiya Planı və Tehran Konvensiyasının sənədləri istifadə olunacaq [6, 20, 21]. Avropa İttifaqının 2002-ci il ICZM sənədi direktiv deyil, tövsiyədir və istinadda düzgün adla göstəriləcək [20].</p>
+<h2 id="b16">16 Büdcə planı</h2>
+<p>Maliyyə məbləğini qrant çağırışının limiti, əməkhaqqı qaydaları, təşkilatın töhfəsi və laboratoriya/məlumat üçün qiymət təklifləri olmadan təsdiqləmək olmaz. Aşağıdakı cədvəl maliyyələşdirici forması və qiymət təklifləri əsasında məbləğləndiriləcək xərc quruluşudur.</p>
+<div class="tw"><table><tr><th>Xərc kateqoriyası</th><th>Büdcədə nəzərdə tutulacaq</th></tr><tr><td>İnsan resursları</td><td>Tədqiqatçı, tələbə köməkçisi, sahə koordinatoru, GIS/məlumat mütəxəssisi</td></tr><tr><td>Sahə işi</td><td>Nəqliyyat, gecələmə, GNSS/RTK, nümunə və təhlükəsizlik avadanlığı</td></tr><tr><td>Laboratoriya</td><td>Su, torpaq duzluluğu və zəruri ekoloji analizlər</td></tr><tr><td>Məlumat və hesablama</td><td>Yüksək ayırdetməli DEM/batimetriya, yaddaş və zəruri proqram lisenziyası</td></tr><tr><td>Əməkdaşlıq</td><td>Tərəfdaş seminarları, yerli müzakirələr və nəticə təqdimatı</td></tr><tr><td>Nəşr və yayım</td><td>Tərcümə, redaktə, atlasın yerləşdirilməsi və materiallar</td></tr><tr><td>Dolayı xərclər</td><td>Maliyyələşdiricinin icazə verdiyi həddə və təşkilat qaydasına uyğun</td></tr><tr><td>Açılan dib sahələri modulu</td><td>Daşınan külək tuneli və ya çöküntü tələləri, EC/nəmlik ölçən cihazlar, dayaz pyezometrlər, XRF skrininqi, akkreditə olunmuş laboratoriya analizləri, sınaq sahələri üçün toxum və ting, atlasın hazırlanması.</td></tr></table></div>
+<h2 id="b17">17 Fərziyyələr və məhdudiyyətlər</h2>
+<p>Pilotların yekun seçimi, batimetriyanın dəqiqliyi, stansiya səviyyə qeydləri, yüksək ayırdetməli DEM və sahə icazələri hələ təsdiqlənməyib. Bunlar 1–4-cü aylarda məlumat auditi və tərəfdaşlıq mərhələsində yoxlanacaq. Qrunt suyunun detallı modeli və yüksək xərcli hidrodinamik model yalnız ölçmə və kalibrləmə məlumatı kifayət edən sahədə qurulacaq.</p>
+<p>Tədqiqat xəritələri fövqəladə hallar və tikinti mühəndisliyi üçün rəsmi layihə xəritələrini əvəz etmir. DEM-ə su səviyyəsi əlavə edən sadə “vann” hesabı hidravlik əlaqələri, kanalları, sədləri və axını tam modelləşdirmir. Yüksək su xəritələrində məlumat imkan verdikcə su bağlantısı və hidravlik şərtlər yoxlanacaq.</p>
+<h2 id="b18">18 Yekun</h2>
+<p>Layihə Azərbaycan sahilində məlumatın etibarlılığını yoxlayacaq, iki təmsilçi sahədə səviyyə dəyişməsinin real nəticələrini ölçəcək və qərar qəbul edənlərə növbəti addımları göstərəcək. Peyk və iqlim məlumatları sahə ölçmələri və ekoloji müşahidələrlə birləşdiriləcək. Layihə səviyyə enməsi, mümkün geri qalxma və onların sosial-ekoloji nəticələri üzrə izah edilə bilən xəritə və tədbir planı təqdim edəcək. Layihə həmçinin səviyyə enməsi ilə açılan dib sahələri üçün zona əsaslı qərar xəritəsi təqdim edəcək.</p>
+<h2>İstifadə edilmiş mənbələr</h2>
+<ol class="sources">
+<li>Samant, R. və Prange, M. 2023. Climate-driven 21st century Caspian Sea level decline estimated from CMIP6 projections. Communications Earth &amp; Environment, 4, 357. <a href="https://www.nature.com/articles/s43247-023-01017-8">Məqalə</a></li>
+<li>Prange, M., Wilke, T. və Wesselingh, F. P. 2020. The other side of sea level change. Communications Earth &amp; Environment, 1, 69. <a href="https://www.nature.com/articles/s43247-020-00075-6">Məqalə</a></li>
+<li>World Bank. 2025. Improving the Resilience of Port Infrastructure, Shipping and Logistics to Climate-Related Risks and Disasters in the Caspian Sea. <a href="https://documents1.worldbank.org/curated/en/099111826220036508/pdf/P506483-d67b0ba5-a626-4ab5-958d-8165c52567af.pdf">Hesabat</a></li>
+<li>Rapid decline of Caspian Sea level threatens ecosystem integrity, biodiversity protection, and human infrastructure. Communications Earth &amp; Environment, 2025. <a href="https://www.nature.com/articles/s43247-025-02212-5">Məqalə</a></li>
+<li>Yuan, J. və həmmüəlliflər. 2026. Improved altimetry sea-level grids for monitoring Caspian Sea level variability with a regional inverse barometer correction. DOI 10.1016/j.jag.2026.105706. <a href="https://www.sciencedirect.com/science/article/pii/S1569843226006229">Məqalə</a></li>
+<li>Azərbaycan Respublikası. 2024. Initial National Adaptation Plan. <a href="https://unfccc.int/sites/default/files/resource/2024_NAP_Azerbaijan.pdf">Sənəd</a></li>
+<li>DAHITI. Database for Hydrological Time Series of Inland Waters. <a href="https://dahiti.dgfi.tum.de/en/">Məlumat bazası</a></li>
+<li>Theia Hydroweb Research. Lake Water Level and Storage. <a href="https://catalogue.theia.data-terra.org/collection/HYDROWEB_LAKES_RESEARCH">Məlumat bazası</a></li>
+<li>NASA. Global Reservoir and Lake Monitor. <a href="https://earth.gsfc.nasa.gov/gwm/lake/Index">Məlumat məhsulu</a></li>
+<li>USGS. Digital Shoreline Analysis System version 6. <a href="https://www.usgs.gov/centers/whcmsc/science/digital-shoreline-analysis-system-dsas">Alət</a></li>
+<li>Delta Programme. Adaptive delta management. <a href="https://english.deltaprogramma.nl/delta-programme/what-is-the-delta-programme/adaptive-delta-management">Yanaşma</a></li>
+<li>Rijkswaterstaat. The Sand Motor. <a href="https://www.rijkswaterstaat.nl/en/projects/iconic-structures/the-sand-motor">Layihə</a></li>
+<li>Deltares. XBeach coastal process model. <a href="https://www.deltares.nl/en/software-and-data/products/xbeach">Model</a></li>
+<li>UNESCO World Heritage Centre. Venice lagoon flood protection and the MOSE case. <a href="https://whc.unesco.org/document/104522">Təcrübə</a></li>
+<li>Institution of Civil Engineers. Managed realignment at Medmerry, Sussex. <a href="https://www.ice.org.uk/areas-of-interest/coastal-maritime-and-offshore-engineering/managed-realignment-at-medmerry-sussex">Təcrübə</a></li>
+<li>USDA Climate Hubs. Strategies for Adapting Great Lakes Coastal Ecosystems to Climate Change. <a href="https://www.climatehubs.usda.gov/sites/default/files/Great-Lakes-Coastal-Adaptation-Strategies-USDA-NFCH.pdf">Hesabat</a></li>
+<li>California Salton Sea Program. Habitat and dust suppression projects. <a href="https://saltonsea.ca.gov/">Proqram</a></li>
+<li>Langevin, C. D. 2009. SEAWAT: A Computer Program for Simulation of Variable-Density Groundwater Flow and Multi-Species Solute and Heat Transport. USGS Fact Sheet 2009–3047. <a href="https://pubs.usgs.gov/publication/fs20093047">USGS</a></li>
+<li>Chen, J. L. və həmmüəlliflər. 2017. Long-term Caspian Sea level change. Geophysical Research Letters, 44(7), 3412–3419. <a href="https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2017GL073958">Məqalə</a></li>
+<li>European Parliament and Council. 2002. Recommendation 2002/413/EC concerning Integrated Coastal Zone Management in Europe. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32002H0413">EUR-Lex</a></li>
+<li>Tehran Convention. Framework Convention for the Protection of the Marine Environment of the Caspian Sea. <a href="https://tehranconvention.org/en/tc/text-convention">Konvensiya</a></li>
+<li>King, J.; Etyemezian, V.; Sweeney, M. R.; Buck, B. J. 2011. Dust emission variability at the Salton Sea, California, USA. Aeolian Research, 3(1), 67–79. <a href="https://doi.org/10.1016/j.aeolia.2011.03.005">Məqalə</a></li>
+<li>Dickey, H.; Schreuder, M. D.; Schmid, B. M.; Yimam, Y. T. 2022. Quantifying dust emission potential of playa and desert surfaces in the Salton Sea Air Basin, California, United States. Aeolian Research, 60, 100850. <a href="https://doi.org/10.1016/j.aeolia.2022.100850">Məqalə</a></li>
+<li>Golshan, M.; Colombani, N.; Mastrocicco, M. 2018. Assessing Aquifer Salinization with Multiple Techniques along the Southern Caspian Sea Shore (Iran). Water, 10(4), 348. <a href="https://doi.org/10.3390/w10040348">Məqalə</a></li>
+<li>Salmukhanbetova, Zh.; Imanalinova, A.; Dimeyeva, L.; Zverev, N. 2020. State of Saxaul Plantations in Kazakhstan’s Section of the Aral Sea Region. Central Asian Journal of Water Research, 7(1), 128–157. <a href="https://doi.org/10.29258/cajwr/2020-r1.v7-1/128-157.eng">Məqalə</a></li>
+<li>Zhang, K.; Zhao, P.; Zhao, J.; Zhang, X. 2020. Protective effect of multi-row HDPE board sand fences: A wind tunnel study. International Soil and Water Conservation Research, 9(1), 103–115. <a href="https://doi.org/10.1016/j.iswcr.2020.08.006">Məqalə</a></li>
+<li>Barrett-Lennard, E. G. 2002. Restoration of saline land through revegetation. Agricultural Water Management, 53(1–3), 213–226. <a href="https://doi.org/10.1016/S0378-3774(01)00166-4">Məqalə</a></li>
+<li>Wang, W.; You, S.; Wang, Y.; Huang, L. 2010. Influence of frost on nutrient resorption during leaf senescence in a mangrove at its latitudinal limit of distribution. Plant and Soil, 342, 105–115. <a href="https://doi.org/10.1007/s11104-010-0672-z">Məqalə</a></li>
+<li>World Bank. 2021. The Value of Landscape Restoration in Uzbekistan to Reduce Sand and Dust Storms from the Aral Seabed. Vaşinqton: Dünya Bankı. <a href="https://documents1.worldbank.org/curated/en/750031635227796665/pdf/The-Value-of-Landscape-Restoration-in-Uzbekistan-to-Reduce-Sand-and-Dust-Storms-from-the-Aral-Seabed.pdf">Hesabat</a></li>
+<li>UNEP. 2024. Combating sand and dust storms. UNEP/EA.6/Res.7. Nayrobi: Birləşmiş Millətlər Təşkilatının Ətraf Mühit Proqramı. <a href="https://wedocs.unep.org/handle/20.500.11822/45386">Qərar</a></li>
+</ol>
+</main>
+<footer>
+  Bu səhifə <code>Xezer_Sahil_Seviyye_Deyismesi_Tam_Layihe_Teklifi_v2_Acilan_Dib_Saheleri.docx</code>
+  sənədinin brauzer üçün çevrilmiş görünüşüdür. Rəsmi sənəd DOCX faylıdır.
+</footer>
+</body>
+</html>
