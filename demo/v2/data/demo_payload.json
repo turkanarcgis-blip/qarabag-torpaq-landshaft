@@ -1,9 +1,9 @@
 {
  "meta": {
-  "title": "Caspian EcoGeoAI - Gizilagaj Bay Pilot",
+  "title": "Caspian EcoGeoAI — Qızılağac körfəzi pilotu",
   "period": "2000-2025",
-  "status": "DEMO - preliminary, unvalidated",
-  "built_from": "Stage 4/5/A approved outputs; no reprocessing"
+  "status": "DEMO — ilkin nəticələr, validasiya olunmayıb",
+  "built_from": "Mərhələ 4/5/A təsdiqlənmiş məhsullar; yenidən emal aparılmayıb"
  },
  "aoi": {
   "source_crs": "EPSG:32639",
@@ -18,8 +18,8 @@
  "stage_a": [
   {
    "code": "C1",
-   "name": "Open water",
-   "rule": "occurrence >= 0.90",
+   "name": "Açıq su",
+   "rule": "təkrarlanma ≥ 0,90",
    "colour": "#1f6feb",
    "area_km2": 384.4,
    "pct": 36.73,
@@ -28,8 +28,8 @@
   },
   {
    "code": "C2a",
-   "name": "Frequent water",
-   "rule": "0.50 - 0.90",
+   "name": "Tez-tez su",
+   "rule": "0,50 – 0,90",
    "colour": "#4aa3df",
    "area_km2": 154.23,
    "pct": 14.73,
@@ -38,8 +38,8 @@
   },
   {
    "code": "C2b",
-   "name": "Intermittent water",
-   "rule": "0.10 - 0.50",
+   "name": "Fasiləli su",
+   "rule": "0,10 – 0,50",
    "colour": "#8fd0e8",
    "area_km2": 72.15,
    "pct": 6.89,
@@ -48,8 +48,8 @@
   },
   {
    "code": "C2c",
-   "name": "Rare water",
-   "rule": ">0 - 0.10",
+   "name": "Nadir su",
+   "rule": ">0 – 0,10",
    "colour": "#f2c14e",
    "area_km2": 27.47,
    "pct": 2.62,
@@ -58,7 +58,7 @@
   },
   {
    "code": "C0",
-   "name": "Never water",
+   "name": "Heç vaxt su olmayan",
    "rule": "= 0",
    "colour": "#b8b8a0",
    "area_km2": 408.46,
@@ -1187,13 +1187,13 @@
   }
  },
  "geoai": {
-  "status": "No model trained",
+  "status": "Model öyrədilməyib",
   "n": 36,
   "documented_slope": {
    "value_km2_per_m": 110,
    "approximate": true,
    "source": "reports/WETLAND_STAGE_A_RESULTS.md",
-   "detail": "L7 112.2, L8 112.5, S2 107.6 km\u00b2 per metre of level; reported range 105-113"
+   "detail": "L7 112,2; L8 112,5; S2 107,6 km² su səviyyəsinin hər metri üçün; hesabat aralığı 105–113"
   },
   "points": [
    {
@@ -1414,10 +1414,10 @@
    }
   ],
   "blocked": [
-   "Independent reference labels for C3, C4 and C5",
-   "A frozen label schema and dual independent interpretation",
-   "VHR imagery (not acquired; outside current authorisation)",
-   "A validation design with spatial blocking"
+   "C3, C4 və C5 üçün müstəqil istinad etiketləri",
+   "Dondurulmuş etiket sxemi və ikiqat müstəqil interpretasiya",
+   "VHR təsviri (əldə edilməyib; mövcud səlahiyyət çərçivəsindən kənar)",
+   "Məkan bloklaması ilə validasiya dizaynı"
   ]
  },
  "shorelines": {
@@ -1457,10 +1457,10 @@
   "source": "outputs/pilot_2022/shoreline_L8_2022_internal.gpkg, outputs/pilot_2022/shoreline_S2_2022_internal.gpkg",
   "source_note": "outputs/shorelines/ is empty; these are the only existing extracted shoreline vectors in the project.",
   "caveats": [
-   "Automated MNDWI/Otsu extraction. Not validated against independent reference data.",
+   "Avtomatik MNDWI/Otsu çıxarışı. Müstəqil istinad məlumatları ilə validasiya olunmayıb.",
    "The AOI-edge clipping artefact was removed with a 60 m buffer; genuine coast near the AOI edge may also be missing.",
-   "Both layers are 2022 only. No temporal comparison or change is implied.",
-   "Raw (unfiltered) layers include about 62 km of AOI-boundary artefact and are not shown."
+   "Hər iki qat yalnız 2022-ci ilə aiddir. Zaman üzrə müqayisə və ya dəyişmə nəzərdə tutulmur.",
+   "Xam (filtrsiz) qatlar təxminən 62 km AOI-sərhəd artefaktı ehtiva edir və göstərilmir."
   ]
  },
  "timeline": {
@@ -2203,23 +2203,23 @@
  ],
  "sentinel1": {
   "available": false,
-  "note": "Sentinel-1 is outside project scope. No SAR scenes are held, and none are implied by this demo."
+  "note": "Sentinel-1 layihənin əhatə dairəsindən kənardır. Arxivdə SAR səhnəsi yoxdur və bu demo onların mövcudluğunu nəzərdə tutmur."
  },
  "unvalidated": [
   {
    "code": "C3",
-   "name": "Wetland vegetation",
-   "note": "Hypothesis only. Requires independent VHR reference labels."
+   "name": "Su-bataqlıq bitkiliyi",
+   "note": "Yalnız hipotez. Müstəqil VHR istinad etiketləri tələb edir."
   },
   {
    "code": "C4",
-   "name": "Moist / exposed sediment",
-   "note": "Hypothesis only. Hardest to separate from C3."
+   "name": "Rütubətli / açıq çöküntü",
+   "note": "Yalnız hipotez. C3-dən ayırmaq ən çətindir."
   },
   {
    "code": "C5",
-   "name": "Dry land / bare surface",
-   "note": "Hypothesis only. No reference labels exist."
+   "name": "Quru torpaq / çılpaq səth",
+   "note": "Yalnız hipotez. İstinad etiketləri mövcud deyil."
   }
  ]
 }

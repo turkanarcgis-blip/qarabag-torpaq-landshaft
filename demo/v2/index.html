@@ -1,885 +1,1110 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="az">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caspian EcoGeoAI — Gizilagaj Bay Pilot (DEMO)</title>
+<title>Caspian EcoGeoAI: Xəzəryanı landşaftların dinamikasının və ətraf mühit göstəricilərinin maşın öyrənməsi metodları əsasında monitorinqi — Qızılağac körfəzi pilot tədqiqatı</title>
 <link rel="icon" href="data:,">
 <style>
-:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--line:#2b3441;--txt:#e6edf3;--dim:#8b949e;
---blue:#1f6feb;--cyan:#4aa3df;--pale:#8fd0e8;--amber:#f2c14e;--sand:#b8b8a0;--red:#f85149;--green:#3fb950}
+:root{
+  --bg:#07111f; --panel:#0d1b2e; --panel2:#122540; --panel3:#0a1526;
+  --line:#1d3552; --line2:#27476b;
+  --txt:#e9f2f9; --dim:#8ba7c2; --dim2:#5f7f9c;
+  --teal:#22d3ee; --teal2:#14b8a6; --blue:#3b82f6;
+  --amber:#f5b942; --red:#f87171; --green:#34d399;
+  --r:12px;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-header{padding:18px 26px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;background:rgba(13,17,23,.97);z-index:20;backdrop-filter:blur(6px)}
-h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.2px}
-.sub{color:var(--dim);font-size:12px}
-.badge{background:#3d2b00;color:var(--amber);border:1px solid #6b4a00;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.4px}
-nav{display:flex;gap:4px;padding:10px 26px;border-bottom:1px solid var(--line);flex-wrap:wrap;position:sticky;top:66px;background:rgba(13,17,23,.97);z-index:19}
-nav button{background:none;border:1px solid transparent;color:var(--dim);padding:7px 14px;border-radius:7px;cursor:pointer;font-size:13px;font-family:inherit}
-nav button:hover{color:var(--txt);background:var(--panel)}
-nav button.on{background:var(--panel2);color:var(--txt);border-color:var(--line)}
-main{padding:22px 26px 60px;max-width:1280px;margin:0 auto}
-section{display:none}section.on{display:block}
-.grid{display:grid;gap:14px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
-.card h3{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.6px}
-.kpi{font-size:27px;font-weight:650;line-height:1.1}
-.kpi small{font-size:12px;color:var(--dim);font-weight:400}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#0f2740 0%,var(--bg) 60%);
+  color:var(--txt);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2,h3,h4{margin:0}
+a{color:var(--teal);text-decoration:none}
+.wrap{max-width:1440px;margin:0 auto;padding:0 22px}
+.projband{background:linear-gradient(90deg,rgba(34,211,238,.10),rgba(34,211,238,.03) 60%,transparent);
+  border-bottom:1px solid var(--line)}
+.projband .wrap{padding:9px 22px;display:flex;gap:10px;align-items:baseline}
+.projband .pb-k{color:var(--teal);font-size:10px;letter-spacing:1.6px;text-transform:uppercase;
+  font-weight:700;white-space:nowrap}
+.projband .pb-n{font-size:12.5px;line-height:1.45;color:#cfe0f2;font-weight:600}
+
+header{position:sticky;top:0;z-index:40;background:rgba(7,17,31,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:18px;padding:14px 0;flex-wrap:wrap}
+.logo{width:40px;height:40px;border-radius:11px;flex:none;
+  background:linear-gradient(135deg,var(--teal),var(--blue));display:grid;place-items:center;
+  font-weight:800;color:#04202c;font-size:15px;letter-spacing:-.5px}
+.hd h1{font-size:15.5px;font-weight:650;line-height:1.35;max-width:940px}
+.hd .sub{color:var(--dim);font-size:11.5px;margin-top:2px}
+.hd-right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
+  font-size:11px;font-weight:600;letter-spacing:.2px;border:1px solid var(--line2);background:var(--panel2);color:var(--dim)}
+.chip.ok{color:var(--green);border-color:#1c5b45;background:#0b2419}
+.chip.warn{color:var(--amber);border-color:#6b4d12;background:#241b06}
+.chip.no{color:var(--red);border-color:#6d2626;background:#250f0f}
+.chip.plan{color:var(--dim);border-color:var(--line2)}
+.chip.teal{color:var(--teal);border-color:#145f6b;background:#062430}
+
+nav{position:sticky;top:78px;z-index:35;background:rgba(7,17,31,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line)}
+.nav-in{display:flex;flex-wrap:wrap;gap:4px;padding:8px 0}
+.nav-in::-webkit-scrollbar{display:none}
+.nav-in button{flex:none;background:none;border:1px solid transparent;color:var(--dim);
+  padding:7px 13px;border-radius:9px;cursor:pointer;font:inherit;font-size:12.5px;white-space:nowrap}
+.nav-in button:hover{color:var(--txt);background:var(--panel)}
+.nav-in button.on{color:#04202c;background:linear-gradient(135deg,var(--teal),var(--teal2));font-weight:650}
+.nav-in .num{opacity:.6;font-variant-numeric:tabular-nums;margin-right:5px}
+
+main{padding:26px 0 70px}
+section{display:none;animation:fade .25s ease}
+section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+.card{background:linear-gradient(180deg,var(--panel),var(--panel3));border:1px solid var(--line);
+  border-radius:var(--r);padding:18px}
+.card h3{font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--dim);font-weight:650;margin-bottom:12px}
+.card.pad0{padding:0;overflow:hidden}
+.sec-head{margin-bottom:18px}
+.sec-head .kicker{color:var(--teal);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700}
+.sec-head h2{font-size:23px;margin:6px 0 6px;font-weight:680}
+.sec-head p{color:var(--dim);margin:0;max-width:900px;font-size:13px}
+
+.hero{background:linear-gradient(135deg,#0b2138 0%,#0a1a2c 55%,#081524 100%);
+  border:1px solid var(--line2);border-radius:18px;padding:30px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;
+  background:radial-gradient(circle,rgba(34,211,238,.18),transparent 65%)}
+.hero .tag{color:var(--teal);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700}
+.hero h2{font-size:26px;line-height:1.32;margin:10px 0 12px;max-width:980px;font-weight:680}
+.hero p{color:var(--dim);max-width:860px;margin:0 0 14px;font-size:13.5px}
+.hero .facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:8px}
+.hero .facts div{font-size:11px;color:var(--dim2);text-transform:uppercase;letter-spacing:.6px}
+.hero .facts b{display:block;font-size:15px;color:var(--txt);letter-spacing:0;text-transform:none;margin-top:3px}
+
+.kpi{background:linear-gradient(180deg,var(--panel),var(--panel3));border:1px solid var(--line);
+  border-radius:var(--r);padding:15px 16px}
+.kpi .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--dim);font-weight:650}
+.kpi .val{font-size:26px;font-weight:680;margin-top:6px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .val small{font-size:12px;color:var(--dim);font-weight:500}
+.kpi .hint{font-size:11px;color:var(--dim2);margin-top:5px}
+
 table{width:100%;border-collapse:collapse;font-size:12.5px}
-th,td{padding:6px 8px;text-align:left;border-bottom:1px solid var(--line)}
-th{color:var(--dim);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
-tr:hover td{background:var(--panel2)}
-img.map{width:100%;border-radius:8px;display:block;background:#000}
-select,button.act{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:7px;padding:7px 10px;font-family:inherit;font-size:13px}
-button.act{cursor:pointer}button.act:hover{border-color:var(--blue)}
-.note{border-left:3px solid var(--amber);background:#1e1a0d;padding:11px 14px;border-radius:0 7px 7px 0;font-size:12.5px;color:#d9c89a}
-.note.bad{border-color:var(--red);background:#1e1010;color:#f0b6b3}
-.note.ok{border-color:var(--green);background:#0f1a12;color:#a8d5b5}
-.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:12px}
-.legend span{display:flex;align-items:center;gap:6px;color:var(--dim)}
-.sw{width:13px;height:13px;border-radius:3px;display:inline-block}
-.cell{text-align:center;font-variant-numeric:tabular-nums}
-.cell.na{color:#3b424c}
-.cell.good{color:var(--green)}.cell.warn{color:var(--amber)}
-.pill{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10.5px;font-weight:600}
-.pill.hyp{background:#3d2b00;color:var(--amber)}
-.pill.obs{background:#0f2a45;color:var(--cyan)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.axis{stroke:var(--line);stroke-width:1}
-.gl{stroke:#222a35;stroke-width:1;stroke-dasharray:3 3}
-.tick{fill:var(--dim);font-size:10px}
-footer{padding:22px 26px;border-top:1px solid var(--line);color:var(--dim);font-size:12px}
-code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:11.5px}
-/* timeline */
-.tl-wrap{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
-.tl-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:12px}
-.tl-year{font-size:46px;font-weight:700;line-height:1;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
-.tl-sub{color:var(--dim);font-size:12px;margin-top:7px}
-.tl-facts{display:flex;gap:24px;flex-wrap:wrap}
-.tl-fact{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px}
-.tl-fact b{display:block;font-size:17px;color:var(--txt);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:0;text-transform:none;margin-top:3px}
-.tl-stage{position:relative;background:#0a0e14;border:1px solid var(--line);border-radius:8px;overflow:hidden;min-height:430px;display:flex;align-items:center;justify-content:center}
-.tl-stage img{width:100%;display:block;transition:opacity .3s ease}
-.tl-stage img.loading{opacity:.12}
-.tl-empty{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:30px;
-background:repeating-linear-gradient(45deg,#12161d,#12161d 12px,#171c24 12px,#171c24 24px)}
-.tl-empty.on{display:flex}
-.tl-empty b{font-size:22px;color:var(--red)}
-.tl-controls{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
-.tl-controls button{background:var(--panel2);border:1px solid var(--line);color:var(--txt);padding:9px 17px;border-radius:7px;cursor:pointer;font-family:inherit;font-size:13px}
-.tl-controls button:hover{border-color:var(--blue)}
-.tl-play{min-width:96px;font-weight:600}
-.tl-strip{display:grid;grid-template-columns:repeat(26,1fr);gap:3px;margin-top:16px}
-.tl-cell{position:relative;height:36px;border-radius:4px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;
-font-size:10px;color:var(--dim);display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;font-variant-numeric:tabular-nums;transition:transform .12s,box-shadow .12s}
-.tl-cell:hover{transform:translateY(-2px);border-color:var(--blue)}
-.tl-cell.has{background:#12283d;border-color:#24486e;color:#9dc4e8}
-.tl-cell.multi{background:#16324d}
-.tl-cell.nodata{background:repeating-linear-gradient(45deg,#1e1010,#1e1010 4px,#2a1414 4px,#2a1414 8px);border-color:#5c2b2b;color:#c97b76}
-.tl-cell.cur{border-color:var(--txt);box-shadow:0 0 0 2px rgba(230,237,243,.3);transform:translateY(-2px)}
-.tl-cell .dot{position:absolute;top:5px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%}
-.tl-sensors{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.tl-chip{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:16px;border:1px solid var(--line);background:var(--panel2);
-color:var(--dim);font-size:12px;cursor:pointer;font-family:inherit}
-.tl-chip.on{color:var(--txt);border-color:#6e7681;background:#1f2733}
-/* interactive map */
-.map-grid{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(285px,1fr);gap:14px;align-items:start}
-@media(max-width:900px){.map-grid{grid-template-columns:1fr}}
-.map-wrap{position:relative;background:#070a0f;border:1px solid var(--line);border-radius:10px;overflow:hidden;
-height:min(74vh,760px);touch-action:none;cursor:grab;user-select:none}
-.map-wrap.drag{cursor:grabbing}
-#map-world{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform}
-#map-world img{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;user-select:none}
-#map-world svg{position:absolute;top:0;left:0;pointer-events:none;overflow:visible}
+th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;font-weight:650}
+tr:hover td{background:rgba(34,211,238,.04)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tbl-wrap{overflow-x:auto}
+
+.note{border-left:3px solid var(--amber);background:rgba(245,185,66,.07);padding:11px 14px;
+  border-radius:0 9px 9px 0;font-size:12.5px;color:#f0d9a6}
+.note.bad{border-color:var(--red);background:rgba(248,113,113,.08);color:#f6c3c3}
+.note.ok{border-color:var(--green);background:rgba(52,211,153,.08);color:#b6e8d2}
+.note.info{border-color:var(--teal);background:rgba(34,211,238,.07);color:#bfe9f2}
+
+.map-shell{position:relative;background:#040a12;border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;height:clamp(360px,62vh,660px);touch-action:none;cursor:grab;user-select:none}
+.map-shell.drag{cursor:grabbing}
+.map-stage{position:absolute;inset:0;transform-origin:0 0}
+.map-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .map-tools{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:6px;z-index:5}
-.map-tools button{min-width:38px;height:36px;background:rgba(22,27,34,.94);border:1px solid var(--line);color:var(--txt);
-border-radius:7px;cursor:pointer;font-size:15px;font-family:inherit;line-height:1}
-.map-tools button:hover{border-color:var(--blue)}
-.map-tools button.wide{width:auto;padding:0 11px;font-size:11.5px;font-weight:600;letter-spacing:.3px}
-.map-hud{position:absolute;left:12px;bottom:12px;background:rgba(13,17,23,.88);border:1px solid var(--line);border-radius:7px;
-padding:7px 11px;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;z-index:5;display:flex;gap:16px;align-items:center}
-.map-hud b{color:var(--txt);font-weight:600}
-.scalebar{display:inline-block;height:4px;background:var(--txt);vertical-align:middle;margin-right:6px}
-.map-side{display:flex;flex-direction:column;gap:14px}
-.lyr-row{display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:7px;cursor:pointer;font-size:12.5px}
-.lyr-row:hover{background:var(--panel2)}
-.lyr-row.on{background:var(--panel2)}
-.lyr-row input{accent-color:var(--blue);margin:0;cursor:pointer}
-.lyr-row span.nm{flex:1}
-.lyr-sw{width:22px;height:11px;border-radius:3px;border:1px solid rgba(255,255,255,.18);flex:none}
-.mi-name{font-size:13px;font-weight:600;margin-bottom:6px}
-.mi-note{font-size:11.5px;color:var(--dim);margin:9px 0 0;line-height:1.5}
-.mi-table{width:100%;font-size:11.5px;border-collapse:collapse;margin-top:8px}
-.mi-table td{padding:3px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.mi-table td:first-child{color:var(--dim);width:42%;padding-right:8px}
-.lg-h{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--dim);margin:12px 0 7px;font-weight:600}
-.lg-h:first-child{margin-top:0}
-.lg-row{display:flex;align-items:center;gap:8px;font-size:11.5px;padding:3px 0}
-.lg-row .lg-rule{margin-left:auto;color:var(--dim);font-variant-numeric:tabular-nums;font-size:11px}
-.lg-ramp{height:12px;border-radius:3px;background:linear-gradient(90deg,#0e2642,#6ec1ff)}
-.lg-ramp-lbl{display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-top:3px}
+.map-tools button{background:rgba(13,27,46,.94);border:1px solid var(--line2);color:var(--txt);
+  border-radius:9px;min-width:38px;height:34px;cursor:pointer;font:inherit;font-size:14px}
+.map-tools button:hover{border-color:var(--teal)}
+.map-tools button.wide{font-size:11.5px;font-weight:600;padding:0 10px}
+.hud{position:absolute;left:12px;bottom:12px;display:flex;gap:14px;align-items:center;
+  background:rgba(7,17,31,.9);border:1px solid var(--line);border-radius:9px;padding:7px 11px;
+  font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;z-index:5}
+.hud b{color:var(--txt)}
+.scalebar{display:inline-block;height:4px;background:var(--teal);vertical-align:middle;margin-right:6px;border-radius:2px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:12px;color:var(--dim)}
+.legend span{display:flex;align-items:center;gap:6px}
+.sw{width:13px;height:13px;border-radius:4px;display:inline-block;flex:none}
+
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--dim);font-size:10px;font-family:inherit}
+.chart .grid-l{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4;opacity:.7}
+.chart .axis{stroke:var(--line2);stroke-width:1}
+.chart .lbl{fill:var(--dim2);font-size:10.5px}
+
+.btn{background:var(--panel2);border:1px solid var(--line2);color:var(--txt);border-radius:9px;
+  padding:8px 14px;cursor:pointer;font:inherit;font-size:12.5px}
+.btn:hover{border-color:var(--teal)}
+.btn.on{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#04202c;font-weight:650;border-color:transparent}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select{background:var(--panel2);border:1px solid var(--line2);color:var(--txt);border-radius:9px;
+  padding:8px 11px;font:inherit;font-size:12.5px}
+ul.clean{margin:0;padding-left:18px;color:var(--dim);font-size:12.5px}
+ul.clean li{margin-bottom:7px}
+ol.clean{margin:0;padding-left:0;color:var(--dim);font-size:12.5px;list-style:none;counter-reset:step}
+ol.clean li{counter-increment:step;position:relative;padding-left:26px;margin-bottom:8px}
+ol.clean li::before{content:counter(step) ".";position:absolute;left:0;top:0;color:var(--teal);
+  font-weight:700;font-variant-numeric:tabular-nums}
+.steps{display:grid;gap:10px}
+.step{display:flex;gap:12px;align-items:flex-start;background:var(--panel3);border:1px solid var(--line);
+  border-radius:10px;padding:12px 14px}
+.step .n{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--panel2);border:1px solid var(--line2);font-size:11.5px;font-weight:700;color:var(--teal)}
+.step b{display:block;font-size:13px;margin-bottom:2px}
+.step span{color:var(--dim);font-size:12px}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.flow .node{background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:8px 12px;font-size:12px}
+.flow .arr{color:var(--dim2)}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--dim2);font-size:11.5px}
+footer b{color:var(--dim)}
+.muted{color:var(--dim)}
+.small{font-size:11.5px}
+.mono{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
-<header>
-  <div>
-    <h1>Caspian EcoGeoAI — Gizilagaj Bay Pilot</h1>
-    <div class="sub">2000–2025 · Landsat 5/7/8/9 + Sentinel-2 · Stage 4/5/A approved outputs</div>
+
+<div class="projband">
+  <div class="wrap">
+    <span class="pb-k">Layihə</span>
+    <span class="pb-n">Caspian EcoGeoAI: Xəzəryanı landşaftların dinamikasının və ətraf mühit
+      göstəricilərinin maşın öyrənməsi metodları əsasında monitorinqi — Qızılağac körfəzi pilot
+      tədqiqatı</span>
   </div>
-  <span class="badge">DEMO — PRELIMINARY, UNVALIDATED</span>
+</div>
+
+<header>
+  <div class="wrap hd">
+    <div class="logo">CE</div>
+    <div>
+      <h1>Caspian EcoGeoAI: Xəzəryanı landşaftların dinamikasının və ətraf mühit göstəricilərinin
+        maşın öyrənməsi metodları əsasında monitorinqi — Qızılağac körfəzi pilot tədqiqatı</h1>
+      <div class="sub">Qızılağac körfəzi, Azərbaycan · 2000–2025 · Landsat 5/7/8/9 · Sentinel-2 · Sentinel-1</div>
+    </div>
+    <div class="hd-right">
+      <span class="chip teal">2000–2025</span>
+      <span class="chip warn">DEMO — ilkin nəticələr</span>
+    </div>
+  </div>
 </header>
 
 <nav>
-  <button class="on" data-t="ov">Overview</button>
-  <button data-t="map">Map</button>
-  <button data-t="sat">Satellite Data</button>
-  <button data-t="wex">Water Extraction</button>
-  <button data-t="tl">Timeline</button>
-  <button data-t="land">Landscape Dynamics</button>
-  <button data-t="ml">GeoAI Prototype</button>
-  <button data-t="exp">Export</button>
+  <div class="wrap nav-in" id="nav"></div>
 </nav>
 
-<main>
-<!-- OVERVIEW -->
-<section id="ov" class="on">
-  <div class="grid g3" style="margin-bottom:14px">
-    <div class="card"><h3>Study area</h3><div class="kpi" id="k-area">—</div><small class="sub">km² · AOI shapefile rev 2 · EPSG:32639</small></div>
-    <div class="card"><h3>Accepted sensor-years</h3><div class="kpi" id="k-acc">—</div><small class="sub" id="k-eval">—</small></div>
-    <div class="card"><h3>Years with data</h3><div class="kpi" id="k-yrs">—</div><small class="sub" id="k-gap">—</small></div>
-    <div class="card"><h3>Summer water (mean)</h3><div class="kpi" id="k-water">—</div><small class="sub">km² · mean of the 44 accepted sensor-year values</small></div>
+<main class="wrap">
+
+
+
+<!-- 00 ƏSAS SƏHİFƏ -->
+<section id="home" class="on">
+  <div class="hero">
+    <h2>Caspian EcoGeoAI: Xəzəryanı landşaftların dinamikasının və ətraf mühit göstəricilərinin
+      maşın öyrənməsi metodları əsasında monitorinqi — Qızılağac körfəzi pilot tədqiqatı</h2>
+    <div class="tag" style="margin-bottom:10px">Pilot tədqiqat · Azərbaycan · 2000–2025</div>
+    <p>Qızılağac körfəzinin su səthi və sahil xətti dinamikasının 2000–2025-ci illər üzrə
+      retrospektiv təhlili. Platforma arxivlənmiş Mərhələ 4/5/A məhsullarını interaktiv şəkildə
+      təqdim edir; burada heç bir göstərici yenidən hesablanmır.</p>
+    <div class="facts">
+      <div>Ərazi<b>1 046,83 km²</b></div>
+      <div>Perimetr<b>127,59 km</b></div>
+      <div>Dövr<b>2000–2025</b></div>
+      <div>Qəbul edilmiş sensor-il<b>44 / 61</b></div>
+      <div>Məlumatlı illər<b>24 / 26</b></div>
+    </div>
+    <div style="margin-top:16px">
+      <button class="btn" data-go="about">Layihə haqqında — yeniliyi və hədəf auditoriyası ›</button>
+    </div>
   </div>
-  <div class="grid g2">
+
+  <div class="grid g4" style="margin-top:16px">
+    <div class="kpi"><div class="lbl">Su sahəsi 2000</div><div class="val" id="k-w2000">—</div>
+      <div class="hint">Landsat 5 · Mərhələ 5</div></div>
+    <div class="kpi"><div class="lbl">Su sahəsi 2025</div><div class="val" id="k-w2025">—</div>
+      <div class="hint">Landsat 8 · Mərhələ 5</div></div>
+    <div class="kpi"><div class="lbl">Dəyişim 2000 → 2025</div><div class="val" id="k-delta">—</div>
+      <div class="hint">arxiv illik dəyərləri</div></div>
+    <div class="kpi"><div class="lbl">Səviyyə–sahə əlaqəsi</div><div class="val" id="k-r2">R² 0,960</div>
+      <div class="hint">Landsat 7 seriyası, n = 13</div></div>
+    <div class="kpi"><div class="lbl">Sahil xətti 2022</div><div class="val" id="k-shore">—</div>
+      <div class="hint">Landsat 8 + Sentinel-2, validasiya olunmayıb</div></div>
+    <div class="kpi"><div class="lbl">Model</div><div class="val" style="font-size:17px">Öyrədilməyib</div>
+      <div class="hint">istinad etiketləri yoxdur</div></div>
+  </div>
+
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card pad0">
+      <div class="map-shell" id="home-map">
+        <div class="map-stage" id="home-stage">
+          <img id="home-img" src="data/map/strata.png" alt="Qızılağac körfəzi — Mərhələ A landşaft sinifləri">
+        </div>
+        <div class="map-tools">
+          <button data-map="home" data-act="in" title="Yaxınlaşdır">+</button>
+          <button data-map="home" data-act="out" title="Uzaqlaşdır">−</button>
+          <button data-map="home" data-act="fit" class="wide" title="AOI-ni sığdır">Sığdır</button>
+        </div>
+        <div class="hud">
+          <span id="home-coord">Şərq —  Şimal —</span>
+          <span><span class="scalebar" id="home-bar"></span><span id="home-barlbl"></span></span>
+          <span><b id="home-zoom">1,00×</b></span>
+        </div>
+      </div>
+      <div style="padding:14px 16px">
+        <div class="row">
+          <button class="btn on" data-layer="strata">Landşaft sinifləri</button>
+          <button class="btn" data-layer="occ">Su təkrarlanması</button>
+          <button class="btn" data-layer="shore">2022 sahil xətti</button>
+        </div>
+        <div class="legend" id="home-legend"></div>
+      </div>
+    </div>
     <div>
+      <div class="card">
+        <h3>Layihənin cari vəziyyəti</h3>
+        <div class="grid" style="gap:9px">
+          <div class="row" style="justify-content:space-between">
+            <span>Su maskası zaman sırası (2000–2025)</span><span class="chip ok">Tamamlanıb</span></div>
+          <div class="row" style="justify-content:space-between">
+            <span>Səviyyə–sahə statistik əlaqəsi</span><span class="chip ok">Hesablanıb</span></div>
+          <div class="row" style="justify-content:space-between">
+            <span>2022 sahil xətti pilotu</span><span class="chip warn">Validasiya olunmayıb</span></div>
+          <div class="row" style="justify-content:space-between">
+            <span>DSAS sürət göstəriciləri (EPR/NSM/LRR)</span><span class="chip plan">Hazırlanır</span></div>
+          <div class="row" style="justify-content:space-between">
+            <span>Sentinel-1 SAR</span><span class="chip no">NO-GO</span></div>
+          <div class="row" style="justify-content:space-between">
+            <span>Nəzarətli seqmentasiya modeli</span><span class="chip plan">Öyrədilməyib</span></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Platforma nə göstərir</h3>
+        <p class="muted small" style="margin:0 0 10px">Bütün bölmələr arxivlənmiş məhsullara əsaslanır.
+          «Hesablanıb» yalnız layihənin öz keyfiyyət nəzarətindən keçmiş məhsullara aiddir; bu,
+          müstəqil istinad məlumatları ilə validasiya demək deyil.</p>
+        <div class="note">C3, C4 və C5 sinifləri və bütün proqnoz modulları validasiya olunmamış
+          hipotez statusundadır.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 LAYİHƏ HAQQINDA -->
+<section id="about">
+  <div class="sec-head">
+    <div class="kicker">01 · Layihə</div>
+    <h2>Layihə haqqında</h2>
+    <p>Caspian EcoGeoAI: Xəzəryanı landşaftların dinamikasının və ətraf mühit göstəricilərinin
+      maşın öyrənməsi metodları əsasında monitorinqi — Qızılağac körfəzi pilot tədqiqatı</p>
+    <p class="muted small" style="margin:8px 0 0">Mənbə sənədlər: «Elmi tədqiqat layihəsi üzrə
+      təklif» və «Layihə sənədi v1.0». Tədqiqat dövrü 2000–2025 · pilot ərazi Qızılağac körfəzi,
+      Azərbaycan.</p>
+  </div>
+
+  <div class="grid g2">
     <div class="card">
-      <h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-        Stage A landscape classes
-        <label class="sub" style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-weight:400;cursor:pointer">
-          <input type="checkbox" id="ov-shore"> show 2022 shorelines
-        </label>
-      </h3>
-      <img class="map" id="ov-map" src="data/strata_map.png" alt="Stage A strata">
-      <div class="legend" id="leg"></div>
-      <div class="legend" id="leg-shore"></div>
+      <h3>Layihənin istiqaməti və əsas məlumatları</h3>
+      <table>
+        <tr><td>Tədqiqat istiqaməti</td><td class="muted">Məsafədən zondlama, coğrafi informasiya
+          sistemləri (CİS), geoməkan təhlili, sahil və su-bataqlıq landşaftlarının monitorinqi,
+          maşın öyrənməsi və GeoAI</td></tr>
+        <tr><td>Pilot ərazi</td><td class="muted">Qızılağac körfəzi; təsdiqlənmiş 1 046,83 km² AOI
+          (EPSG:32639)</td></tr>
+        <tr><td>Tədqiqat dövrü</td><td class="muted">2000–2025</td></tr>
+        <tr><td>Əsas məlumat mənbələri</td><td class="muted">Landsat 5/7/8/9, Sentinel-2, Sentinel-1
+          üzrə mövcud məlumat inventarı, Xəzər dənizinin səviyyə sırası, mövcud ekoloji inventar</td></tr>
+      </table>
     </div>
-    <div class="card" style="margin-top:14px"><h3>Shoreline vectors — 2022 pilot</h3>
-      <table id="t-shore"></table>
-      <div class="note" style="margin-top:10px" id="shore-note"></div>
-    </div>
-    </div>
-    <div>
-      <div class="card" style="margin-bottom:14px"><h3>What this is</h3>
-        <p style="margin:0 0 10px">An interactive view of <b>approved</b> project outputs: water occurrence,
-        Stage A landscape classes and the annual water-area record. No satellite processing is rerun by this page.
-        Approved means the processing passed the project's own QC gates — it does not mean the water maps are
-        validated against independent reference data, which they are not.</p>
-        <div class="note">C3, C4 and C5 are <b>not</b> shown as classes. They remain unvalidated hypotheses until independent VHR reference data exist.</div>
-      </div>
-      <div class="card"><h3>Class areas</h3><table id="t-classes"></table><p class="sub" style="margin:8px 0 0">Class areas sum to 1,046.7 km², 0.1 km² below the AOI area of 1,046.8 km² because the classes are counted on 30 m cells that straddle the boundary.</p></div>
+    <div class="card">
+      <h3>Məqsəd və qısa məzmun</h3>
+      <p class="muted small" style="margin:0 0 10px">Əsas məqsəd Qızılağac körfəzində sahil və
+        su-bataqlıq landşaftlarının 2000–2025-ci illər üzrə dinamikasını peyk məsafədən zondlama
+        məlumatları və CİS metodları əsasında qiymətləndirmək, su səthinin dəyişməsini Xəzər
+        dənizinin səviyyə tərəddüdləri ilə statistik baxımdan əlaqələndirmək, ətraf mühit
+        göstəricilərini mövcud məlumatlar əsasında sistemləşdirmək və gələcək GeoAI monitorinqi üçün
+        təkrarlana bilən metodoloji və məlumat bazası formalaşdırmaqdır.</p>
+      <div class="note">İlkin mərhələdə yay mövsümü su sahəsi məhsulları, səviyyə–su sahəsi statistik
+        əlaqəsi və hidroloji zonalaşdırma üzrə nəticələr mövcuddur. Bu mərhələ tam avtomatlaşdırılmış
+        GeoAI sistemi deyil: etalon təlim məlumatları, müstəqil validasiya nümunələri və öyrədilmiş
+        maşın öyrənməsi modeli hələ yoxdur; buna görə model dəqiqliyi və proqnoz nəticələri təqdim
+        edilmir.</div>
     </div>
   </div>
-</section>
 
-<!-- MAP -->
-<section id="map">
-  <div class="note bad" style="margin-bottom:14px">
-    <b>DEMO — interactive view of archived outputs.</b> Layers are drawn from the approved Stage A
-    raster and the 2022 pilot shoreline vectors. Panning, zooming and toggling only change how
-    existing data is displayed; nothing is recomputed, reclassified or re-extracted here.
+  <div class="card" style="margin-top:16px">
+    <h3>Həyata keçirilməsi nəzərdə tutulan konkret fəaliyyətlər</h3>
+    <ol class="clean num">
+      <li>Landsat və Sentinel arxivlərindən 2000–2025-ci illəri əhatə edən peyk təsvirlərinin
+        toplanması, ilkin emalı və keyfiyyətə nəzarətin aparılması.</li>
+      <li>Eyni mövsümi pəncərə əsasında MNDWI və Otsu hədləşdirməsi ilə su səthinin müəyyənləşdirilməsi,
+        illik su sahəsi məhsullarının hazırlanması və məlumat boşluqlarının sənədləşdirilməsi.</li>
+      <li>Xəzər dənizinin səviyyə məlumatlarının mənbə və keyfiyyət baxımından yoxlanılması, su sahəsi
+        ilə səviyyə arasındakı statistik əlaqənin və qeyri-müəyyənliyin qiymətləndirilməsi.</li>
+      <li>Su müşahidə tezliyinə əsaslanan hidroloji zonaların ayrılması və bu zonaların ekoloji habitat
+        sinifləri ilə eyniləşdirilmədən şərh edilməsi.</li>
+      <li>Açıq su sahili sərhədinin seçilmiş illər üzrə çıxarılması, sensorlararası uyğunluğun və mövqe
+        qeyri-müəyyənliyinin qiymətləndirilməsi.</li>
+      <li>Sentinel-1 SAR məlumatlarının piksel səviyyəsində keyfiyyət auditinin aparılması və yalnız
+        yoxlamadan keçmiş məlumatlar əsasında əlavə təhlilin hazırlanması.</li>
+      <li>NDVI, NDMI və digər uyğun spektral göstəricilərin hesablanması üçün məlumat və metodoloji
+        bazanın genişləndirilməsi.</li>
+      <li>Etalon nümunələrin, yüksək ayırdetməli istinad təsvirlərinin və müstəqil validasiya
+        məlumatlarının əldə edilməsi; təlim, yoxlama və test nümunələrinin məkan-zaman baxımından
+        ayrılması.</li>
+      <li>Məlumat hazırlığı və müstəqil istinad bazası təmin edildikdən sonra maşın öyrənməsi/GeoAI
+        modellərinin sınaqdan keçirilməsi və F1, IoU, mövqe xətası kimi göstəricilərlə qiymətləndirilməsi.</li>
+      <li>Mövcud nəticələri, məlumat statuslarını, metodoloji məhdudiyyətləri və gələcək modulları
+        birləşdirən interaktiv geospatial monitorinq prototipinin inkişaf etdirilməsi.</li>
+    </ol>
   </div>
-  <div class="map-grid">
-    <div class="map-wrap" id="map-box">
-      <div id="map-world"></div>
-      <div class="map-tools">
-        <button id="m-zin" title="Zoom in">+</button>
-        <button id="m-zout" title="Zoom out">−</button>
-        <button id="m-fit" class="wide" title="Fit the AOI in the view">Fit AOI</button>
-        <button id="m-reset" class="wide" title="Reset extent, layers and selection">Reset</button>
-      </div>
-      <div class="map-hud">
-        <span id="m-coord">E —  N —</span>
-        <span><span class="scalebar" id="m-bar"></span><span id="m-barlbl"></span></span>
-        <span><b id="m-zoom">1.00×</b></span>
-      </div>
-    </div>
-    <aside class="map-side">
-      <div class="card"><h3>Layers</h3><div id="m-layers"></div></div>
-      <div class="card"><h3>Layer information</h3><div id="m-info"></div></div>
-      <div class="card"><h3>Legend</h3><div id="m-legend"></div></div>
-    </aside>
-  </div>
-</section>
 
-<!-- SATELLITE -->
-<section id="sat">
-  <div class="card" style="margin-bottom:14px">
-    <h3>Acquisition coverage — scenes per sensor-year</h3>
-    <p class="sub" style="margin:0 0 12px">Each cell is the total scene count for that sensor-year; columns are years 2000–25. Green = at least one cloud-free summer scene exists, amber = acquisitions but none cloud-free in summer, · = no acquisition in holdings. Hover a cell for the cloud-free summer count.</p>
-    <div style="overflow-x:auto"><table id="t-cov"></table></div>
-  </div>
-  <div class="grid g2">
-    <div class="card"><h3>Missing years</h3><div id="gaps"></div></div>
-    <div class="card"><h3>Sentinel-1</h3>
-      <div class="note bad" id="s1"></div>
-      <p class="sub" style="margin-top:10px">Shown for completeness. The demo does not display SAR data because none is held.</p>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <h3>Gözlənilən nəticələr</h3>
+      <div class="small" style="color:var(--teal);font-weight:700;margin-bottom:6px">Mövcud MVP
+        mərhələsində sənədləşdirilmiş nəticələr</div>
+      <ul class="clean">
+        <li>44 qəbul edilmiş sensor-il su sahəsi kompoziti 24 ili əhatə edir; 2002 və 2003-cü illər
+          üçün qəbul edilmiş məhsul yoxdur və boşluqlar interpolasiya edilməyib.</li>
+        <li>Xəzər səviyyəsi ilə yay su sahəsi arasında təxminən 110 km²/m statistik həssaslıq
+          qiymətləndirilib — bu, səbəb-nəticə sübutu və ya sahil xəttinin yerdəyişmə sürəti deyil.</li>
+        <li>Su müşahidə tezliyinə əsaslanan hidroloji zonalaşdırma aparılıb; bu siniflər birbaşa
+          landşaft örtüyü və ya ekoloji habitat sinifləri deyil.</li>
+        <li>2022-ci il üçün açıq su sahili üzrə pilot təhlil mövcuddur, lakin müstəqil istinad
+          məlumatları ilə mütləq mövqe dəqiqliyi hələ müəyyən edilməyib.</li>
+      </ul>
+      <div class="small" style="color:var(--teal);font-weight:700;margin:12px 0 6px">Növbəti
+        mərhələlərdə gözlənilən nəticələr</div>
+      <ul class="clean">
+        <li>Sahil və su-bataqlıq landşaftlarının çoxillik dinamikası üzrə keyfiyyətə nəzarətdən keçmiş
+          geospatial məlumat bazası.</li>
+        <li>Səviyyə, su sahəsi və spektral göstəricilər arasındakı əlaqələrin qeyri-müəyyənliyi ilə
+          birlikdə elmi qiymətləndirilməsi.</li>
+        <li>Tarixli və müstəqil istinad məlumatları əsasında sahil sərhədi çıxarılmasının doğruluğunun
+          qiymətləndirilməsi.</li>
+        <li>Etalon məlumatlar hazır olduqdan sonra GeoAI modellərinin hazırlanması və müstəqil
+          validasiyası.</li>
+        <li>Təkrarlana bilən metodoloji iş axını və interaktiv monitorinq prototipinin inkişafı.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Keyfiyyət prinsipləri</h3>
+      <ul class="clean">
+        <li><b>Genişləndirilə bilmə.</b> Qızılağac körfəzi üzrə sınaqdan keçirilən metodoloji yanaşma
+          gələcəkdə əlavə sahil ərazilərinə uyğunlaşdırıla bilər; bu, yalnız yeni ərazilər üçün
+          məlumat, istinad bazası və ayrıca keyfiyyət yoxlaması təmin edildikdən sonra həyata
+          keçiriləcək.</li>
+        <li><b>Təkrarlana bilmə və şəffaflıq.</b> Məlumat boşluqları, qeyri-müəyyənliklər və
+          tamamlanmamış modullar ayrıca göstərilir; nəticələrin şişirdilməsindən yayınılır.</li>
+        <li><b>Praktiki tətbiq potensialı.</b> Monitorinq platforması nəticələrin xəritələr, zaman
+          sıraları və göstəricilər vasitəsilə izlənməsinə imkan verir.</li>
+        <li><b>GeoAI innovasiyası.</b> Layihə hazırda modelin öyrədildiyini iddia etmir; mövcud su
+          maskaları, analiz şəbəkəsi və protokollar gələcək təlim və müstəqil validasiya üçün hazırlıq
+          bazası yaradır.</li>
+        <li><b>Məlumatlara əsaslanan yanaşma.</b> Nəticələr təsviri müşahidələrə deyil, kəmiyyət
+          göstəricilərinə və keyfiyyətə nəzarət prosedurlarına əsaslanır.</li>
+        <li><b>Aktuallıq və ekoloji əhəmiyyət.</b> Səviyyə tərəddüdləri sahil ekosistemlərinə,
+          su-bataqlıq sahələrinə və təbii ehtiyatların idarə olunmasına təsir göstərir; layihə bu
+          dəyişikliklərin Qızılağac körfəzi nümunəsində sistemli monitorinqinə elmi əsas yaradır.</li>
+      </ul>
     </div>
   </div>
-</section>
 
-<!-- WATER EXTRACTION -->
-<section id="wex">
-  <div class="card" style="margin-bottom:14px">
-    <h3>Scene viewer</h3>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
-      <label class="sub">Sensor <select id="sel-sensor"></select></label>
-      <label class="sub">Year <select id="sel-year"></select></label>
-      <span class="pill obs" id="pill-qc" title="Stage 5 QC gate — input data quality, not map accuracy">—</span>
-    </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Layihənin yeniliyi</h3>
+    <p class="muted small" style="margin:0 0 10px">Layihənin yeniliyi 2000–2025-ci illər üzrə peyk
+      müşahidələrini, Xəzər dənizinin səviyyə məlumatlarını, hidroloji göstəriciləri və gələcək GeoAI
+      imkanlarını vahid, təkrarlana bilən monitorinq çərçivəsində birləşdirməkdir.</p>
     <div class="grid g2">
-      <div><img class="map" id="preview" alt="MNDWI preview"></div>
-      <div>
-        <table id="t-scene"></table>
-        <div class="note" style="margin-top:12px">Water extraction is MNDWI with Otsu thresholding, applied under the
-        Stage 2–5 protocol. Stages 2–5 validated the processing chain and its QC gates, not the accuracy of the
-        resulting water maps — no independent reference data exist for that. The preview is the archived MNDWI +
-        classification for that sensor-year, not a recomputation.
-        The QC gate (HIGH / MEDIUM / LOW) grades input data quality — valid coverage, Otsu separability and
-        scene count — not the accuracy of the resulting water map.</div>
-      </div>
+      <ul class="clean">
+        <li><b>Şəffaf GeoAI hazırlığı.</b> Layihə mövcud olmayan model nəticələrini iddia etmir;
+          etalon məlumat, müstəqil yoxlama və qeyri-müəyyənlik tələblərini əvvəlcədən müəyyən edir.</li>
+        <li><b>Hidroloji zonalaşdırma.</b> Suyun müşahidə tezliyinə əsaslanan zonalar dəyişkən su
+          kənarlarını daha sabit su sahələrindən fərqləndirir; bu zonalar ekoloji habitat xəritəsi
+          kimi təqdim edilmir.</li>
+      </ul>
+      <ul class="clean">
+        <li><b>Səviyyə ilə əlaqənin kəmiyyətcə qiymətləndirilməsi.</b> Su sahəsi və dəniz səviyyəsi
+          arasındakı statistik əlaqə sahil zonalarında dəyişikliklərin monitorinqi üçün əlavə
+          analitik göstərici yaradır.</li>
+        <li><b>Çoxillik və çoxsensorlu yanaşma.</b> Landsat və Sentinel məlumatlarının vahid mövsümi
+          metodologiya ilə təhlili müxtəlif illər üzrə dəyişikliklərin müqayisəsinə imkan yaradır.</li>
+      </ul>
     </div>
   </div>
-  <div class="card"><h3>Temporal comparison</h3>
-    <div class="two" style="margin-bottom:12px">
-      <label class="sub">Year A <select id="cmp-a"></select></label>
-      <label class="sub">Year B <select id="cmp-b"></select></label>
-    </div>
-    <div class="two">
-      <div><img class="map" id="cmp-img-a"><div class="sub" id="cmp-lbl-a" style="text-align:center;padding-top:6px"></div></div>
-      <div><img class="map" id="cmp-img-b"><div class="sub" id="cmp-lbl-b" style="text-align:center;padding-top:6px"></div></div>
-    </div>
-    <div id="cmp-delta" style="margin-top:12px"></div>
-  </div>
-</section>
 
-<!-- TIMELINE -->
-<section id="tl">
-  <div class="note bad" style="margin-bottom:14px">
-    <b>DEMO — existing archived results.</b> Every frame is a pre-rendered Stage 4 MNDWI preview.
-    Nothing is recomputed, classified, resampled or interpolated here, and the sequence is
-    <b>not</b> a validated change-detection product. Frames mix Landsat 30 m and Sentinel-2 20 m
-    grids, so water areas are not strictly comparable between sensors.
-    QC labels inside the archived frames (HIGH / MEDIUM / LOW) refer to the Stage 5 input-quality gate,
-    not to map accuracy.
-  </div>
-  <div class="tl-wrap">
-    <div class="tl-top">
-      <div>
-        <div class="tl-year" id="tl-year">2000</div>
-        <div class="tl-sub" id="tl-meta">—</div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <h3>Layihə kimlər üçün maraqlı və faydalı ola bilər?</h3>
+      <p class="muted small" style="margin:0 0 10px">Əsas istifadəçilər elmi ictimaiyyət, ətraf mühit
+        və su ehtiyatlarının idarə olunmasına cavabdeh qurumlar, qorunan ərazilərin idarəediciləri və
+        geospatial texnologiyalar sahəsində çalışan tərəfdaşlardır. Praktiki qərarlar üçün hər bir
+        qurumun ehtiyacına uyğun əlavə məlumat, müstəqil validasiya və sahə yoxlaması tələb olunacaq.</p>
+      <div class="tbl-wrap">
+        <table>
+          <tr><th>Qurum / qrup</th><th>Nə üçün</th></tr>
+          <tr><td>Sahil zonalarında fəaliyyət göstərən planlaşdırma və infrastruktur qurumları</td>
+            <td class="muted">Sahil dinamikası barədə ilkin məkan məlumatları ilə əlavə araşdırma tələb
+              edən sahələri müəyyənləşdirmək üçün. Layihə mühəndislik təhlükəsizliyi və ya konkret
+              obyektlər üçün risk sertifikatı vermir.</td></tr>
+          <tr><td>Beynəlxalq ekoloji və inkişaf təşkilatları, donorlar və maliyyələşdirən qurumlar</td>
+            <td class="muted">İqlimə uyğunlaşma, bataqlıq ekosistemlərinin qorunması, təbii ehtiyatların
+              davamlı idarə olunması və məlumat əsaslı qərarvermə üçün.</td></tr>
+          <tr><td>Kosmik tədqiqatlar və geoinformasiya texnologiyaları qurumları və şirkətləri</td>
+            <td class="muted">Peyk məlumatlarının tətbiqi, geospatial analitika və gələcək
+              avtomatlaşdırılmış monitorinq həllərinin sınağı üçün.</td></tr>
+          <tr><td>Universitetlər və elmi-tədqiqat institutları</td>
+            <td class="muted">Məsafədən zondlama, CİS, geomorfologiya, hidrologiya, ekologiya və GeoAI
+              üzrə birgə tədqiqat, metodların sınağı və elmi nəşrlər üçün.</td></tr>
+          <tr><td>Yerli icra hakimiyyəti və bələdiyyələr</td>
+            <td class="muted">Sahil zonalarında dəyişikliklərin xəritə və zaman sıraları əsasında
+              izlənməsi, ərazi planlaşdırılması və risklərə hazırlıq üçün.</td></tr>
+          <tr><td>Milli parklar və qorunan ərazilərin idarəetmə qurumları</td>
+            <td class="muted">Qızılağac körfəzi kimi həssas sahil və bataqlıq landşaftlarında monitorinq
+              ehtiyaclarının müəyyənləşdirilməsi üçün. Mövcud koordinatsız ekoloji inventar hələ növ və
+              habitatların məkan paylanmasını göstərmir.</td></tr>
+          <tr><td>Su ehtiyatlarının idarə olunması və hidrometeorologiya qurumları</td>
+            <td class="muted">Xəzər səviyyəsinin dəyişməsi ilə sahilboyu su sahələrinin dinamikası
+              arasındakı əlaqənin izlənməsi və uzunmüddətli məlumatların təhlili üçün.</td></tr>
+          <tr><td>Dövlət ekologiya və ətraf mühit qurumları</td>
+            <td class="muted">Sahil və su-bataqlıq ərazilərinin vəziyyətinin izlənməsi, ekoloji
+              monitorinq prioritetlərinin müəyyənləşdirilməsi və qərarların məkan məlumatları ilə
+              dəstəklənməsi üçün.</td></tr>
+        </table>
       </div>
-      <div class="tl-facts" id="tl-facts"></div>
-    </div>
-    <div class="tl-stage">
-      <img id="tl-img" alt="Archived MNDWI preview for the selected year">
-      <div class="tl-empty" id="tl-empty">
-        <b>No accepted data</b>
-        <div class="sub" style="max-width:430px">This year has no accepted sensor-year in the archive.
-        It is displayed as a gap and is not interpolated.</div>
-      </div>
-    </div>
-    <div class="tl-controls">
-      <button id="tl-prev">‹ Previous year</button>
-      <button id="tl-play" class="tl-play">Play</button>
-      <button id="tl-next">Next year ›</button>
-      <span class="sub" style="margin-left:6px">1.3 s per year · gaps are held, not skipped</span>
-    </div>
-    <div class="tl-sensors" id="tl-sensors"></div>
-    <div class="tl-strip" id="tl-strip"></div>
-    <div class="legend" id="tl-legend"></div>
-  </div>
-</section>
-
-<!-- LANDSCAPE -->
-<section id="land">
-  <div class="grid g2" style="margin-bottom:14px">
-    <div class="card"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-      Stage A strata (2000–2025 occurrence)
-      <label class="sub" style="display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-weight:400;cursor:pointer">
-        <input type="checkbox" id="land-shore"> show 2022 shorelines</label></h3>
-      <img class="map" id="land-map" src="data/strata_map.png"><div class="legend" id="leg2"></div>
-      <div class="legend" id="leg-shore2"></div></div>
-    <div class="card"><h3>Water occurrence</h3><img class="map" src="data/occurrence_map.png">
-      <p class="sub" style="margin:8px 0 0">Share of valid observations classified as water per 30 m cell, pooled over 2000–2025. 0 = never water, 1 = always water.</p>
-      <div style="display:flex;align-items:center;gap:8px;margin-top:8px"><span class="tick" style="font-size:10px;color:var(--dim)">0</span><span style="flex:1;height:10px;border-radius:3px;background:linear-gradient(90deg,#0e2642,#6ec1ff)"></span><span class="tick" style="font-size:10px;color:var(--dim)">1.0</span></div></div>
-  </div>
-  <div class="card" style="margin-bottom:14px"><h3>Annual summer water area</h3>
-    <div id="chart"></div>
-    <p class="sub" style="margin:8px 0 0">Mean of accepted sensor-years per year; whiskers show the min–max sensor spread. Hover for values. Shaded bands mark years with no accepted data — the series is broken there, never interpolated. The y-axis is zoomed to the data range, so it does not start at zero.</p>
-  </div>
-  <div class="card"><h3>Unvalidated classes</h3><div class="grid g3" id="hyp"></div></div>
-</section>
-
-<!-- GEOAI STATUS -->
-<section id="ml">
-  <div class="note bad" style="margin-bottom:14px">
-    <b>No model has been trained.</b> This module is a status panel, not a model output. The demo
-    does not fit, train or evaluate any model, and makes no accuracy claim.
-  </div>
-  <div class="grid g2">
-    <div class="card"><h3>Exploratory relationship — not a predictive model</h3><div id="scatter"></div>
-      <p class="sub" style="margin:8px 0 0" id="ml-note"></p>
     </div>
     <div>
-      <div class="card" style="margin-bottom:14px"><h3>Why there is no model</h3>
-        <p style="margin:0 0 10px">Supervised classification needs reference labels. None exist for
-        C3, C4 or C5, and the proxy classes C1–C0 are derived from the same water record they would
-        be evaluated against — training on them would measure internal consistency, not accuracy.</p>
-        <p class="sub" style="margin:0">The relationship plotted on the left is an observation, not a
-        prediction. It was documented in Stage A and is reproduced here without refitting.</p>
+      <div class="card">
+        <h3>Hakimlər və ekspertlər üçün maraq doğuran tərəflər</h3>
+        <p class="muted small" style="margin:0">Caspian EcoGeoAI yalnız peyk təsvirlərinin emalı ilə
+          məhdudlaşmır: Xəzər dənizində səviyyə dəyişmələrinin sahil və su-bataqlıq landşaftlarında
+          yaratdığı məkan dəyişikliklərini uzunmüddətli müşahidə məlumatları əsasında qiymətləndirir və
+          nəticələri xəritə və ölçülə bilən göstəricilər formasında təqdim edir. Bu, layihəni həm elmi,
+          həm də tətbiqi baxımdan əhəmiyyətli edir.</p>
       </div>
-      <div class="card"><h3>What a real prototype requires</h3><ul id="blocked" style="margin:0;padding-left:18px;color:var(--dim)"></ul></div>
+      <div class="card" style="margin-top:16px">
+        <h3>Məsul şəxs</h3>
+        <table>
+          <tr><td>Ad, soyad</td><td class="muted">Türkan Məmişova</td></tr>
+          <tr><td>Müəssisə</td><td class="muted">Bakı Dövlət Universiteti</td></tr>
+          <tr><td>Fakültə</td><td class="muted">Ekologiya və torpaqşünaslıq fakültəsi</td></tr>
+          <tr><td>Kafedra</td><td class="muted">Coğrafi ekologiya kafedrası</td></tr>
+        </table>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Əhatə dairəsi</h3>
+        <table>
+          <tr><td>Ərazi</td><td class="num">1 046,83 km²</td></tr>
+          <tr><td>Dövr</td><td class="num">2000–2025</td></tr>
+          <tr><td>Sensor-il</td><td class="num">61 yoxlanılmış / 44 qəbul</td></tr>
+          <tr><td>Proyeksiya</td><td class="num">EPSG:32639</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3>Nəticələrdən istifadə qaydası</h3>
+    <p class="muted small" style="margin:0">Göstəricilər ilkin xarakter daşıyır və müstəqil istinad
+      məlumatları ilə validasiya olunmayıb. Qərar qəbul edən sənədlərdə istifadə üçün əlavə yerüstü
+      yoxlama tələb olunur. Platforma elmi şəffaflıq üçün qurulub: hesablanmayan göstərici
+      «hesablanmayıb» kimi göstərilir.</p>
+  </div>
+</section>
+
+<!-- 01 LAYİHƏ HAQQINDA -->
+
+
+<!-- 02 TƏDQİQAT ƏRAZİSİ -->
+<section id="aoi">
+  <div class="sec-head">
+    <div class="kicker">02 · Ərazi</div>
+    <h2>Tədqiqat ərazisi</h2>
+    <p>Qızılağac körfəzinin təsdiqlənmiş AOI sərhədi. Sərhəd layihənin shapefile faylından olduğu
+      kimi götürülüb; bufer və ya törəmə maska deyil.</p>
+  </div>
+  <div class="grid g2">
+    <div class="card pad0">
+      <div class="map-shell" id="aoi-map">
+        <div class="map-stage" id="aoi-stage">
+          <img id="aoi-img" src="data/map/strata.png" alt="AOI sərhədi">
+        </div>
+        <div class="map-tools">
+          <button data-map="aoi" data-act="in" title="Yaxınlaşdır">+</button>
+          <button data-map="aoi" data-act="out" title="Uzaqlaşdır">−</button>
+          <button data-map="aoi" data-act="fit" class="wide" title="AOI-ni sığdır">Sığdır</button>
+        </div>
+        <div class="hud">
+          <span id="aoi-coord">Şərq —  Şimal —</span>
+          <span><span class="scalebar" id="aoi-bar"></span><span id="aoi-barlbl"></span></span>
+          <span><b id="aoi-zoom">1,00×</b></span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Ərazi göstəriciləri</h3>
+        <table>
+          <tr><td>Sahə</td><td class="num" id="aoi-area">—</td></tr>
+          <tr><td>Perimetr</td><td class="num">127,59 km</td></tr>
+          <tr><td>Mənbə koordinat sistemi</td><td class="num">EPSG:32639 (WGS 84 / UTM 39N)</td></tr>
+          <tr><td>Şərq sərhədi (min–max)</td><td class="num" id="aoi-x">—</td></tr>
+          <tr><td>Şimal sərhədi (min–max)</td><td class="num" id="aoi-y">—</td></tr>
+          <tr><td>Yaxınlıq dərəcəsi</td><td class="num">UTM 39N · 30 m / 20 m tor</td></tr>
+        </table>
+        <div class="note info" style="margin-top:12px">Xəritə üzərində koordinatlar AOI sərhədləri
+          əsasında təxmini hesablanır (±1 piksel). Dəqiq koordinat üçün mənbə shapefile istifadə edilməlidir.</div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Xəritə qatları</h3>
+        <div class="row">
+          <button class="btn on" data-layer="aoi-strata">Landşaft sinifləri</button>
+          <button class="btn" data-layer="aoi-occ">Su təkrarlanması</button>
+          <button class="btn" data-layer="aoi-shore">2022 sahil xətti</button>
+        </div>
+        <div class="legend" id="aoi-legend"></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- EXPORT -->
-<section id="exp">
-  <div class="card">
-    <h3>Export</h3>
-    <p class="sub">All exports are derived from the approved Stage 5 dataset and carry a DEMO marker column.</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
-      <button class="act" onclick="dl('annual')">Annual water area (CSV)</button>
-      <button class="act" onclick="dl('accepted')">Accepted sensor-years (CSV)</button>
-      <button class="act" onclick="dl('classes')">Stage A class areas (CSV)</button>
-      <button class="act" onclick="dl('geoai')">Level–area observations (CSV)</button>
+<!-- 03 PEYK MƏLUMATLARI -->
+<section id="sat">
+  <div class="sec-head">
+    <div class="kicker">03 · Məlumat bazası</div>
+    <h2>Peyk məlumatları</h2>
+    <p>2000–2025-ci illər üzrə optik və radar məlumat mənbələri. Hər sensor-il üzrə səhnə sayı və
+      buludsuz yay səhnələrinin mövcudluğu arxivdən götürülüb.</p>
+  </div>
+  <div class="grid g3" id="sensor-cards"></div>
+  <div class="card" style="margin-top:16px">
+    <h3>Çəkiliş örtüyü — 2000–2025</h3>
+    <div class="tbl-wrap"><table id="cov-table"></table></div>
+    <div class="legend" style="margin-top:12px">
+      <span><i class="sw" style="background:#123b2c;border:1px solid #1c5b45"></i>Buludsuz yay səhnəsi var</span>
+      <span><i class="sw" style="background:#3a2c0c;border:1px solid #6b4d12"></i>Çəkiliş var, buludsuz yay səhnəsi yox</span>
+      <span><i class="sw" style="background:#131c28;border:1px solid var(--line)"></i>Arxivdə çəkiliş yoxdur</span>
     </div>
-    <table id="t-export" style="margin-top:16px"></table>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <h3>Məlumatı olmayan illər</h3>
+      <div id="missing-years"></div>
+    </div>
+    <div class="card">
+      <h3>Sentinel-1 SAR</h3>
+      <div class="note bad" id="s1-note"></div>
+      <p class="muted small" style="margin:10px 0 0">Radar məlumatı arxivdə yoxdur; bölmə 10-da
+        konseptual modul kimi təqdim olunur.</p>
+    </div>
   </div>
 </section>
+
+<!-- 04 SU SƏTHİNİN DİNAMİKASI -->
+<section id="water">
+  <div class="sec-head">
+    <div class="kicker">04 · Dinamika</div>
+    <h2>Su səthinin dinamikası</h2>
+    <p>İllik yay su sahəsi (Mərhələ 5). Sıra 2000–2025-ci illəri əhatə edir; məlumatı olmayan illər
+      gizlədilmir və interpolyasiya edilmir.</p>
+  </div>
+  <div class="card">
+    <h3>İllik su sahəsi, km² — 2000–2025</h3>
+    <div id="water-chart"></div>
+    <p class="muted small" style="margin:8px 0 0">Hər il üzrə qəbul edilmiş sensor-illərin ortası;
+      şaquli xətlər sensorlar arasındakı minimum–maksimum aralığını göstərir. Kölgəli zolaqlar
+      qəbul edilmiş məlumatı olmayan illərdir.</p>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="kpi"><div class="lbl">Ən yüksək illik dəyər</div><div class="val" id="w-max">—</div>
+      <div class="hint" id="w-max-y"></div></div>
+    <div class="kpi"><div class="lbl">Ən aşağı illik dəyər</div><div class="val" id="w-min">—</div>
+      <div class="hint" id="w-min-y"></div></div>
+    <div class="kpi"><div class="lbl">24 ilin ortası</div><div class="val" id="w-mean">—</div>
+      <div class="hint">arxiv illik dəyərlərinin sadə ortası</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <h3>İl seçimi — MNDWI önizləməsi</h3>
+      <div class="row" style="margin-bottom:10px">
+        <button class="btn" id="pl-prev">‹ Əvvəlki il</button>
+        <button class="btn" id="pl-play">▶ Oynat</button>
+        <button class="btn" id="pl-next">Növbəti il ›</button>
+        <label class="small muted">İl <select id="sel-year"></select></label>
+        <label class="small muted">Sensor <select id="sel-sensor"></select></label>
+        <span class="chip" id="qc-chip">—</span>
+      </div>
+      <input type="range" id="pl-range" min="2000" max="2025" step="1" value="2000"
+             style="width:100%;accent-color:#22d3ee;margin:2px 0 0">
+      <div class="row" style="justify-content:space-between;margin:2px 0 10px">
+        <span class="small muted">2000</span>
+        <span class="small muted">2025</span>
+      </div>
+      <img id="preview" style="max-width:100%;max-height:400px;width:auto;margin:0 auto;border-radius:9px;display:block;background:#040a12" alt="MNDWI önizləməsi">
+      <div class="note bad" id="scene-empty" style="display:none;margin-top:10px">Bu il üçün seçilmiş
+        sensor üzrə qəbul edilmiş səhnə yoxdur. İl boşluq kimi göstərilir və interpolyasiya edilmir.</div>
+      <div class="tbl-wrap" style="margin-top:12px"><table id="scene-table"></table></div>
+    </div>
+    <div class="card">
+      <h3>Sensorlar üzrə müqayisə</h3>
+      <div class="tbl-wrap"><table id="cmp-table"></table></div>
+      <h3 style="margin-top:18px">2025-ci il müqayisəsi</h3>
+      <div id="cmp-2025"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 SPEKTRAL İNDEKSLƏR -->
+<section id="idx">
+  <div class="sec-head">
+    <div class="kicker">05 · İndekslər</div>
+    <h2>Spektral indekslər</h2>
+    <p>Hazırda yalnız MNDWI indeksi hesablanmış və arxivlənmişdir. Digər indekslər üçün məhsul
+      yoxdur; onlar konseptual səviyyədə təqdim olunur və real nəticə kimi göstərilmir.</p>
+  </div>
+  <div class="grid g3" id="idx-cards"></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <h3>MNDWI — hesablanmış məhsul</h3>
+      <p class="muted small" style="margin:0 0 10px">MNDWI = (Yaşıl − SWIR1) / (Yaşıl + SWIR1).
+        Hər il üçün ayrıca Otsu həddi tətbiq edilir. Aşağıdakı görüntü arxivlənmiş MNDWI + təsnifat
+        önizləməsidir.</p>
+      <div class="row" style="margin-bottom:10px">
+        <label class="small muted">İl <select id="idx-year"></select></label>
+        <span class="chip ok" id="idx-qc">Hesablanıb</span>
+      </div>
+      <img id="idx-preview" style="max-width:100%;max-height:360px;width:auto;margin:0 auto;border-radius:9px;display:block;background:#040a12" alt="MNDWI önizləməsi">
+      <div class="note bad" id="idx-empty" style="display:none;margin-top:10px">Bu il üçün qəbul
+        edilmiş MNDWI məhsulu yoxdur.</div>
+    </div>
+    <div class="card">
+      <h3>Konseptual nümunə — hesablanmamış indeks</h3>
+      <p class="muted small" style="margin:0 0 10px">Aşağıdakı blok interfeysin gələcək funksionallığını
+        göstərir. Bu, real hesablanmış məhsul deyil və heç bir rəqəm ehtiva etmir.</p>
+      <div style="border:2px dashed var(--line2);border-radius:12px;padding:26px;text-align:center;
+                  background:repeating-linear-gradient(45deg,#0a1526,#0a1526 10px,#0c1a2e 10px,#0c1a2e 20px)">
+        <div class="chip plan" style="margin-bottom:10px">KONSEPTUAL NÜMUNƏ</div>
+        <div style="font-size:13px;color:var(--dim)">NDVI / NDMI / NDWI / SAVI xəritələri burada
+          göstəriləcək</div>
+        <div class="small muted" style="margin-top:6px">Məhsul hazır olduqda avtomatik aktivləşir</div>
+      </div>
+      <table style="margin-top:14px">
+        <tr><th>İndeks</th><th>Status</th><th>Məhsul</th></tr>
+        <tr><td>NDVI</td><td><span class="chip plan">Hesablanmayıb</span></td><td class="muted">yoxdur</td></tr>
+        <tr><td>MNDWI</td><td><span class="chip ok">Hesablanıb</span></td><td class="muted">44 sensor-il</td></tr>
+        <tr><td>NDMI</td><td><span class="chip plan">Hesablanmayıb</span></td><td class="muted">yoxdur</td></tr>
+        <tr><td>NDWI</td><td><span class="chip plan">Hesablanmayıb</span></td><td class="muted">yoxdur</td></tr>
+        <tr><td>SAVI</td><td><span class="chip plan">Hesablanmayıb</span></td><td class="muted">yoxdur</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 06 SAHİL XƏTTİNİN DİNAMİKASI -->
+<section id="shore">
+  <div class="sec-head">
+    <div class="kicker">06 · Sahil xətti</div>
+    <h2>Sahil xəttinin dinamikası</h2>
+    <p>2022-ci il üçün açıq su sahil xətti vektorları (Landsat 8 və Sentinel-2). Bu qatlar
+      avtomatik MNDWI/Otsu çıxarışıdır və müstəqil istinad məlumatları ilə validasiya olunmayıb.</p>
+  </div>
+  <div class="grid g2">
+    <div class="card pad0">
+      <div class="map-shell" id="shore-map">
+        <div class="map-stage" id="shore-stage">
+          <img id="shore-img" src="data/strata_map_shorelines.png" alt="2022 sahil xətti">
+        </div>
+        <div class="map-tools">
+          <button data-map="shore" data-act="in" title="Yaxınlaşdır">+</button>
+          <button data-map="shore" data-act="out" title="Uzaqlaşdır">−</button>
+          <button data-map="shore" data-act="fit" class="wide" title="Sığdır">Sığdır</button>
+        </div>
+        <div class="hud">
+          <span id="shore-coord">Şərq —  Şimal —</span>
+          <span><span class="scalebar" id="shore-bar"></span><span id="shore-barlbl"></span></span>
+          <span><b id="shore-zoom">1,00×</b></span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>2022 pilot qatları</h3>
+        <div class="tbl-wrap"><table id="shore-table"></table></div>
+        <div class="note" style="margin-top:12px" id="shore-note"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>İllərin müqayisəsi</h3>
+        <p class="muted small" style="margin:0">Arxivdə yalnız 2022-ci il üçün çıxarılmış sahil xətti
+          vektorları mövcuddur. Digər illər üzrə sahil xətti çıxarılmadığı üçün müqayisə aparılmır və
+          boşluqlar doldurulmur.</p>
+        <table style="margin-top:10px">
+          <tr><th>İl</th><th>Landsat 8</th><th>Sentinel-2</th><th>Status</th></tr>
+          <tr><td>2022</td><td class="num">164,62 km</td><td class="num">177,03 km</td>
+            <td><span class="chip warn">Pilot</span></td></tr>
+          <tr><td>2000–2021, 2023–2025</td><td class="muted">—</td><td class="muted">—</td>
+            <td><span class="chip plan">Çıxarılmayıb</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>DSAS metodologiyası — konseptual analiz</h3>
+    <p class="muted small" style="margin:0 0 12px">DSAS (Digital Shoreline Analysis System)
+      metodologiyası üzrə transsekt əsaslı sürət göstəriciləri planlaşdırılır. Aşağıdakı kartlar
+      göstəricilərin nəyi ifadə etdiyini izah edir; <b>heç biri hesablanmamışdır</b> və real nəticə
+      kimi təqdim olunmur.</p>
+    <div class="grid g3">
+      <div class="card" style="background:var(--panel3)">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <b>EPR</b><span class="chip plan">Hesablanmayıb</span></div>
+        <p class="muted small" style="margin:0">End Point Rate — ilk və son sahil xətti arasındakı
+          ümumi yerdəyişmənin illərə bölünməsi. Tələb: ən azı iki tarixli sahil xətti.</p>
+      </div>
+      <div class="card" style="background:var(--panel3)">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <b>NSM</b><span class="chip plan">Hesablanmayıb</span></div>
+        <p class="muted small" style="margin:0">Net Shoreline Movement — transsekt boyunca ümumi
+          məsafə dəyişməsi (metr). Tələb: çoxillik, eyni metodla çıxarılmış sahil xətləri.</p>
+      </div>
+      <div class="card" style="background:var(--panel3)">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <b>LRR</b><span class="chip plan">Hesablanmayıb</span></div>
+        <p class="muted small" style="margin:0">Linear Regression Rate — bütün tarixlər üzrə xətti
+          reqressiya meyli. Tələb: ən azı 3–5 tarixli sahil xətti və qeyri-müəyyənlik qiymətləndirməsi.</p>
+      </div>
+    </div>
+    <div class="note" style="margin-top:14px">Hazırda arxivdə bir tarix (2022) olduğu üçün sürət
+      göstəriciləri hesablana bilməz. Göstəricilər yalnız çoxillik sahil xətti sırası yarandıqdan
+      sonra hesablanacaq.</div>
+  </div>
+</section>
+
+<!-- 07 XƏZƏR DƏNİZİNİN SƏVİYYƏSİ -->
+<section id="level">
+  <div class="sec-head">
+    <div class="kicker">07 · Hidrologiya</div>
+    <h2>Xəzər dənizinin səviyyəsi</h2>
+    <p>2000–2025-ci illər üzrə aylıq səviyyə sırası (arxivlənmiş altimetriya məlumatı). Səviyyə
+      dəyərləri regional altimetriya proksisidir.</p>
+  </div>
+  <div class="card">
+    <h3>Aylıq səviyyə, m — 2000–2025</h3>
+    <div id="level-chart"></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <h3>İllik orta səviyyə, m</h3>
+      <div id="level-annual"></div>
+      <p class="muted small" style="margin:8px 0 0">Aylıq arxiv dəyərlərinin illik ortası —
+        yalnız göstərmə üçün sadə orta.</p>
+    </div>
+    <div class="card">
+      <h3>Səviyyə–sahə əlaqəsi</h3>
+      <div id="level-scatter"></div>
+      <p class="muted small" style="margin:8px 0 0" id="level-note"></p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Çoxillik səviyyə sırası — 1922–2025</h3>
+    <p class="muted small" style="margin:0 0 10px">İllik orta səviyyə, m BS. Sıra istifadəçi
+      tərəfindən verilmişdir; ilkin mənbə sənəddə göstərilməyib. 1966, 1967, 1981 və 1982-ci illər
+      üçün dəyər yoxdur — boşluqlar interpolyasiya edilmir.</p>
+    <div id="hist-chart"></div>
+    <div class="row" style="gap:22px;margin-top:10px" id="hist-kpi"></div>
+    <details style="margin-top:12px">
+      <summary class="small muted" style="cursor:pointer">Bütün illər üzrə cədvəl (100 qeyd)</summary>
+      <div class="tbl-wrap" style="max-height:320px;overflow:auto;margin-top:10px">
+        <table id="hist-table"></table>
+      </div>
+    </details>
+  </div>
+
+  <div class="grid g3" style="margin-top:16px">
+    <div class="kpi"><div class="lbl">Ən yüksək aylıq səviyyə</div><div class="val" id="l-max">—</div>
+      <div class="hint" id="l-max-m"></div></div>
+    <div class="kpi"><div class="lbl">Ən aşağı aylıq səviyyə</div><div class="val" id="l-min">—</div>
+      <div class="hint" id="l-min-m"></div></div>
+    <div class="kpi"><div class="lbl">Çoxillik dəyişmə</div><div class="val" id="l-delta">—</div>
+      <div class="hint">ilk və son arxiv ayları arasında</div></div>
+  </div>
+</section>
+
+<!-- 08 EKOLOJİ GÖSTƏRİCİLƏR -->
+<section id="eco">
+  <div class="sec-head">
+    <div class="kicker">08 · Ekologiya</div>
+    <h2>Ekoloji göstəricilər</h2>
+    <p>Su-bataqlıq sahələri, bitki örtüyü və landşaft dəyişiklikləri üzrə mövcud göstəricilər.
+      Məkan məlumatı olmayan göstəricilər xəritədə lokalizasiya edilmir.</p>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Su-bataqlıq sinifləri (Mərhələ A)</h3>
+      <div class="tbl-wrap"><table id="eco-classes"></table></div>
+      <div class="legend" id="eco-legend"></div>
+      <p class="muted small" style="margin:10px 0 0">Sinif sahələrinin cəmi 1 046,7 km²-dir; bu, AOI
+        sahəsindən 0,1 km² azdır, çünki siniflər sərhədi kəsən 30 m hüceyrələr üzrə hesablanır.</p>
+    </div>
+    <div class="card pad0">
+      <img src="data/map/occurrence.png" style="width:100%;display:block;border-radius:12px 12px 0 0"
+           alt="Su təkrarlanması 2000–2025">
+      <div style="padding:14px 16px">
+        <h3>Su təkrarlanması 2000–2025</h3>
+        <p class="muted small" style="margin:0 0 8px">Müşahidələrin 30 m hüceyrə üzrə su kimi təsnif
+          olunan payı: 0 = heç vaxt su olmayıb, 1 = həmişə su olub.</p>
+        <div class="row" style="gap:8px">
+          <span class="small muted">0</span>
+          <span style="flex:1;height:9px;border-radius:4px;background:linear-gradient(90deg,#0e2642,#6ec1ff)"></span>
+          <span class="small muted">1,0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <b>Bitki örtüyü (NDVI)</b><span class="chip plan">Hesablanmayıb</span></div>
+      <p class="muted small" style="margin:0">NDVI məhsulu arxivdə yoxdur. Bitki örtüyü üzrə
+        kəmiyyət göstəricisi təqdim edilmir.</p>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <b>Biomüxtəliflik</b><span class="chip plan">Məkan məlumatı yoxdur</span></div>
+      <p class="muted small" style="margin:0">Növlərin paylanması üzrə məkan məlumatı mövcud deyil;
+        göstərici xəritədə lokalizasiya edilmir.</p>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px">
+        <b>Ekoloji risk</b><span class="chip warn">Konseptual</span></div>
+      <p class="muted small" style="margin:0">Risk qiymətləndirməsi su sahəsinin azalması tendensiyasına
+        əsaslanan keyfiyyət şərhidir; kəmiyyət risk modeli qurulmamışdır.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Landşaft dəyişiklikləri — status</h3>
+    <table>
+      <tr><th>Göstərici</th><th>Mənbə</th><th>Status</th></tr>
+      <tr><td>Su sahəsinin illik dəyişməsi</td><td>Mərhələ 5 illik sıra</td>
+        <td><span class="chip ok">Hesablanıb</span></td></tr>
+      <tr><td>Su-bataqlıq sinifləri (C1–C0)</td><td>Mərhələ A təkrarlanma təbəqələri</td>
+        <td><span class="chip warn">Proksi siniflər</span></td></tr>
+      <tr><td>Bitki örtüyü dəyişməsi</td><td>—</td><td><span class="chip plan">Hesablanmayıb</span></td></tr>
+      <tr><td>Çoxillik dəyişmə aşkarlanması</td><td>—</td><td><span class="chip plan">Hazırlanır</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 09 SENTINEL-1 SAR -->
+<section id="sar">
+  <div class="sec-head">
+    <div class="kicker">09 · Radar</div>
+    <h2>Sentinel-1 SAR analizi</h2>
+    <p>Radar məlumatı layihənin əhatə dairəsindən kənardadır və arxivdə heç bir SAR səhnəsi
+      saxlanmır. Bölmə status paneli və konseptual modul kimi təqdim olunur.</p>
+  </div>
+  <div class="note bad" style="margin-bottom:16px"><b>NO-GO.</b> Sentinel-1 SAR məlumatı mövcud
+    deyil. Su sərhədinin radar məlumatları ilə müəyyənləşdirilməsi aparılmamışdır və tamamlanmış
+    kimi göstərilmir.</div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Kanallar və orbit</h3>
+      <table>
+        <tr><th>Parametr</th><th>Status</th></tr>
+        <tr><td>VV kanalı</td><td><span class="chip no">Məlumat yoxdur</span></td></tr>
+        <tr><td>VH kanalı</td><td><span class="chip no">Məlumat yoxdur</span></td></tr>
+        <tr><td>Orbit konfiqurasiyası</td><td><span class="chip plan">Müəyyən edilməyib</span></td></tr>
+        <tr><td>Keyfiyyətə nəzarət</td><td><span class="chip plan">Aparılmayıb</span></td></tr>
+        <tr><td>Kalibrləmə</td><td><span class="chip plan">Aparılmayıb</span></td></tr>
+      </table>
+      <div class="note" style="margin-top:12px" id="sar-note"></div>
+    </div>
+    <div class="card">
+      <h3>SAR emal mərhələləri — konseptual</h3>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div><b>Orbital məlumat və kalibrləmə</b>
+          <span>Dəqiq orbit faylları, radiometrik kalibrləmə — planlaşdırılır.</span></div></div>
+        <div class="step"><div class="n">2</div><div><b>Speckle filtri</b>
+          <span>Refined Lee / Gamma MAP — planlaşdırılır.</span></div></div>
+        <div class="step"><div class="n">3</div><div><b>Ərazi korreksiyası</b>
+          <span>Range-Doppler terrain correction, EPSG:32639 — planlaşdırılır.</span></div></div>
+        <div class="step"><div class="n">4</div><div><b>Su sərhədinin çıxarılması</b>
+          <span>VV/VH hədləşdirməsi və su maskası — planlaşdırılır.</span></div></div>
+        <div class="step"><div class="n">5</div><div><b>Optik məlumatla müqayisə</b>
+          <span>MNDWI maskası ilə uyğunluq qiymətləndirməsi — planlaşdırılır.</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Konseptual modul — radar əsaslı su sərhədi</h3>
+    <div style="border:2px dashed var(--line2);border-radius:12px;padding:24px;text-align:center;
+                background:repeating-linear-gradient(45deg,#0a1526,#0a1526 10px,#0c1a2e 10px,#0c1a2e 20px)">
+      <div class="chip plan" style="margin-bottom:10px">KONSEPTUAL MODUL · MƏLUMAT TƏLƏB OLUNUR</div>
+      <p class="muted small" style="margin:0 auto;max-width:620px">Modul aktivləşdirildikdə VV/VH
+        kanalları üzrə su sərhədi çıxarılacaq və optik MNDWI nəticələri ilə müqayisə ediləcək.
+        Hazırda heç bir radar məhsulu yoxdur.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 10 GEOAI -->
+<section id="geoai">
+  <div class="sec-head">
+    <div class="kicker">10 · Süni intellekt</div>
+    <h2>GeoAI və maşın öyrənməsi</h2>
+    <p>Model arxitekturası və gələcək iş axını. <b>Heç bir model öyrədilməmişdir</b>; bölmə
+      status paneli kimi təqdim olunur və dəqiqlik iddiası irəli sürmür.</p>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <h3>GeoAI arxitekturası</h3>
+    <div class="flow">
+      <span class="node">Peyk məlumatı</span><span class="arr">→</span>
+      <span class="node">Bulud maskalama</span><span class="arr">→</span>
+      <span class="node">Median kompozit</span><span class="arr">→</span>
+      <span class="node">Spektral indekslər</span><span class="arr">→</span>
+      <span class="node">Seqmentasiya modeli</span><span class="arr">→</span>
+      <span class="node">Validasiya</span><span class="arr">→</span>
+      <span class="node">Monitorinq paneli</span>
+    </div>
+    <p class="muted small" style="margin:12px 0 0">Arxitekturanın ilk dörd mərhələsi arxivdə
+      mövcuddur (Mərhələ 1–5). Model, validasiya və avtomatlaşdırılmış monitorinq mərhələləri
+      hazır deyil.</p>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>İş axını — status</h3>
+      <table>
+        <tr><th>Mərhələ</th><th>Status</th></tr>
+        <tr><td>Təlim məlumatlarının hazırlanması</td><td><span class="chip plan">Başlanmayıb</span></td></tr>
+        <tr><td>Etalon (istinad) məlumat bazası</td><td><span class="chip no">Mövcud deyil</span></td></tr>
+        <tr><td>Model təlimi</td><td><span class="chip plan">Aparılmayıb</span></td></tr>
+        <tr><td>Validasiya (IoU / F1)</td><td><span class="chip plan">Mümkün deyil</span></td></tr>
+        <tr><td>Təsnifat və proqnozlaşdırma</td><td><span class="chip plan">Mövcud deyil</span></td></tr>
+        <tr><td>Avtomatlaşdırılmış monitorinq</td><td><span class="chip plan">Planlaşdırılır</span></td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Niyə model yoxdur</h3>
+      <p class="muted small" style="margin:0 0 10px">Nəzarətli təsnifat istinad etiketləri tələb edir.
+        C3, C4 və C5 üçün belə etiketlər yoxdur; C1–C0 proksi sinifləri isə elə həmin su qeydindən
+        törədilir ki, model onlara görə qiymətləndiriləcəkdi — onlar üzərində öyrətmə dəqiqliyi deyil,
+        daxili uzlaşmanı ölçərdi.</p>
+      <h3 style="margin-top:6px">Real prototip üçün tələblər</h3>
+      <ul class="clean" id="geoai-blocked"></ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Konseptual modul — avtomatlaşdırılmış monitorinq</h3>
+    <div style="border:2px dashed var(--line2);border-radius:12px;padding:24px;text-align:center;
+                background:repeating-linear-gradient(45deg,#0a1526,#0a1526 10px,#0c1a2e 10px,#0c1a2e 20px)">
+      <div class="chip plan" style="margin-bottom:10px">KONSEPTUAL İNTERFEYS</div>
+      <p class="muted small" style="margin:0 auto;max-width:640px">Model hazır olduqda bu blokda yeni
+        səhnələrin avtomatik emalı, su maskasının yenilənməsi və qeyri-müəyyənlik xəritəsi
+        göstəriləcək.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 METODOLOGİYA -->
+<section id="method">
+  <div class="sec-head">
+    <div class="kicker">11 · Metod</div>
+    <h2>Metodologiya</h2>
+    <p>Emal zənciri yeddi mərhələdən ibarətdir. Bütün addımlar skriptlərlə sənədləşdirilib və
+      təkrar icra üçün açıqdır.</p>
+  </div>
+  <div class="grid g2">
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><b>Məlumatların toplanması</b>
+        <span>Landsat 5/7/8/9 C2 L2 və Sentinel-2 SR Harmonized səhnələri, 2000–2025.</span></div></div>
+      <div class="step"><div class="n">2</div><div><b>İlkin emal</b>
+        <span>Bulud və kölgə maskalama, 48 günlük yay pəncərəsi üzrə median kompozit.</span></div></div>
+      <div class="step"><div class="n">3</div><div><b>Spektral indekslərin hesablanması</b>
+        <span>MNDWI hesablanır; hər il üçün ayrıca Otsu həddi tətbiq edilir.</span></div></div>
+      <div class="step"><div class="n">4</div><div><b>Təsnifat</b>
+        <span>Su / quru ayrımı; AOI daxilində piksel-səviyyəli maska.</span></div></div>
+      <div class="step"><div class="n">5</div><div><b>Məkan-statistik təhlil</b>
+        <span>Su sahəsinin hesablanması, illik sıra, səviyyə ilə müqayisə.</span></div></div>
+      <div class="step"><div class="n">6</div><div><b>Keyfiyyətə nəzarət</b>
+        <span>Etibarlı örtük, Otsu ayrıcılığı və səhnə sayı meyarları üzrə qəbul/rədd.</span></div></div>
+      <div class="step"><div class="n">7</div><div><b>Nəticələrin qiymətləndirilməsi</b>
+        <span>Qeyri-müəyyənliyin göstərilməsi, məhdudiyyətlərin sənədləşdirilməsi.</span></div></div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Keyfiyyət meyarları</h3>
+        <table>
+          <tr><th>Meyar</th><th>Rol</th></tr>
+          <tr><td>Etibarlı örtük</td><td class="muted">Səhnənin AOI daxilində etibarlı piksel payı</td></tr>
+          <tr><td>Otsu ayrıcılığı</td><td class="muted">Su/quru sinifləri arasında ayrılma dərəcəsi</td></tr>
+          <tr><td>Səhnə sayı</td><td class="muted">Kompozitə daxil olan müşahidə sayı</td></tr>
+          <tr><td>Vahid metodologiya</td><td class="muted">Bütün illər üzrə eyni emal zənciri</td></tr>
+        </table>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h3>Qəbul nəticəsi</h3>
+        <div class="grid g3">
+          <div class="kpi"><div class="lbl">Yoxlanılmış</div><div class="val">61</div></div>
+          <div class="kpi"><div class="lbl">Qəbul</div><div class="val" style="color:var(--green)">44</div></div>
+          <div class="kpi"><div class="lbl">Rədd</div><div class="val" style="color:var(--red)">17</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 NƏTİCƏLƏR -->
+<section id="results">
+  <div class="sec-head">
+    <div class="kicker">12 · Nəticələr</div>
+    <h2>Nəticələr və göstəricilər</h2>
+    <p>Təsdiqlənmiş elmi nəticələr arxivlənmiş Mərhələ 4/5/A məhsullarından götürülüb.
+      Heç bir rəqəm yenidən hesablanmayıb.</p>
+  </div>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Əsas göstəricilər</h3>
+      <table>
+        <tr><th>Göstərici</th><th class="num">Dəyər</th><th>Qeyd</th></tr>
+        <tr><td>Su sahəsi 2000</td><td class="num">590,26 km²</td><td class="muted">Landsat 5</td></tr>
+        <tr><td>Su sahəsi 2025</td><td class="num">350,70 km²</td><td class="muted">Landsat 8</td></tr>
+        <tr><td>Ümumi azalma</td><td class="num" id="res-delta">—</td><td class="muted">2000 → 2025</td></tr>
+        <tr><td>Ən yüksək illik dəyər</td><td class="num" id="res-max">—</td><td class="muted" id="res-max-y"></td></tr>
+        <tr><td>Ən aşağı illik dəyər</td><td class="num" id="res-min">—</td><td class="muted" id="res-min-y"></td></tr>
+        <tr><td>Səviyyə–sahə meyli</td><td class="num">≈112 km²/m</td><td class="muted">L7 seriyası</td></tr>
+        <tr><td>Determinasiya əmsalı</td><td class="num">R² 0,960</td><td class="muted">n = 13</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Sensorlararası müqayisə — 2025</h3>
+      <div class="tbl-wrap"><table id="res-cmp"></table></div>
+      <p class="muted small" style="margin:10px 0 0">Fərqli sensorların fərqli fəza ayırdetməsi
+        (20 m / 30 m) və fərqli səhnə sayı olduğu üçün dəyərlər ciddi müqayisə oluna bilən deyil.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Məhdudiyyətlər və qeyri-müəyyənlik</h3>
+    <ul class="clean">
+      <li>İstinad sahil xəttinin sənədləşdirilmiş çəkiliş tarixi, təsvir mənbəyi və tərifi yoxdur;
+        buna görə o, müstəqil validasiya mənbəyi sayıla bilməz.</li>
+      <li>2002 və 2003-cü illər üzrə qəbul edilmiş məhsul yoxdur; həmin illər interpolyasiya edilmir.</li>
+      <li>Landsat 30 m, Sentinel-2 20 m fəza ayırdetməsi ilə işləyir; sensorlar arası müqayisədə bu
+        fərq nəzərə alınmalıdır.</li>
+      <li>Su sahəsi ilə dəniz səviyyəsi arasındakı əlaqə statistik assosiasiyadır, səbəb-nəticə
+        münasibəti deyil.</li>
+      <li>Nəzarətli seqmentasiya modeli öyrədilməmişdir; dəqiqlik (IoU/F1) göstəricisi yoxdur.</li>
+      <li>Qeyri-müəyyənlik əsasən səhnə sayı, bulud örtüyü və hədləşdirmə həssaslığı ilə bağlıdır.</li>
+    </ul>
+  </div>
+</section>
+
+
+
 </main>
 
 <footer>
-  Caspian EcoGeoAI · Gizilagaj Bay Pilot · DEMO build v2 ·
-  every figure here is preliminary and unvalidated · no reference labels, no VHR imagery, no model accuracy claim.
+  <div class="wrap">
+    <b>Caspian EcoGeoAI: Xəzəryanı landşaftların dinamikasının və ətraf mühit göstəricilərinin maşın öyrənməsi metodları əsasında monitorinqi — Qızılağac körfəzi pilot tədqiqatı</b> · DEMO v3 · 2000–2025 ·
+    bütün göstəricilər ilkin və validasiya olunmamışdır · istinad etiketləri yoxdur,
+    VHR təsviri yoxdur, model dəqiqliyi iddiası yoxdur.
+  </div>
 </footer>
 
-<script>
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-let P=null;
-const fmt=(v,d=0)=>v==null||isNaN(v)?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
-
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
-  $$('nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
-  $$('section').forEach(s=>s.classList.remove('on'));$('#'+b.dataset.t).classList.add('on');
-  if(b.dataset.t==='land') drawChart();
-  if(b.dataset.t==='ml') drawScatter();
-  if(b.dataset.t!=='tl') tlPause();
-  if(b.dataset.t==='map') mapEnsure();
-});
-
-fetch('data/demo_payload.json').then(r=>r.json()).then(d=>{P=d;init()});
-
-function init(){
-  // KPIs
-  $('#k-area').textContent=fmt(P.aoi.area_km2,1);
-  $('#k-acc').textContent=P.stage5.n_accepted;
-  $('#k-eval').textContent='of '+P.stage5.n_evaluated+' evaluated';
-  const yrs=P.stage5.years_present;
-  $('#k-yrs').textContent=yrs.length;
-  const all=[];for(let y=2000;y<=2025;y++)all.push(y);
-  const miss=all.filter(y=>!yrs.includes(y));
-  $('#k-gap').textContent='missing: '+(miss.join(', ')||'none');
-  const meanArea=P.stage5.accepted.reduce((a,r)=>a+r.water_area_km2,0)/P.stage5.accepted.length;
-  $('#k-water').textContent=fmt(meanArea,0);
-
-  // legend + class table
-  const legHtml=P.stage_a.map(c=>`<span><i class="sw" style="background:${c.colour}"></i>${c.code} · ${c.name}</span>`).join('');
-  $('#leg').innerHTML=legHtml; $('#leg2').innerHTML=legHtml;
-  $('#t-classes').innerHTML='<tr><th>Class</th><th>Rule</th><th style="text-align:right">km²</th><th style="text-align:right">% AOI</th></tr>'+
-    P.stage_a.map(c=>`<tr><td><i class="sw" style="background:${c.colour};margin-right:6px"></i>${c.code} ${c.name}</td><td class="sub">${c.rule}</td><td class="cell" style="text-align:right">${fmt(c.area_km2,2)}</td><td class="cell" style="text-align:right">${fmt(c.pct,2)}</td></tr>`).join('');
-
-  buildCoverage(); buildGaps(); buildSelectors(); buildHyp(); buildGeoAI(); buildShore();
-  buildExportTable(); tlInit();
-  bindShore('#ov-shore','#ov-map'); bindShore('#land-shore','#land-map'); drawChart();
-}
-
-function buildCoverage(){
-  const {sensors,sensor_names,years,grid}=P.coverage;
-  let h='<tr><th>Sensor</th>'+years.map(y=>`<th class="cell" title="${y}">${String(y).slice(2)}</th>`).join('')+'</tr>';
-  sensors.forEach(s=>{
-    h+=`<tr><td>${sensor_names[s]}</td>`;
-    years.forEach(y=>{
-      const g=grid[s+'|'+y];
-      if(!g){h+='<td class="cell na">·</td>';return}
-      const cls=g.summer_lowcloud>0?'good':'warn';
-      h+=`<td class="cell ${cls}" title="${s} ${y}: ${g.scenes} scenes, ${g.summer_lowcloud} clear summer">${g.scenes}</td>`;
-    });
-    h+='</tr>';
-  });
-  $('#t-cov').innerHTML=h;
-}
-
-function buildGaps(){
-  const all=[];for(let y=2000;y<=2025;y++)all.push(y);
-  const have=new Set(P.stage5.years_present);
-  const miss=all.filter(y=>!have.has(y));
-  $('#gaps').innerHTML=`<p style="margin:0 0 8px">Years with <b>no accepted</b> sensor-year: 
-    <b style="color:var(--amber)">${miss.join(', ')||'none'}</b></p>
-    <p class="sub" style="margin:0">24 of 26 years carry accepted data. Landsat 5 acquisitions effectively end 2011–2012;
-    Sentinel-2 begins 2015/2017 in this archive.</p>`;
-  $('#s1').textContent=P.sentinel1.note;
-}
-
-function buildSelectors(){
-  const acc=P.stage5.accepted;
-  const sensors=[...new Set(acc.map(r=>r.sensor))];
-  $('#sel-sensor').innerHTML=sensors.map(s=>`<option value="${s}">${P.coverage.sensor_names[s]||s}</option>`).join('');
-  const fillYears=()=>{
-    const s=$('#sel-sensor').value;
-    const ys=acc.filter(r=>r.sensor===s).map(r=>r.year).sort();
-    $('#sel-year').innerHTML=ys.map(y=>`<option>${y}</option>`).join('');
-    showScene();
-  };
-  $('#sel-sensor').onchange=fillYears; $('#sel-year').onchange=showScene;
-  fillYears();
-
-  const ys=P.stage5.years_present;
-  const opts=ys.map(y=>`<option>${y}</option>`).join('');
-  $('#cmp-a').innerHTML=opts; $('#cmp-b').innerHTML=opts;
-  $('#cmp-a').value=ys[0]; $('#cmp-b').value=ys[ys.length-1];
-  $('#cmp-a').onchange=$('#cmp-b').onchange=showCompare;
-  showCompare();
-}
-
-function showScene(){
-  const s=$('#sel-sensor').value, y=+$('#sel-year').value;
-  const r=P.stage5.accepted.find(x=>x.sensor===s&&x.year===y);
-  if(!r)return;
-  const key=s+'_'+y;
-  $('#preview').src=P.previews.includes(key)?'data/previews/'+key+'.png':'';
-  $('#preview').alt=key;
-  const qc=r.confidence_level||'PASS';
-  $('#pill-qc').textContent='QC gate: '+qc;
-  $('#pill-qc').title='Stage 5 QC gate on input data quality (coverage, Otsu separability, scene count). '
-    +'It does not grade the accuracy of the water map, which has no independent reference data.';
-  const rows=[['Water area',fmt(r.water_area_km2,1)+' km²'],['Valid coverage',fmt(r.valid_coverage,3)],
-    ['Mean observations',fmt(r.mean_observations,1)],['Otsu threshold',fmt(r.otsu_threshold,3)],
-    ['Otsu separability',fmt(r.otsu_separability,3)],['Scenes',r.n_scenes]];
-  $('#t-scene').innerHTML='<tr><th>Metric</th><th style="text-align:right">Value</th></tr>'+
-    rows.map(([a,b])=>`<tr><td>${a}</td><td class="cell" style="text-align:right">${b}</td></tr>`).join('');
-}
-
-function showCompare(){
-  const a=+$('#cmp-a').value, b=+$('#cmp-b').value;
-  const pick=y=>{const r=P.stage5.accepted.filter(x=>x.year===y);return r[0]};
-  const ra=pick(a), rb=pick(b);
-  // Two decimals so the stated difference reconciles with the two values shown.
-  if(ra){$('#cmp-img-a').src='data/previews/'+ra.sensor+'_'+a+'.png';$('#cmp-lbl-a').textContent=a+' · '+ra.sensor+' · '+fmt(ra.water_area_km2,2)+' km²';}
-  if(rb){$('#cmp-img-b').src='data/previews/'+rb.sensor+'_'+b+'.png';$('#cmp-lbl-b').textContent=b+' · '+rb.sensor+' · '+fmt(rb.water_area_km2,2)+' km²';}
-  if(ra&&rb){
-    const d=rb.water_area_km2-ra.water_area_km2;
-    $('#cmp-delta').innerHTML=`<div class="note ${d<0?'bad':'ok'}">Difference between the two frames: <b>${d>0?'+':''}${fmt(d,2).replace('-','\u2212')} km²</b>
-      (${fmt(ra.water_area_km2,2)} → ${fmt(rb.water_area_km2,2)}). Different sensors and years —
-      a visual comparison, not a change detection result.</div>`;
-  }
-}
-
-function buildHyp(){
-  $('#hyp').innerHTML=P.unvalidated.map(u=>`<div class="card" style="background:var(--panel2)">
-    <span class="pill hyp">UNVALIDATED</span>
-    <div style="margin-top:8px;font-weight:600">${u.code} · ${u.name}</div>
-    <p class="sub" style="margin:6px 0 0">${u.note}</p></div>`).join('');
-}
-
-function buildShore(){
-  const S=P.shorelines;
-  const swatch=c=>`<i style="width:18px;height:3px;background:${c};display:inline-block;border-radius:2px"></i>`;
-  const legend=S.layers.map(l=>`<span>${swatch(l.colour)}${l.label} 2022 · ${l.length_km} km</span>`).join('');
-  $('#leg-shore').innerHTML=legend;
-  $('#leg-shore2').innerHTML=legend;
-
-  $('#t-shore').innerHTML='<tr><th>Layer</th><th style="text-align:right">Features</th><th style="text-align:right">km</th></tr>'+
-    S.layers.map(l=>`<tr><td><i style="display:inline-block;width:12px;height:3px;background:${l.colour};margin-right:6px;vertical-align:middle"></i>${l.label}</td>
-      <td class="cell" style="text-align:right">${l.features}</td><td class="cell" style="text-align:right">${l.length_km}</td></tr>`).join('')+
-    `<tr><td class="sub">Window</td><td class="sub" colspan="2" style="text-align:right">${S.window}</td></tr>`+
-    `<tr><td class="sub">CRS</td><td class="sub" colspan="2" style="text-align:right">${S.crs} ${S.aoi_crs_match?'· matches AOI':'· MISMATCH'}</td></tr>`+
-    `<tr><td class="sub">Inside AOI</td><td class="sub" colspan="2" style="text-align:right">100% of length</td></tr>`;
-
-  $('#shore-note').innerHTML=`<b>Not validated.</b> ${S.caveats[0]} ${S.caveats[1]} `+
-    `<span class="sub">Source: ${S.source}</span>`;
-}
-
-function bindShore(cbId,imgId){
-  const cb=$(cbId), im=$(imgId);
-  if(!cb||!im)return;
-  cb.onchange=()=>{im.src=cb.checked?'data/strata_map_shorelines.png':'data/strata_map.png'};
-}
-
-const M={s:1,tx:0,ty:0,min:.12,max:8,g:null,L:null,sel:'strata',ready:false,drag:null};
-
-const MAP_LAYERS={
-  strata:{name:'Stage A — landscape classes',on:true,id:'ly-strata',
-    sw:'linear-gradient(90deg,#1f6feb,#4aa3df,#8fd0e8,#f2c14e,#b8b8a0)',
-    src:'outputs/wetland_stage_a/wetland_strata_30m.tif',crs:'EPSG:32639 · UTM 39N',res:'30 m',
-    status:'Preliminary — proxy classes',cls:'hyp',
-    note:'Five classes binned from the 2000–2025 water-occurrence composite. These are hydrological proxy classes, not ecological habitat classes. The areas shown elsewhere are Stage A values and are not re-derived here.'},
-  occ:{name:'Water occurrence 2000–2025',on:false,id:'ly-occ',
-    sw:'linear-gradient(90deg,#0e2642,#6ec1ff)',
-    src:'outputs/wetland_stage_a/water_occurrence_30m.tif',crs:'EPSG:32639 · UTM 39N',res:'30 m',
-    status:'Preliminary — proxy indicator',cls:'hyp',
-    note:'Share of valid observations classified as water per 30 m cell, pooled across all accepted sensor-years. It is an occurrence indicator: not a habitat map, and not the water extent of any single year.'},
-  aoi:{name:'AOI boundary',on:true,id:'ly-aoi',sw:'#ffffff',
-    src:'data/interim/layihe/sahe.shp',crs:'EPSG:32639 · UTM 39N',res:'vector',
-    status:'Study area — 1,046.8 km²',cls:'obs',
-    note:'Gizilagaj Bay pilot study area, drawn as-is from the project shapefile. It is the source boundary, not a buffer or a derived mask.'},
-  l8:{name:'2022 shoreline — Landsat 8',on:false,id:'ly-l8',sw:'#ff3d71',
-    src:'outputs/pilot_2022/shoreline_L8_2022_internal.gpkg',crs:'EPSG:32639 · UTM 39N',res:'30 m source',
-    status:'Unvalidated — automated extraction',cls:'hyp',
-    note:'96 features, 164.62 km. MNDWI/Otsu over 15 July – 31 August 2022; vertices within 60 m of the AOI edge removed. Not checked against independent reference data.'},
-  s2:{name:'2022 shoreline — Sentinel-2',on:false,id:'ly-s2',sw:'#00e676',
-    src:'outputs/pilot_2022/shoreline_S2_2022_internal.gpkg',crs:'EPSG:32639 · UTM 39N',res:'20 m source',
-    status:'Unvalidated — automated extraction',cls:'hyp',
-    note:'202 features, 177.03 km. MNDWI/Otsu over 15 Jul – 31 Aug 2022; 60 m AOI-edge buffer applied. It is not independent validation of the Landsat 8 layer — both derive from the same method.'},
-};
-
-function mapStrokes(){
-  const k=1/M.s;
-  [['ly-aoi',1.6],['ly-l8',1.9],['ly-s2',1.9]].forEach(([id,w])=>{
-    const e=document.getElementById(id);
-    if(e)e.setAttribute('stroke-width',(w*k).toFixed(3));
-  });
-}
-
-function mapApply(){
-  $('#map-world').style.transform=`translate(${M.tx}px,${M.ty}px) scale(${M.s})`;
-  $('#m-zoom').textContent=M.s.toFixed(2)+'×';
-  mapStrokes(); mapScaleBar();
-}
-
-function mapScaleBar(){
-  const mPerPx=M.g.res/M.s;
-  const nice=[50,100,200,500,1000,2000,5000,10000,20000,50000];
-  let best=nice[0];
-  for(const v of nice){ if(v/mPerPx<=120) best=v; }
-  $('#m-bar').style.width=(best/mPerPx).toFixed(0)+'px';
-  $('#m-barlbl').textContent=best>=1000?(best/1000)+' km':best+' m';
-}
-
-function mapFit(){
-  const box=$('#map-box'), cw=box.clientWidth, ch=box.clientHeight;
-  const [x0,y0,x1,y1]=M.L.aoi.bbox_px;
-  const bw=Math.max(x1-x0,1), bh=Math.max(y1-y0,1);
-  const s=Math.min(cw/(bw*1.06), ch/(bh*1.06));
-  M.s=s;
-  M.tx=cw/2-(x0+bw/2)*s;
-  M.ty=ch/2-(y0+bh/2)*s;
-  mapApply();
-}
-
-function mapZoomAt(cx,cy,f){
-  const ns=Math.max(M.min,Math.min(M.max,M.s*f));
-  const r=ns/M.s;
-  M.tx=cx-(cx-M.tx)*r;
-  M.ty=cy-(cy-M.ty)*r;
-  M.s=ns;
-  mapApply();
-}
-
-function mapInfo(k){
-  const d=MAP_LAYERS[k];
-  M.sel=k;
-  $('#m-info').innerHTML=
-    `<div class="mi-name">${d.name}</div>`+
-    `<span class="pill ${d.cls}">${d.status}</span>`+
-    `<table class="mi-table">`+
-      `<tr><td>Source</td><td><code>${d.src}</code></td></tr>`+
-      `<tr><td>CRS</td><td>${d.crs}</td></tr>`+
-      `<tr><td>Resolution</td><td>${d.res}</td></tr>`+
-    `</table>`+
-    `<p class="mi-note">${d.note}</p>`;
-  document.querySelectorAll('#m-layers .lyr-row').forEach(r=>r.classList.toggle('on',r.dataset.k===k));
-}
-
-function mapLayersUI(){
-  $('#m-layers').innerHTML=Object.entries(MAP_LAYERS).map(([k,d])=>
-    `<label class="lyr-row ${d.on?'on':''}" data-k="${k}">`+
-      `<input type="checkbox" data-k="${k}" ${d.on?'checked':''}>`+
-      `<span class="nm">${d.name}</span>`+
-      `<span class="lyr-sw" style="background:${d.sw}"></span>`+
-    `</label>`).join('');
-  $('#m-layers').querySelectorAll('input').forEach(cb=>{
-    cb.onchange=()=>{
-      const k=cb.dataset.k;
-      const el=document.getElementById(MAP_LAYERS[k].id);
-      if(el)el.style.display=cb.checked?'':'none';
-      cb.closest('.lyr-row').classList.toggle('on',cb.checked);
-      mapInfo(k);
-    };
-  });
-  $('#m-layers').querySelectorAll('.lyr-row').forEach(r=>{
-    r.addEventListener('click',e=>{
-      if(e.target.tagName==='INPUT')return;
-      // Inspecting a layer must not hide it: the checkbox alone controls visibility.
-      e.preventDefault();
-      mapInfo(r.dataset.k);
-    });
-  });
-}
-
-function mapLegend(){
-  const cls=P.stage_a.map(c=>
-    `<div class="lg-row"><i class="sw" style="background:${c.colour}"></i>`+
-    `<span><b>${c.code}</b> ${c.name}</span><span class="lg-rule">${c.rule}</span></div>`).join('');
-  $('#m-legend').innerHTML=
-    `<div class="lg-h">Stage A — hydrological proxy classes</div>${cls}`+
-    `<p class="mi-note">Binned from water occurrence. <b>These are proxy classes, not ecological habitat classes.</b> `+
-    `Habitat classes C3, C4 and C5 are withheld as unvalidated hypotheses.</p>`+
-    `<div class="lg-h">Water occurrence (0–1)</div>`+
-    `<div class="lg-ramp"></div><div class="lg-ramp-lbl"><span>0 never water</span><span>0.5</span><span>1.0 always water</span></div>`+
-    `<div class="lg-h">Shorelines — 2022 pilot</div>`+
-    `<div class="lg-row"><i class="sw" style="background:#ff3d71"></i><span>Landsat 8 · 30 m</span><span class="lg-rule">164.62 km</span></div>`+
-    `<div class="lg-row"><i class="sw" style="background:#00e676"></i><span>Sentinel-2 · 20 m</span><span class="lg-rule">177.03 km</span></div>`+
-    `<p class="mi-note">Window 15 July – 31 August 2022. Automated extraction, not validated against independent reference data.</p>`;
-}
-
-function mapInit(L){
-  M.L=L; M.g=L.grid; M.ready=true;
-  const W=M.g.width, H=M.g.height;
-  const w=$('#map-world');
-  w.style.width=W+'px'; w.style.height=H+'px';
-  w.innerHTML=
-    `<img id="ly-strata" src="data/map/strata.png" alt="Stage A classes" draggable="false">`+
-    `<img id="ly-occ" src="data/map/occurrence.png" alt="Water occurrence" draggable="false" style="display:none">`+
-    `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`+
-      `<path id="ly-l8" d="${L.shorelines.L8.path}" fill="none" stroke="#ff3d71" stroke-linecap="round" style="display:none"/>`+
-      `<path id="ly-s2" d="${L.shorelines.S2.path}" fill="none" stroke="#00e676" stroke-linecap="round" style="display:none"/>`+
-      `<path id="ly-aoi" d="${L.aoi.path}" fill="none" stroke="#ffffff" stroke-linejoin="round"/>`+
-    `</svg>`;
-  mapLayersUI(); mapLegend(); mapInfo('strata'); mapFit();
-
-  const box=$('#map-box');
-  box.addEventListener('wheel',e=>{
-    e.preventDefault();
-    const r=box.getBoundingClientRect();
-    mapZoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*0.0015));
-  },{passive:false});
-
-  box.addEventListener('pointerdown',e=>{
-    if(e.target.closest('.map-tools'))return;
-    M.drag={x:e.clientX,y:e.clientY};
-    box.classList.add('drag'); box.setPointerCapture(e.pointerId);
-  });
-  box.addEventListener('pointermove',e=>{
-    if(M.drag){
-      M.tx+=e.clientX-M.drag.x; M.ty+=e.clientY-M.drag.y;
-      M.drag={x:e.clientX,y:e.clientY};
-      mapApply();
-    }
-    const r=box.getBoundingClientRect();
-    const px=(e.clientX-r.left-M.tx)/M.s, py=(e.clientY-r.top-M.ty)/M.s;
-    const X=M.g.bounds[0]+px*M.g.res, Y=M.g.bounds[3]-py*M.g.res;
-    $('#m-coord').textContent=`E ${X.toFixed(0)}  N ${Y.toFixed(0)}`;
-  });
-  const stop=()=>{M.drag=null;box.classList.remove('drag');};
-  box.addEventListener('pointerup',stop);
-  box.addEventListener('pointercancel',stop);
-  box.addEventListener('pointerleave',()=>{$('#m-coord').textContent='E —  N —';});
-
-  const centre=()=>[box.clientWidth/2,box.clientHeight/2];
-  $('#m-zin').onclick=()=>{const [x,y]=centre();mapZoomAt(x,y,1.5);};
-  $('#m-zout').onclick=()=>{const [x,y]=centre();mapZoomAt(x,y,1/1.5);};
-  $('#m-fit').onclick=()=>mapFit();
-  $('#m-reset').onclick=()=>{
-    Object.entries(MAP_LAYERS).forEach(([k,d])=>{
-      const el=document.getElementById(d.id);
-      if(el)el.style.display=d.on?'':'none';
-      const cb=document.querySelector(`#m-layers input[data-k="${k}"]`);
-      if(cb){cb.checked=d.on;cb.closest('.lyr-row').classList.toggle('on',d.on);}
-    });
-    mapInfo('strata'); mapFit();
-  };
-}
-
-function mapEnsure(){
-  if(M.ready)return;
-  fetch('data/map/layers.json').then(r=>r.json()).then(mapInit);
-}
-
-const TL={i:0,si:0,timer:null,playing:false,ms:1300};
-
-function tlRender(){
-  const Y=P.timeline.years[TL.i];
-  $('#tl-year').textContent=Y.year;
-  document.querySelectorAll('.tl-cell').forEach((c,k)=>c.classList.toggle('cur',k===TL.i));
-  const img=$('#tl-img'), empty=$('#tl-empty');
-  if(!Y.entries.length){
-    img.style.display='none';
-    empty.classList.add('on');
-    $('#tl-meta').textContent='No accepted sensor-year in the archive.';
-    $('#tl-facts').innerHTML='<div class="tl-fact">Status<b style="color:var(--red)">No data</b></div>'+
-      '<div class="tl-fact">Interpolated<b>No</b></div>';
-    $('#tl-sensors').innerHTML='';
-    return;
-  }
-  if(TL.si>=Y.entries.length)TL.si=0;
-  const e=Y.entries[TL.si];
-  empty.classList.remove('on');
-  img.style.display='block';
-  img.classList.add('loading');
-  img.onload=()=>img.classList.remove('loading');
-  img.src=`data/previews/${e.preview}.png`;
-  $('#tl-meta').textContent=`${e.label} · ${e.res} · ${e.scenes} scenes · Otsu ${e.otsu.toFixed(3)}`;
-  $('#tl-facts').innerHTML=
-    `<div class="tl-fact">Sensor<b>${e.label}</b></div>`+
-    `<div class="tl-fact">Resolution<b>${e.res}</b></div>`+
-    `<div class="tl-fact">Water area<b>${e.area_km2} km²</b></div>`+
-    `<div class="tl-fact">Coverage<b>${e.coverage.toFixed(3)}</b></div>`+
-    `<div class="tl-fact">Scenes<b>${e.scenes}</b></div>`;
-  $('#tl-sensors').innerHTML=Y.entries.length>1
-    ? Y.entries.map((x,k)=>`<button class="tl-chip ${k===TL.si?'on':''}" data-s="${k}"><i class="sw" style="background:${x.colour}"></i>${x.label} · ${x.area_km2} km²</button>`).join('')
-    : '';
-  $('#tl-sensors').querySelectorAll('.tl-chip').forEach(c=>c.onclick=()=>{TL.si=+c.dataset.s;tlRender();});
-}
-
-function tlBuildStrip(){
-  $('#tl-strip').innerHTML=P.timeline.years.map((Y,k)=>{
-    const n=Y.entries.length;
-    const cls=n===0?'nodata':(n>1?'has multi':'has');
-    const dot=n?`<span class="dot" style="background:${Y.entries[0].colour}"></span>`:'';
-    const tip=`${Y.year}${n?' · '+n+' sensor-year(s)':': no accepted data'}`;
-    return `<div class="tl-cell ${cls}" data-k="${k}" title="${tip}">${dot}${Y.year}</div>`;
-  }).join('');
-  $('#tl-strip').querySelectorAll('.tl-cell').forEach(c=>c.onclick=()=>{TL.i=+c.dataset.k;TL.si=0;tlRender();});
-  $('#tl-legend').innerHTML=Object.values(P.timeline.sensors)
-      .map(v=>`<span><i class="sw" style="background:${v.colour}"></i>${v.label} · ${v.res}</span>`).join('')
-    +`<span><i class="sw" style="background:repeating-linear-gradient(45deg,#1e1010,#1e1010 3px,#2a1414 3px,#2a1414 6px)"></i>no accepted data</span>`
-    +`<span><i class="sw" style="background:#16324d;border:1px solid #24486e"></i>multiple sensors that year</span>`;
-}
-
-function tlPlay(){
-  if(TL.playing)return;
-  TL.playing=true;$('#tl-play').textContent='Pause';
-  TL.timer=setInterval(()=>{
-    if(TL.i>=P.timeline.years.length-1){tlPause();return;}
-    TL.i++;TL.si=0;tlRender();
-  },TL.ms);
-}
-
-function tlPause(){
-  TL.playing=false;clearInterval(TL.timer);TL.timer=null;
-  const b=$('#tl-play');if(b)b.textContent='Play';
-}
-
-function tlInit(){
-  tlBuildStrip();TL.i=0;TL.si=0;tlRender();
-  $('#tl-prev').onclick=()=>{if(TL.i>0){TL.i--;TL.si=0;tlRender();}};
-  $('#tl-next').onclick=()=>{if(TL.i<P.timeline.years.length-1){TL.i++;TL.si=0;tlRender();}};
-  $('#tl-play').onclick=()=>TL.playing?tlPause():tlPlay();
-}
-
-function buildGeoAI(){
-  const g=P.geoai;
-  $('#blocked').innerHTML=g.blocked.map(b=>`<li style="margin-bottom:6px">${b}</li>`).join('');
-  const s=g.documented_slope;
-  $('#ml-note').textContent=`n = ${g.n} Landsat sensor-years · documented slope ≈${s.value_km2_per_m} km² per metre of level `
-    +`(${s.detail}), quoted from ${s.source}. Exploratory relationship only — no model was fitted.`;
-}
-
-function drawChart(){
-  const el=$('#chart'); if(!el||!P)return;
-  const A=P.stage5.annual, W=880,H=290,L=54,R=14,T=30,B=34;
-  const xs=A.map(d=>d.year), ys=A.map(d=>d.area_mean);
-  const ymin=Math.min(...A.map(d=>d.area_min)), ymax=Math.max(...A.map(d=>d.area_max));
-  const x0=Math.min(...xs),x1=Math.max(...xs);
-  const sx=v=>L+(v-x0)/(x1-x0)*(W-L-R), sy=v=>H-B-(v-ymin)/(ymax-ymin||1)*(H-T-B);
-  let g='';
-  for(let i=0;i<=4;i++){const v=ymin+(ymax-ymin)*i/4;const y=sy(v);
-    g+=`<line class="gl" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/><text class="tick" x="${L-8}" y="${y+3}" text-anchor="end">${fmt(v,0)}</text>`}
-  xs.forEach(y=>{if(y%5===0)g+=`<text class="tick" x="${sx(y)}" y="${H-14}" text-anchor="middle">${y}</text>`});
-  // Split into contiguous runs so a missing year is a break, never a connecting segment.
-  const runs=[]; let cur=[];
-  A.forEach((d,i)=>{ if(i && d.year-A[i-1].year!==1){runs.push(cur);cur=[];} cur.push(d); });
-  if(cur.length)runs.push(cur);
-  const paths=runs.map(r=>r.map((d,i)=>`${i?'L':'M'}${sx(d.year)},${sy(d.area_mean)}`).join(' '))
-    .map(d=>`<path d="${d}" fill="none" stroke="#4aa3df" stroke-width="2"/>`).join('');
-  const bands=runs.map(r=>{
-    const top=r.map(d=>`${sx(d.year)},${sy(d.area_max)}`).join(' ');
-    const bot=[...r].reverse().map(d=>`${sx(d.year)},${sy(d.area_min)}`).join(' ');
-    return `<polygon points="${top} ${bot}" fill="#4aa3df" opacity="0.10"/>`;
-  }).join('');
-  const gaps=[];
-  for(let i=1;i<A.length;i++){
-    const a=A[i-1].year,b=A[i].year;
-    if(b-a>1){
-      const gx0=sx(a),gx1=sx(b);
-      gaps.push(`<rect x="${gx0}" y="${T}" width="${gx1-gx0}" height="${H-T-B}" fill="#6e7681" opacity="0.13"/>
-        <text class="tick" x="${(gx0+gx1)/2}" y="${T+13}" text-anchor="middle">no data ${a+1}–${String(b-1).slice(2)}</text>`);
-    }
-  }
-  const dots=A.map(d=>`<circle cx="${sx(d.year)}" cy="${sy(d.area_mean)}" r="3" fill="#4aa3df">
-    <title>${d.year}: ${fmt(d.area_mean,1)} km² (n=${d.n})</title></circle>`).join('');
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">
-    ${gaps.join('')}${bands}
-    <line class="axis" x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}"/>
-    <line class="axis" x1="${L}" y1="${T}" x2="${L}" y2="${H-B}"/>
-    ${g}${paths}${dots}
-    <text class="tick" x="${L-46}" y="13" text-anchor="start">km²</text></svg>`;
-}
-
-function drawScatter(){
-  const el=$('#scatter'); if(!el||!P)return;
-  const S=P.geoai.points,W=520,H=310,L=52,R=12,T=26,B=36;
-  const xs=S.map(d=>d.level), ys=S.map(d=>d.area);
-  const xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);
-  const sx=v=>L+(v-xmin)/(xmax-xmin||1)*(W-L-R), sy=v=>H-B-(v-ymin)/(ymax-ymin||1)*(H-T-B);
-  let g='';
-  for(let i=0;i<=4;i++){const v=ymin+(ymax-ymin)*i/4;const y=sy(v);
-    g+=`<line class="gl" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/><text class="tick" x="${L-8}" y="${y+3}" text-anchor="end">${fmt(v,0)}</text>`}
-  for(let i=0;i<=4;i++){const v=xmin+(xmax-xmin)*i/4;const x=sx(v);
-    g+=`<line class="gl" x1="${x}" y1="${T}" x2="${x}" y2="${H-B}"/><text class="tick" x="${x}" y="${H-B+16}" text-anchor="middle">${v.toFixed(1).replace('-','\u2212')}</text>`}
-  const pts=S.map(d=>`<circle cx="${sx(d.level)}" cy="${sy(d.area)}" r="3.2" fill="#f2c14e" opacity="0.85">
-    <title>${d.year} ${d.sensor}: level ${d.level} m, ${d.area} km²</title></circle>`).join('');
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">
-    <line class="axis" x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}"/>
-    <line class="axis" x1="${L}" y1="${T}" x2="${L}" y2="${H-B}"/>${g}${pts}
-    <text class="tick" x="${W/2}" y="${H-6}" text-anchor="middle">Caspian level (m, regional altimetry proxy)</text>
-    <text class="tick" x="8" y="13" text-anchor="start">km²</text></svg>`;
-}
-
-function csv(rows){
-  const cols=Object.keys(rows[0]);
-  return [cols.join(',')].concat(rows.map(r=>cols.map(c=>{
-    const v=r[c];return typeof v==='string'&&v.includes(',')?'"'+v+'"':v})).join(',')).join('\n');
-}
-function rowsFor(kind){
-  const mark='DEMO_UNVALIDATED';
-  if(kind==='annual')return {rows:P.stage5.annual.map(r=>({...r,demo_marker:mark})),name:'demo_annual_water_area.csv'};
-  if(kind==='accepted')return {rows:P.stage5.accepted.map(r=>({...r,demo_marker:mark})),name:'demo_accepted_sensor_years.csv'};
-  if(kind==='classes')return {rows:P.stage_a.map(r=>({code:r.code,name:r.name,rule:r.rule,area_km2:r.area_km2,pct_aoi:r.pct,demo_marker:mark})),name:'demo_stage_a_classes.csv'};
-  return {rows:P.geoai.points.map(r=>({...r,demo_marker:mark})),name:'demo_level_area_observations.csv'};
-}
-
-function buildExportTable(){
-  const el=$('#t-export'); if(!el)return;
-  const items=[['annual','Annual water area'],['accepted','Accepted sensor-years'],
-               ['classes','Stage A class areas'],['geoai','Level–area observations']];
-  let h='<tr><th>Dataset</th><th style="text-align:right">Rows</th><th>Columns</th></tr>';
-  items.forEach(([k,label])=>{
-    const {rows,name}=rowsFor(k);
-    h+=`<tr><td>${label}<div class="sub" style="font-size:11px">${name}</div></td>`
-      +`<td class="cell" style="text-align:right">${rows.length}</td>`
-      +`<td class="sub" style="font-size:11px">${Object.keys(rows[0]).join(', ')}</td></tr>`;
-  });
-  el.innerHTML=h;
-}
-
-function dl(kind){
-  const {rows,name}=rowsFor(kind);
-  const b=new Blob([csv(rows)],{type:'text/csv'}),u=URL.createObjectURL(b);
-  const a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);
-}
-</script>
+<script src="assets/app_v3.js"></script>
 </body>
 </html>
