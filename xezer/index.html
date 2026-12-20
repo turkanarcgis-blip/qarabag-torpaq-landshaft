@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Xəzər sahil monitorinqi · Layihə təklifi — MVP</title>
+<meta name="description" content="Xəzər dənizinin səviyyə dəyişməsi şəraitində Azərbaycan sahillərinin müşahidəsi və adaptiv idarə olunması — layihə təklifinin interaktiv MVP təqdimatı." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23071018'/%3E%3Cpath d='M4 20 q4 -4 8 0 t8 0 t8 0' fill='none' stroke='%2338bdf8' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M4 25 q4 -4 8 0 t8 0 t8 0' fill='none' stroke='%2338bdf8' stroke-width='2.2' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#about">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="30" height="30">
+        <path d="M3 19 q4 -4 8 0 t8 0 t8 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M3 25 q4 -4 8 0 t8 0 t8 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <strong>Xəzər sahil monitorinqi</strong>
+      <span>səviyyə dəyişməsi · adaptiv idarəetmə</span>
+    </span>
+  </a>
+
+  <nav class="tabs" id="tabs" aria-label="Bölmələr">
+    <button class="tab is-active" data-view="about"><i>01</i>Layihə haqqında</button>
+    <button class="tab" data-view="problem"><i>02</i>Problem</button>
+    <button class="tab" data-view="map"><i>03</i>Xəritə</button>
+    <button class="tab" data-view="method"><i>04</i>Metodologiya</button>
+    <button class="tab" data-view="scenario"><i>05</i>Ssenarilər</button>
+    <button class="tab" data-view="results"><i>06</i>Nəticələr</button>
+  </nav>
+
+  <div class="topbar-right">
+    <a class="pill pill-link" href="../" title="Əsas layihə saytına keç">← Əsas sayt</a>
+    <span class="pill pill-demo" title="Bütün göstəricilər sintetik demo modeldir">MVP · demo</span>
+  </div>
+</header>
+
+<div class="doc-band">
+  <span class="doc-band-k">Tam layihə təklifi</span>
+  <span class="doc-band-t">Xəzər dənizinin səviyyə dəyişməsi şəraitində Azərbaycan sahillərinin müşahidəsi və adaptiv idarə olunması</span>
+</div>
+
+<main>
+
+  <!-- ==================== 01 LAYİHƏ HAQQINDA ==================== -->
+  <section class="view is-active" id="view-about">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Elmi tədqiqat layihəsi · 2027–2029</p>
+        <h1>Su səviyyəsi, sahil xətti və ekosistemlər üçün sübuta əsaslanan qərar sistemi</h1>
+        <p class="lede">Azərbaycanın Xəzər sahili üzrə ümumi skrininq və iki pilot sahədə ətraflı tədqiqat:
+          peyk və stansiya müşahidələri, sahə ölçmələri, səviyyə ssenariləri və adaptasiya variantları.</p>
+      </div>
+      <div class="page-head-actions">
+        <button class="btn btn-primary" data-goto="map">Xəritəyə keç</button>
+      </div>
+    </div>
+
+    <div class="kpi-strip">
+      <article class="kpi"><span class="kpi-k">Müddət</span><b>24 ay</b><span class="kpi-s">2027 mart – 2029 fevral</span></article>
+      <article class="kpi"><span class="kpi-k">Pilot sahə</span><b>2</b><span class="kpi-s">şəhər + sulaq</span></article>
+      <article class="kpi"><span class="kpi-k">Müşahidə dövrü</span><b>1993–2026</b><span class="kpi-s">altimetriya və stansiya</span></article>
+      <article class="kpi"><span class="kpi-k">İş paketi</span><b>5</b><span class="kpi-s">İP1 – İP5</span></article>
+      <article class="kpi"><span class="kpi-k">Skrininq</span><b>~800 km</b><span class="kpi-s">Azərbaycan sahili (təxmini)</span></article>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <header class="card-head"><h2>Qısa xülasə</h2></header>
+        <div class="prose">
+          <p>Xəzər dənizinin səviyyəsi son onilliklərdə enib. Bu dəyişmə sahil xəttinə, limanlara çıxışa,
+            dayaz sulaq ərazilərə, qrunt sularına və sahil icmalarına təsir edir. Xəzər okeanla birbaşa əlaqəsi
+            olmayan qapalı hövzədir; buna görə onun səviyyəsini ümumi okean səviyyəsinin qalxması ilə
+            proqnozlaşdırmaq olmaz. Əsas amillər çay axını, dəniz səthinə düşən yağıntı, buxarlanma və insan
+            istifadəsidir.</p>
+          <p>Layihə Azərbaycan sahili üzrə ilkin həssaslıq xəritəsi hazırlayacaq. Sonra iki fərqli pilot sahədə
+            təsirləri detallı yoxlayacaq: bir şəhər və infrastruktur sahəsi, bir sulaq və ekoloji sahə. İlkin
+            namizədlər Bakı–Sumqayıt sahil dəhlizi və Qızılağac sulaq ərazisidir. Yekun seçim 1–4-cü aylarda
+            məlumat əlçatanlığı, sahə işinə giriş, ekoloji dəyər və risk meyarları ilə təsdiqlənəcək.</p>
+          <p>Layihə peyk və stansiya müşahidələrini, sahə ölçmələrini, səviyyə ssenarilərini, yaşayış və ekosistem
+            təsirlərini bir qərar çərçivəsində birləşdirəcək. Hər pilot üçün tədbir variantları, onları başlamaq
+            üçün izlənəcək göstəricilər və növbəti addıma keçid şərtləri hazırlanacaq.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <header class="card-head"><h2>Layihənin pasportu</h2></header>
+        <table class="table table-kv">
+          <tbody>
+            <tr><th>Mövzu</th><td>Xəzər dənizinin səviyyə enməsi və mümkün geri qalxmasının Azərbaycan sahillərinə təsiri</td></tr>
+            <tr><th>Müddət</th><td>24 ay, 2027-ci ilin martından planlaşdırılır</td></tr>
+            <tr><th>Coğrafiya</th><td>Azərbaycan sahili üzrə ümumi skrininq; iki pilot sahədə detallı tədqiqat</td></tr>
+            <tr><th>Əsas istiqamətlər</th><td>Peyk və stansiya müşahidələri; sahil və ekosistem dəyişməsi; yaşayış və infrastruktur riski; adaptasiya variantları</td></tr>
+            <tr><th>Əsas məhsullar</th><td>Açıq metodika, risk xəritələri, ssenari atlası, adaptasiya yolları, siyasət arayışı, elmi məqalə</td></tr>
+            <tr><th>Müraciətçi</th><td>Bakı Dövlət Universiteti, Coğrafi ekologiya kafedrası</td></tr>
+            <tr><th>Rəhbərlər</th><td>Şahnaz Amanova və Türkan Məmişova</td></tr>
+          </tbody>
+        </table>
+      </article>
+    </div>
+
+    <article class="card">
+      <header class="card-head">
+        <h2>Komanda və rol bölgüsü</h2>
+        <p class="sub">Hər rol üzrə məsuliyyət sahəsi</p>
+      </header>
+      <table class="table">
+        <thead><tr><th>Rol</th><th>Məsuliyyət</th></tr></thead>
+        <tbody id="teamBody"></tbody>
+      </table>
+      <div class="card-note">
+        Potensial tərəfdaşlar: Milli Hidrometeorologiya Xidməti, Fövqəladə Hallar Nazirliyi, Dövlət Şəhərsalma və
+        Arxitektura Komitəsi, Bakı şəhər qurumları, Coğrafiya İnstitutu, liman rəhbərliyi, bələdiyyələr və qorunan
+        ərazi idarələri. Rəsmi razılaşma alınmadan qurumlar təsdiqlənmiş tərəfdaş kimi göstərilmir.
+      </div>
+    </article>
+
+    <div class="callout">
+      <strong>Status:</strong> qrant və tərəfdaş müzakirəsi üçün təklif. Tərəfdaşlıq və məlumat razılaşmaları
+      ayrıca təsdiqlənməlidir. Saytdakı bütün rəqəmlər sintetik demo modeldir.
+    </div>
+  </section>
+
+  <!-- ==================== 02 PROBLEM ==================== -->
+  <section class="view" id="view-problem">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Problem və elmi əsaslandırma</p>
+        <h1>Səviyyə dəyişməsi təkcə su xəttini deyil, qərar şərtlərini də dəyişir</h1>
+        <p class="lede">Sahil xəttinin yeri, sulaq sahələrin su ilə əlaqəsi, liman və yanaşma kanallarının
+          dərinliyi, sahil akviferləri ilə dəniz arasındakı əlaqə eyni anda dəyişir.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <header class="card-head"><h2>Təsirin məntiqi</h2></header>
+        <div class="prose">
+          <p>Təsirlər ərazidən asılıdır. Alçaq və maililiyi zəif sahillərdə şaquli səviyyə dəyişməsi böyük üfüqi
+            sahə dəyişikliyi yarada bilər. Qayalı və ya bərkidilmiş sahillərdə nəticə fərqlənir.</p>
+          <p>Mövcud layihə qaralaması tarixi, peyk və topoqrafik məlumatları birləşdirməyi, sahil həssaslığı
+            xəritələri və adaptasiya variantları hazırlamağı təklif edir. Bu layihə həmin yanaşmanı iki istiqamətdə
+            gücləndirir: səviyyə enməsi ilə mümkün geri qalxmanı birlikdə qiymətləndirir və sahil xəttinin
+            yerdəyişməsini yaşayış, liman, sulaq sahə və qrunt suyu göstəriciləri ilə əlaqələndirir.</p>
+        </div>
+      </article>
+
+      <article class="card card-chart">
+        <header class="card-head">
+          <h2>Səviyyə sırası və ssenari zolağı</h2>
+          <p class="sub">1977 bazisinə nisbətən, metr · sintetik demo</p>
+        </header>
+        <div class="chart-wrap"><svg id="levelChart" viewBox="0 0 640 300" role="img" aria-label="Xəzər səviyyəsinin təxmini sırası və proqnoz zolağı"></svg></div>
+        <footer class="card-foot" id="levelFoot"></footer>
+      </article>
+    </div>
+
+    <div class="fact-grid" id="factGrid"></div>
+
+    <article class="card">
+      <header class="card-head"><h2>Elmi yenilik və fərqləndirici töhfə</h2>
+        <p class="sub">Layihə “dünyada ilk” iddiası vermir; töhfə ölçmə ilə qərar arasındakı əlaqədədir</p>
+      </header>
+      <ul class="check-list">
+        <li>Enmə və geri qalxma ssenarilərini eyni metodla xəritələmək; okean səviyyəsinin qalxması üçün hazırlanmış alətləri Xəzərə olduğu kimi köçürməmək.</li>
+        <li>Altimetriya, peyk təsvirləri, yüksəklik və batimetriya, yerüstü yoxlama və ekoloji müşahidələri birləşdirmək.</li>
+        <li>Səviyyə dəyişməsinin yaratdığı sahil xətti yerdəyişməsini dalğa və çöküntü proseslərinin yaratdığı eroziyadan ayırmaq.</li>
+        <li>Yaşayış və infrastruktur təsirlərini sulaq ərazi əlaqəsi, suyun qalma müddəti və qurumuş dibin mümkün toz riski ilə birlikdə qiymətləndirmək.</li>
+        <li>Hər pilot sahədə “indiki tədbir — izlənəcək göstərici — növbəti addıma keçid şərti” formatında adaptasiya yolu hazırlamaq.</li>
+      </ul>
+    </article>
+
+    <div class="callout callout-warn">
+      Proqnozlar bir-biri ilə qarışdırılmır: hər nəticə öz zaman dövrü, şaquli datum və qeyri-müəyyənlik aralığı ilə
+      təqdim edilir. +1 m qiyməti gələcək proqnozu deyil, dayanıqlılıq üçün stress-testdir.
+    </div>
+  </section>
+
+  <!-- ==================== 03 XƏRİTƏ ==================== -->
+  <section class="view" id="view-map">
+    <div class="map-shell">
+      <div class="map-toolbar">
+        <div class="control">
+          <span class="control-k">Ssenari</span>
+          <div class="segmented" id="scenarioSwitch" role="group" aria-label="Səviyyə ssenarisi"></div>
+        </div>
+        <div class="control">
+          <span class="control-k">Zaman üfüqü</span>
+          <div class="segmented" id="horizonSwitch" role="group" aria-label="Zaman üfüqü"></div>
+        </div>
+        <p class="map-toolbar-note" id="scenarioHint"></p>
+      </div>
+
+      <div id="mapCanvas" aria-label="Sahil seqmentləri üzrə demo xəritə"></div>
+
+      <aside class="map-side">
+        <div class="panel-block">
+          <h2 class="panel-title">Sahil seqmentləri</h2>
+          <ul class="layer-list" id="segmentList"></ul>
+        </div>
+        <div class="panel-block">
+          <h2 class="panel-title">Legenda</h2>
+          <ul class="legend-list">
+            <li><i class="dot" style="--c:#4ade80"></i> Aşağı risk <span>≤ 45</span></li>
+            <li><i class="dot" style="--c:#fbbf24"></i> Orta risk <span>46–60</span></li>
+            <li><i class="dot" style="--c:#fb923c"></i> Yüksək risk <span>61–75</span></li>
+            <li><i class="dot" style="--c:#ef5b6b"></i> Çox yüksək <span>&gt; 75</span></li>
+          </ul>
+        </div>
+      </aside>
+
+      <div class="map-kpis" id="mapKpis"></div>
+      <div class="map-note"><i class="dot" style="--c:#38bdf8"></i> Sintetik demo model — rəsmi təhlükə xəritəsi deyil</div>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <header class="card-head"><h2>Seqment üzrə sahə dəyişməsi</h2>
+          <p class="sub" id="barSub"></p></header>
+        <div class="chart-wrap"><svg id="barChart" viewBox="0 0 620 320" role="img" aria-label="Seqmentlər üzrə sahə dəyişməsi"></svg></div>
+      </article>
+      <article class="card">
+        <header class="card-head"><h2>Pilot seçim meyarları</h2></header>
+        <table class="table">
+          <thead><tr><th>Meyar</th><th>Yoxlanacaq məlumat</th></tr></thead>
+          <tbody>
+            <tr><td>Fiziki həssaslıq</td><td>Yüksəklik, maillik, batimetriya, sahil tipi</td></tr>
+            <tr><td>İnsan və aktivlər</td><td>Binalar, yollar, liman, ictimai xidmət, torpaq istifadəsi</td></tr>
+            <tr><td>Ekoloji dəyər</td><td>Sulaq ərazi, qorunan sahə, yaşayış mühiti</td></tr>
+            <tr><td>Məlumat və icazə</td><td>Rəsmi ölçmələr, batimetriya, sahə işinə giriş</td></tr>
+            <tr><td>Qərar üçün əhəmiyyət</td><td>Şəhər planı, liman işi, yerli problem</td></tr>
+          </tbody>
+        </table>
+        <div class="card-note">Yekun seçim tərəfdaş razılığı və məlumat auditi ilə 1–4-cü aylarda təsdiqlənir.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 04 METODOLOGİYA ==================== -->
+  <section class="view" id="view-method">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Metodologiya və model sistemi</p>
+        <h1>Hər model yalnız məlumatın yetdiyi yerdə qurulur</h1>
+        <p class="lede">Uzunmüddətli səviyyə su balansı və iqlim modelləri ilə, su xəttinin mövqeyi və aktivlərin
+          məruz qalması GIS və məsafədən zondlama ilə hesablanır. Hidrodinamik model yalnız batimetriya və uyğun
+          giriş məlumatı olan pilotda işlədilir.</p>
+      </div>
+    </div>
+
+    <article class="card">
+      <header class="card-head"><h2>Model komponentləri</h2></header>
+      <table class="table">
+        <thead><tr><th>Hissə</th><th>Məlumat və metod</th><th>Tətbiq</th></tr></thead>
+        <tbody id="modelBody"></tbody>
+      </table>
+    </article>
+
+    <article class="card">
+      <header class="card-head"><h2>24 aylıq qrafik</h2>
+        <p class="sub">İş paketləri üzrə icra pəncərələri</p></header>
+      <div class="timeline" id="timeline"></div>
+      <table class="table table-tight">
+        <thead><tr><th>İş paketi</th><th>Aylar</th><th>Əsas iş</th><th>Nəticə</th></tr></thead>
+        <tbody id="wpBody"></tbody>
+      </table>
+    </article>
+
+    <div class="grid-2">
+      <article class="card">
+        <header class="card-head"><h2>Ölçüləcək göstəricilər</h2></header>
+        <table class="table table-tight">
+          <thead><tr><th>Göstərici</th><th>Üsul</th><th>Hesabatda</th></tr></thead>
+          <tbody id="indicatorBody"></tbody>
+        </table>
+      </article>
+      <article class="card">
+        <header class="card-head"><h2>Keyfiyyətə nəzarət</h2></header>
+        <ul class="check-list">
+          <li>Bütün yüksəklik, batimetriya və səviyyə məlumatları vahid rəsmi şaquli datumda göstərilir; mənbə datum və çevirmə metadatada qeyd olunur.</li>
+          <li>Copernicus DEM kimi açıq model ilkin skrininq üçün istifadə olunur; dəqiq sahil xəritəsi üçün yüksək ayırdetməli DEM, batimetriya və GNSS/RTK tələb olunur.</li>
+          <li>Sahil xəttinin dəyişməsi yalnız səviyyə enməsi ilə izah edilmir: mövsüm, təsvir vaxtı, dalğa və çöküntü prosesləri ayrıca nəzərə alınır.</li>
+          <li>Hər ssenaridə mərkəzi qiymətlə yanaşı məlumat və model qeyri-müəyyənliyi göstərilir.</li>
+          <li>Sahə ölçmələri modelin kalibrlənməsi və müstəqil yoxlanması üçün ayrı istifadə olunur.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 05 SSENARİLƏR ==================== -->
+  <section class="view" id="view-scenario">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Ssenarilər və adaptasiya</p>
+        <h1>Qərar qaydası: indiki tədbir, izlənəcək göstərici, keçid şərti</h1>
+        <p class="lede">Ssenarilər yenilənmiş rəsmi ölçmələrə əsaslanan başlanğıc səviyyəsi ilə müqayisə edilir;
+          şaquli datum açıq yazılır. −0,5 m, −1,5 m və +1,0 m yerli stress-test kimi saxlanılır.</p>
+      </div>
+    </div>
+
+    <article class="card">
+      <header class="card-head"><h2>Ssenari cədvəli</h2>
+        <p class="sub" id="scenSub"></p></header>
+      <table class="table">
+        <thead><tr><th>Ssenari</th><th>Səviyyə</th><th>Quruda açılan / su altında qalan sahə</th><th>Təsirə düşən bina</th><th>Yol, km</th><th>Sulaq əlaqə dəyişməsi</th></tr></thead>
+        <tbody id="scenBody"></tbody>
+      </table>
+      <div class="card-note">Bütün dəyərlər sintetik demo modeldir; rəsmi proqnoz deyil.</div>
+    </article>
+
+    <article class="card">
+      <header class="card-head"><h2>Adaptasiya variantları — beynəlxalq təcrübə</h2>
+        <p class="sub">Hər variant yalnız uyğun şərtlərdə qiymətləndirilir</p></header>
+      <div class="practice-grid" id="practiceGrid"></div>
+      <div class="card-note">
+        Sulaq ərazilərin bərpası üçün manqrovlar əvvəlcədən həll kimi yazılmır: yerli iqlim, duzluluq, torpaq və bitki
+        tərkibinə uyğun növlər ekoloji qiymətləndirmə ilə seçilir. Bənd, kanal və su qapıları relyef, ekoloji təsir
+        və həyat dövrü xərci müqayisəsindən sonra nəzərdən keçirilir.
+      </div>
+    </article>
+
+    <div class="grid-2">
+      <article class="card">
+        <header class="card-head"><h2>Qərar qaydası — nümunə</h2></header>
+        <ol class="step-list">
+          <li><b>İndiki tədbir:</b> sahə monitorinqi, sərhəd nişanları, erkən xəbərdarlıq hədləri.</li>
+          <li><b>İzlənəcək göstərici:</b> səviyyə trendi, sulaq sahənin su ilə əlaqə müddəti, qrunt suyu duzluluğu.</li>
+          <li><b>Keçid şərti:</b> göstərici iki ardıcıl mövsümdə həddi keçərsə, növbəti tədbir paketi işə düşür.</li>
+          <li><b>Növbəti tədbir:</b> təbiətəsaslı bərpa, infrastrukturun uyğunlaşdırılması və ya idarə olunan geri çəkilmə.</li>
+        </ol>
+      </article>
+      <article class="card">
+        <header class="card-head"><h2>Nə üçün bu format</h2></header>
+        <div class="prose">
+          <p>Qeyri-müəyyənlik şəraitində tək “düzgün cavab” yoxdur. Delta Proqramının məntiqi tədbiri indi başlamaq,
+            amma qərarı ölçmə göstəricilərinə bağlamaqdır.</p>
+          <p>Belə format qərar qəbul edənə “hansı anda hansı addımı atacağını” göstərir və hər addımın xərcini
+            əsaslandırır.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 06 NƏTİCƏLƏR ==================== -->
+  <section class="view" id="view-results">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Nəticələr, risklər, büdcə</p>
+        <h1>Yoxlana bilən məhsullar, açıq məhdudiyyətlər</h1>
+        <p class="lede">Nəticələr məlumat bazası, xəritələr, təlimat və atlasla təqdim olunur; hər məhsulun
+          mənbəyi, dövrü, vahidi və lisenziyası göstərilir.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <header class="card-head"><h2>Gözlənilən nəticələr</h2></header>
+        <ul class="check-list">
+          <li>Mənbə, dövr, vahid, datum, lisenziya və keyfiyyət qeydləri olan GIS məlumat bazası.</li>
+          <li>İki pilot üçün sahil xəttinin zaman sırası, dəyişmə sürəti və qeyri-müəyyənlik xəritəsi.</li>
+          <li>Hər ssenaridə quru sahəsi, binalar, yollar, liman və sulaq ərazi göstəricilərinin təsir xəritələri.</li>
+          <li>GNSS/RTK və ekoloji/qrunt suyu sahə yoxlamasının qeydləri, metod və məhdudiyyətlərlə birlikdə.</li>
+          <li>Hər pilot üçün tədbir müqayisəsi, atılacaq addım, izlənəcək göstərici və növbəti tədbir təlimatı.</li>
+          <li>Azərbaycan və ingilis dillərində atlas təqdimatı, metadata və metodika.</li>
+          <li>Bir elmi məqalənin seçilmiş jurnala göndərilməsi (dərc zəmanəti verilmir).</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <header class="card-head"><h2>Büdcə strukturu</h2>
+          <p class="sub">Məbləğ qrant limiti və qiymət təklifləri əsasında müəyyənləşir</p></header>
+        <table class="table table-tight">
+          <thead><tr><th>Kateqoriya</th><th>Nəzərdə tutulur</th></tr></thead>
+          <tbody id="budgetBody"></tbody>
+        </table>
+      </article>
+    </div>
+
+    <article class="card">
+      <header class="card-head"><h2>Risklər və azaldılma tədbirləri</h2></header>
+      <table class="table">
+        <thead><tr><th>Risk</th><th>Təsir</th><th>Azaldılma tədbiri</th></tr></thead>
+        <tbody id="riskBody"></tbody>
+      </table>
+    </article>
+
+    <div class="grid-2">
+      <article class="card">
+        <header class="card-head"><h2>Etika və məlumat idarəçiliyi</h2></header>
+        <div class="prose">
+          <p>Sahə işi üçün təşkilat, qorunan ərazi və mülkiyyət icazələri əvvəlcədən alınır. Nümunə həcmi və
+            götürülmə yeri icazəyə uyğun olur, heyvan və bitkilərə mane olmayan üsullar seçilir. Müsahibələrdə məqsəd
+            izah edilərək razılıq alınır; ad, telefon və şəxsi yer məlumatı yayımlanmır.</p>
+          <p>Baza ilkin faylları, işlənmiş versiyaları, metadatanı, metodları, lisenziyaları və məhdudiyyətləri saxlayır.
+            Dərc hüququ olmayan ilkin məlumat açıq paketə daxil edilmir; ictimai atlasda həssas bina və şəxsi mülkiyyət
+            məlumatları ümumiləşdirilir.</p>
+        </div>
+      </article>
+      <article class="card">
+        <header class="card-head"><h2>Fərziyyələr və məhdudiyyətlər</h2></header>
+        <div class="prose">
+          <p>Pilotların yekun seçimi, batimetriyanın dəqiqliyi, stansiya qeydləri, yüksək ayırdetməli DEM və sahə
+            icazələri hələ təsdiqlənməyib; bunlar 1–4-cü aylarda yoxlanılır.</p>
+          <p>Xəritələr fövqəladə hallar və tikinti mühəndisliyi üçün rəsmi layihə xəritələrini əvəz etmir. DEM-ə səviyyə
+            əlavə edən sadə “vann” hesabı hidravlik əlaqələri, kanalları, sədləri və axını tam modelləşdirmir.</p>
+        </div>
+      </article>
+    </div>
+
+    <article class="card">
+      <header class="card-head"><h2>İstifadə edilmiş mənbələr</h2></header>
+      <ol class="source-list" id="sourceList"></ol>
+    </article>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <span>Bakı Dövlət Universiteti · Coğrafi ekologiya kafedrası</span>
+  <span>MVP v0.1 · bütün göstəricilər sintetik demo məlumatdır</span>
+</footer>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

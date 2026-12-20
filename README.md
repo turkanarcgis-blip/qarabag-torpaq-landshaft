@@ -9,6 +9,7 @@ materiallar və CİS texnologiyaları əsasında qiymətləndirilməsi layihəsi
 | --- | --- | --- |
 | Əsas MVP | https://turkanarcgis-blip.github.io/qarabag-torpaq-landshaft/ | 5 bölmə: layihə haqqında, fəaliyyətlər, xəritə, indekslər, nəticələr |
 | GeoEcoMonitor | https://turkanarcgis-blip.github.io/qarabag-torpaq-landshaft/geoecomonitor/ | Geniş versiya: icmal qrafikləri, 10 tematik qat, rayon cədvəli, bərpa tədbirləri generatoru |
+| Xəzər sahil monitorinqi | https://turkanarcgis-blip.github.io/qarabag-torpaq-landshaft/xezer/ | Ayrı layihə təklifi: səviyyə ssenariləri, sahil seqmentləri xəritəsi, 24 aylıq iş qrafiki, adaptasiya variantları |
 
 Versiyalar arasında keçid hər iki səhifənin yuxarı panelindədir.
 
@@ -29,6 +30,7 @@ Versiyalar arasında keçid hər iki səhifənin yuxarı panelindədir.
 - Bütün göstəricilər sintetik demo modelidir, real ölçmə nəticəsi deyil.
 - Məlumat: `js/data.js` (12 rayon, 4 indeks, deqradasiya və meyillilik sinifləri).
 - GeoEcoMonitor `geoecomonitor/` qovluğundadır (öz `assets/` strukturu ilə, ES modulları).
+- Xəzər layihəsi `xezer/` qovluğundadır (öz `css/`, `js/`, `vendor/` strukturu ilə, klassik skriptlər).
 
 ## Lokal işə salma
 
