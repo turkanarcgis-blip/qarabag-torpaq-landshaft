@@ -55,6 +55,27 @@
   const levelWord = (l) =>
     l > 0.05 ? "geri qalxma stress-testi" : l > -0.6 ? "mülayim enmə" : l > -1.6 ? "güclü enmə" : "kəskin enmə";
 
+  const avg = (arr) => (arr.length ? Math.round(arr.reduce((a, b) => a + b, 0) / arr.length) : 0);
+  const zoneById = (id) => window.EXPOSED_ZONES.find((z) => z.id === id) || null;
+
+  /* Yeni yaranan quru sahə: şoranlıq, toz və zona qərarı (demo indekslər) */
+  function exposedFor(seg, level, horizonId) {
+    const m = metrics(seg, level, horizonId);
+    const salinityBase = seg.kind === "wetland" ? 0.32 : seg.kind === "mixed" ? 0.22 : 0.12;
+    const salinity = clamp(Math.round(100 * (0.55 * Math.min(m.share / 0.5, 1) + salinityBase)), 0, 99);
+    const dust = clamp(Math.round(100 * (0.52 * Math.min(m.share / 0.45, 1) + 0.48 * seg.sensitivity)), 0, 99);
+    const eco = seg.kind === "wetland" ? "yüksək" : seg.kind === "mixed" ? "orta" : "aşağı";
+
+    let zone = null;
+    if (level < -0.05) {
+      if (seg.kind === "wetland") zone = "protect";
+      else if (dust >= 72) zone = "dust";
+      else if (salinity >= 55) zone = "study";
+      else zone = "limited";
+    }
+    return { m, salinity, dust, eco, zone };
+  }
+
   /* ---------------------------- routing ---------------------------- */
   function show(view) {
     if (views.indexOf(view) === -1) view = "about";
@@ -274,6 +295,23 @@
         }">${p.label}</button>`
     ).join("");
 
+    const expSwitch = $("#exposedSwitch");
+    if (expSwitch) {
+      expSwitch.innerHTML = window.PRESETS.map(
+        (p) =>
+          `<button data-level="${p.level}" class="${
+            Math.abs(state.level - p.level) < 0.05 ? "is-active" : ""
+          }">${p.label}</button>`
+      ).join("");
+    }
+
+    const expHorizon = $("#exposedHorizon");
+    if (expHorizon) {
+      expHorizon.innerHTML = Object.values(window.HORIZONS)
+        .map((h) => `<button data-hz="${h.id}" class="${state.horizon === h.id ? "is-active" : ""}">${h.label}</button>`)
+        .join("");
+    }
+
     $("#horizonSwitch").innerHTML = Object.values(window.HORIZONS)
       .map((h) => `<button data-hz="${h.id}" class="${state.horizon === h.id ? "is-active" : ""}">${h.label}</button>`)
       .join("");
@@ -416,6 +454,69 @@
     $("#scenSub").textContent = window.HORIZONS[state.horizon].label + " üfüqü üzrə cəmlənmiş demo göstəricilər";
   }
 
+  /* ---------------------------- yeni quru sahələr ssenarisi ---------------------------- */
+  function renderExposed() {
+    const body = $("#exposedBody");
+    if (!body) return;
+
+    const rows = window.SEGMENTS.map((seg) => ({ seg, ...exposedFor(seg, state.level, state.horizon) }));
+    const live = rows.filter((r) => r.zone);
+    const totalArea = live.reduce((a, r) => a + r.m.area, 0);
+    const zoneTotals = window.EXPOSED_ZONES.map((z) => ({
+      ...z,
+      area: live.filter((r) => r.zone === z.id).reduce((a, r) => a + r.m.area, 0),
+      count: live.filter((r) => r.zone === z.id).length
+    }));
+    const maxArea = Math.max(1, ...zoneTotals.map((z) => z.area));
+
+    $("#exposedKpis").innerHTML = `
+      <div class="kpi"><span class="kpi-k">Yeni quru sahə</span><b>${fmt(totalArea)} km²</b>
+        <span class="kpi-s">${levelWord(state.level)}</span></div>
+      <div class="kpi"><span class="kpi-k">Şoranlıq indeksi</span><b>${live.length ? avg(live.map((r) => r.salinity)) : "—"}</b>
+        <span class="kpi-s">0–100, orta</span></div>
+      <div class="kpi"><span class="kpi-k">Toz potensialı</span><b>${live.length ? avg(live.map((r) => r.dust)) : "—"}</b>
+        <span class="kpi-s">0–100, orta</span></div>
+      <div class="kpi"><span class="kpi-k">Qoruma zonası</span><b>${fmt(zoneTotals[0].area)} km²</b>
+        <span class="kpi-s">${zoneTotals[0].count} seqment</span></div>`;
+
+    $("#exposedBars").innerHTML = zoneTotals
+      .map(
+        (z) => `<div class="zone-bar">
+          <span class="zone-k"><i class="dot" style="--c:${z.color}"></i>${z.label}</span>
+          <span class="zone-track"><i style="width:${(z.area / maxArea) * 100}%;background:${z.color}"></i></span>
+          <span class="zone-v">${fmt(z.area)} km²</span>
+        </div>`
+      )
+      .join("");
+
+    body.innerHTML = rows
+      .map((r) => {
+        const z = r.zone ? zoneById(r.zone) : null;
+        return `<tr data-seg="${r.seg.id}" class="${state.selected === r.seg.id ? "is-active" : ""}">
+          <td><b>${r.seg.name}</b></td>
+          <td>${r.zone ? fmt(r.m.area) + " km²" : "—"}</td>
+          <td>${r.zone ? r.salinity : "—"}</td>
+          <td>${r.zone ? r.dust : "—"}</td>
+          <td>${z ? `<span class="zone-chip" style="--c:${z.color}">${z.label}</span>` : "—"}</td>
+          <td>${z ? z.measure : "Yeni quru sahə yaranmır"}</td>
+        </tr>`;
+      })
+      .join("");
+
+    const sel = rows.find((r) => r.seg.id === state.selected);
+    $("#exposedPick").innerHTML =
+      sel && sel.zone
+        ? `<div class="exposed-pick"><b>${sel.seg.name}</b> · ${zoneById(sel.zone).label} · ${fmt(sel.m.area)} km²
+            <span>${zoneById(sel.zone).measure}</span>
+            <button class="link-btn" data-goto-map="1">Xəritədə göstər →</button></div>`
+        : `<div class="exposed-pick">Cədvəldə sətirə klikləyin — zona qərarı və tədbir burada açılır.</div>`;
+
+    const key = state.level > 0.05 ? "rise" : state.level > -0.6 ? "mild" : state.level > -1.6 ? "strong" : "severe";
+    $("#exposedWhat").innerHTML = `
+      <p class="detail-sub">Nə baş verir · ${signed(state.level)} m · ${window.HORIZONS[state.horizon].label}</p>
+      <ul class="check-list">${window.EXPOSED_WHAT[key].map((t) => `<li>${t}</li>`).join("")}</ul>`;
+  }
+
   /* ---------------------------- render ---------------------------- */
   function renderDynamic() {
     renderControls();
@@ -425,6 +526,7 @@
     renderMapKpis();
     barChart();
     scenarioTable();
+    renderExposed();
   }
 
   function scheduleRender() {
@@ -488,6 +590,48 @@
       const b = e.target.closest("button[data-seg]");
       if (b) selectSegment(b.dataset.seg, true);
     };
+
+    const exposedBody = $("#exposedBody");
+    if (exposedBody) {
+      exposedBody.onclick = (e) => {
+        const tr = e.target.closest("tr[data-seg]");
+        if (!tr) return;
+        state.selected = state.selected === tr.dataset.seg ? null : tr.dataset.seg;
+        renderExposed();
+      };
+    }
+
+    const expSwitch = $("#exposedSwitch");
+    if (expSwitch) {
+      expSwitch.onclick = (e) => {
+        const b = e.target.closest("button[data-level]");
+        if (!b) return;
+        state.level = Number(b.dataset.level);
+        renderDynamic();
+      };
+    }
+
+    const expHorizon = $("#exposedHorizon");
+    if (expHorizon) {
+      expHorizon.onclick = (e) => {
+        const b = e.target.closest("button[data-hz]");
+        if (!b) return;
+        state.horizon = b.dataset.hz;
+        renderDynamic();
+      };
+    }
+
+    const exposedPick = $("#exposedPick");
+    if (exposedPick) {
+      exposedPick.onclick = (e) => {
+        if (!e.target.closest("[data-goto-map]")) return;
+        show("map");
+        if (state.selected && map) {
+          const seg = window.SEGMENTS.find((s) => s.id === state.selected);
+          if (seg) map.flyTo([seg.lat, seg.lng], 9, { duration: 0.8 });
+        }
+      };
+    }
 
     document.addEventListener("keydown", (e) => {
       if (state.view !== "map") return;

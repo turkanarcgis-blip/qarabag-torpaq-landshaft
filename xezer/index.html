@@ -35,6 +35,7 @@
   </nav>
 
   <div class="topbar-right">
+    <a class="pill pill-link" href="../layihe-v2/" title="Tam layihə sənədi (v2), yeni quru sahələr bölməsi ilə">Sənəd v2 ↗</a>
     <a class="pill pill-link" href="../" title="Əsas layihə saytına keç">← Əsas sayt</a>
     <span class="pill pill-demo" title="Bütün göstəricilər sintetik demo modeldir">MVP · demo</span>
   </div>
@@ -317,6 +318,39 @@
           şaquli datum açıq yazılır. −0,5 m, −1,5 m və +1,0 m yerli stress-test kimi saxlanılır.</p>
       </div>
     </div>
+
+    <article class="card">
+      <header class="card-head"><h2>Ssenari — yeni yaranan quru sahələr</h2>
+        <p class="sub">Dib quruya çevriləndə nə olur: avtomatik tikinti və ya əkin sahəsi deyil</p></header>
+      <div class="exposed-controls">
+        <div class="control">
+          <span class="control-k">Ssenari</span>
+          <div class="segmented" id="exposedSwitch" role="group" aria-label="Səviyyə ssenarisi"></div>
+        </div>
+        <div class="control">
+          <span class="control-k">Zaman üfüqü</span>
+          <div class="segmented" id="exposedHorizon" role="group" aria-label="Zaman üfüqü"></div>
+        </div>
+      </div>
+      <div class="kpi-strip kpi-strip-4" id="exposedKpis"></div>
+      <div class="zone-bars" id="exposedBars"></div>
+      <table class="table">
+        <thead><tr><th>Seqment</th><th>Yeni quru</th><th>Şoranlıq</th><th>Toz</th><th>Zona</th><th>Tədbir</th></tr></thead>
+        <tbody id="exposedBody"></tbody>
+      </table>
+      <div id="exposedPick"></div>
+      <div class="card-note">
+        Zona qaydası (demo): sulaq/ekoloji dəyər → qoruma; toz indeksi ≥ 72 → tozun azaldılması;
+        şoranlıq indeksi ≥ 55 → əlavə tədqiqat; qalanı → məhdud istifadə. Hədd dəyərləri layihənin
+        ilk 4 ayında tərəfdaşlarla dəqiqləşdirilir; buradakı rəqəmlər sintetik demo modeldir.
+      </div>
+    </article>
+
+    <article class="card">
+      <header class="card-head"><h2>Yeni quru sahələr — nə baş verir</h2>
+        <p class="sub">Səviyyə ssenarisinə görə dəyişir</p></header>
+      <div id="exposedWhat"></div>
+    </article>
 
     <article class="card">
       <header class="card-head"><h2>Ssenari cədvəli</h2>

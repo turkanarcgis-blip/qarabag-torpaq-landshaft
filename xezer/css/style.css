@@ -529,3 +529,33 @@ h1 { margin: 0 0 8px; font-size: clamp(22px, 2.5vw, 31px); line-height: 1.2; let
 .panel-block + .panel-block { border-top: 1px solid var(--line); padding-top: 10px; }
 .bar-row { cursor: pointer; }
 .bar-row:hover rect { opacity: 0.95; }
+
+/* ----------------------------- yeni quru sahələr ssenarisi ----------------------------- */
+.kpi-strip-4 { grid-template-columns: repeat(4, 1fr); }
+.zone-bars { display: grid; gap: 8px; margin: 4px 0 16px; }
+.zone-bar { display: grid; grid-template-columns: 175px 1fr 96px; gap: 10px; align-items: center; font-size: 12px; color: var(--muted); }
+.zone-k { display: flex; align-items: center; gap: 7px; }
+.zone-track { height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); overflow: hidden; }
+.zone-track i { display: block; height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+.zone-v { text-align: right; font-variant-numeric: tabular-nums; color: #cfe0ec; }
+.zone-chip {
+  display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; color: var(--c, var(--accent));
+  border: 1px solid var(--c, var(--accent)); background: rgba(255, 255, 255, 0.04); white-space: nowrap;
+}
+.exposed-pick {
+  margin-top: 12px; padding: 10px 12px; border: 1px dashed var(--line-strong);
+  border-radius: 10px; font-size: 12px; color: var(--muted);
+}
+.exposed-pick b { color: var(--text); }
+.exposed-pick span { display: block; margin-top: 4px; }
+.link-btn { margin-top: 8px; background: none; border: 0; color: var(--accent); font: inherit; font-size: 12px; cursor: pointer; padding: 0; }
+.link-btn:hover { text-decoration: underline; }
+.table tbody tr[data-seg] { cursor: pointer; }
+.table tbody tr.is-active { background: rgba(56, 189, 248, 0.08); }
+@media (max-width: 760px) {
+  .kpi-strip-4 { grid-template-columns: 1fr 1fr; }
+  .zone-bar { grid-template-columns: 130px 1fr 74px; font-size: 11.5px; }
+}
+.exposed-controls { display: flex; flex-wrap: wrap; gap: 18px; margin: 2px 0 14px; }
+.exposed-controls .control-k { font-size: 10px; }

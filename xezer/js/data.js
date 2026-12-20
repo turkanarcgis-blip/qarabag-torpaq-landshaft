@@ -232,3 +232,58 @@ window.SOURCES = [
   "European Parliament and Council. 2002. Recommendation 2002/413/EC on Integrated Coastal Zone Management in Europe.",
   "Tehran Convention. Framework Convention for the Protection of the Marine Environment of the Caspian Sea."
 ];
+
+/* Yeni yaranan quru sahələr — zona qaydaları və tədbirlər (demo model) */
+window.EXPOSED_ZONES = [
+  {
+    id: "protect",
+    label: "Qoruma",
+    color: "#4ade80",
+    rule: "Sulaq və ya ekoloji dəyər yüksəkdir",
+    measure: "Müşahidə, sərhəd nişanları, yuvalama dövründə giriş qadağası; tikinti və qazıntı yoxdur."
+  },
+  {
+    id: "dust",
+    label: "Tozun azaldılması",
+    color: "#fbbf24",
+    rule: "Toz potensialı yüksək, yaşayış məntəqəsi və yol yaxındır",
+    measure: "Səth örtüyü və kobudlaşdırma, çoxsıralı maneələr, nəzarətli giriş; nəticə ölçmə ilə təsdiqlənir."
+  },
+  {
+    id: "study",
+    label: "Əlavə tədqiqat",
+    color: "#38bdf8",
+    rule: "Şoranlıq yüksəkdir və ya məlumat boşluğu var",
+    measure: "Şoranlıq və çirklənmə (karbohidrogen, ağır metal) skrininqi; nəticəyə qədər istifadə qadağandır."
+  },
+  {
+    id: "limited",
+    label: "Məhdud istifadə",
+    color: "#94a3b8",
+    rule: "Risk aşağı, hüquqi status aydındır",
+    measure: "Şərti istifadə: icazə, monitorinq və qabığın pozulmasına nəzarət."
+  }
+];
+
+window.EXPOSED_WHAT = {
+  mild: [
+    "Sahil boyunca ensiz, yerlərdə kəsilməz zolaq açılır; çöküntü hələ nəmdir və qabıq tez bərpa olunur.",
+    "Şoranlıq artır, amma küləklə sovrulma hələ məhduddur.",
+    "Əsas risk: giriş nəzarətsizdir — maşın və texnika qabığı pozarsa toz potensialı sıçrayır."
+  ],
+  strong: [
+    "Geniş sahə quruya çevrilir: duz qabığı, boş qum və lil zolaqları yaranır.",
+    "Qabıq pozulduqca toz emissiyası artır; qrunt suyunun duzluluğu sahil akviferində dəyişir.",
+    "Bu mərhələdə zona təsnifatı və ölçmə vacibdir: tikinti və əkin üçün “hazır torpaq” deyil."
+  ],
+  severe: [
+    "Dibin böyük hissəsi quruyur; külək mənbə sahəsi genişlənir və toz hadisələri uzağa daşınır.",
+    "Şoranlıq və çirklənmə riski birlikdə artır; ekoloji dəyər də yüksələ bilər (quş yuvalama sahələri).",
+    "Yalnız müşahidə kifayət etmir: tozun azaldılması və qoruma zonaları ayrıca planlaşdırılır."
+  ],
+  rise: [
+    "Səviyyə qalxanda yeni quru sahə yaranmır; əksinə, mövcud sahil və sulaq sahələr su altında qalır.",
+    "Bu stress-test yeni quru sahələr üçün ehtiyat planın əksini yoxlayır: geri çəkilmə və drenaj.",
+    "Ssenarini dəyişin (−0,5 m və ya −1,5 m) ki, yeni quru sahələr üzrə zona təsnifatı görünsün."
+  ]
+};
