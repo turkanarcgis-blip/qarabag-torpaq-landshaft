@@ -1,0 +1,2225 @@
+{
+ "meta": {
+  "title": "Caspian EcoGeoAI - Gizilagaj Bay Pilot",
+  "period": "2000-2025",
+  "status": "DEMO - preliminary, unvalidated",
+  "built_from": "Stage 4/5/A approved outputs; no reprocessing"
+ },
+ "aoi": {
+  "source_crs": "EPSG:32639",
+  "area_km2": 1046.827,
+  "bounds_32639": [
+   314292.4,
+   4320450.1,
+   352392.9,
+   4355758.8
+  ]
+ },
+ "stage_a": [
+  {
+   "code": "C1",
+   "name": "Open water",
+   "rule": "occurrence >= 0.90",
+   "colour": "#1f6feb",
+   "area_km2": 384.4,
+   "pct": 36.73,
+   "cells": 427116,
+   "raster_value": 0
+  },
+  {
+   "code": "C2a",
+   "name": "Frequent water",
+   "rule": "0.50 - 0.90",
+   "colour": "#4aa3df",
+   "area_km2": 154.23,
+   "pct": 14.73,
+   "cells": 171362,
+   "raster_value": 1
+  },
+  {
+   "code": "C2b",
+   "name": "Intermittent water",
+   "rule": "0.10 - 0.50",
+   "colour": "#8fd0e8",
+   "area_km2": 72.15,
+   "pct": 6.89,
+   "cells": 80163,
+   "raster_value": 2
+  },
+  {
+   "code": "C2c",
+   "name": "Rare water",
+   "rule": ">0 - 0.10",
+   "colour": "#f2c14e",
+   "area_km2": 27.47,
+   "pct": 2.62,
+   "cells": 30519,
+   "raster_value": 3
+  },
+  {
+   "code": "C0",
+   "name": "Never water",
+   "rule": "= 0",
+   "colour": "#b8b8a0",
+   "area_km2": 408.46,
+   "pct": 39.02,
+   "cells": 453842,
+   "raster_value": 4
+  }
+ ],
+ "stage5": {
+  "accepted": [
+   {
+    "year": 2000,
+    "sensor": "L5",
+    "sensor_name": "Landsat 5",
+    "water_area_km2": 590.26,
+    "valid_coverage": 1.0,
+    "mean_observations": 3.1209,
+    "otsu_threshold": 0.1992,
+    "otsu_separability": 0.9358,
+    "confidence_level": "HIGH",
+    "n_scenes": 4
+   },
+   {
+    "year": 2001,
+    "sensor": "L5",
+    "sensor_name": "Landsat 5",
+    "water_area_km2": 587.69,
+    "valid_coverage": 1.0,
+    "mean_observations": 3.1683,
+    "otsu_threshold": 0.1602,
+    "otsu_separability": 0.939,
+    "confidence_level": "HIGH",
+    "n_scenes": 4
+   },
+   {
+    "year": 2004,
+    "sensor": "L7",
+    "sensor_name": "Landsat 7",
+    "water_area_km2": 597.86,
+    "valid_coverage": 0.9701,
+    "mean_observations": 2.4782,
+    "otsu_threshold": 0.1758,
+    "otsu_separability": 0.9303,
+    "confidence_level": "LOW",
+    "n_scenes": 5
+   },
+   {
+    "year": 2005,
+    "sensor": "L7",
+    "sensor_name": "Landsat 7",
+    "water_area_km2": 607.45,
+    "valid_coverage": 0.9977,
+    "mean_observations": 2.8061,
+    "otsu_threshold": 0.1836,
+    "otsu_separability": 0.9178,
+    "confidence_level": "LOW",
+    "n_scenes": 5
+   },
+   {
+    "year": 2006,
+    "sensor": "L5",
+    "sensor_name": "Landsat 5",
+    "water_area_km2": 590.36,
+    "valid_coverage": 1.0,
+    "mean_observations": 5.6166,
+    "otsu_threshold": 0.1523,
+    "otsu_separability": 0.9318,
+    "confidence_level": "HIGH",
+    "n_scenes": 6
+   },
+   {
+    "year": 2006,
+    "sensor": "L7",
+    "sensor_name": "Landsat 7",
+    "water_area_km2": 565.39,
+    "valid_coverage": 0.9523,
+    "mean_observations": 3.5279,
+    "otsu_threshold": 0.1523,
+    "otsu_separability": 0.9291,
+    "confidence_level": "LOW",
+    "n_scenes": 6
+   },
+   {
+    "year": 2007,
+    "sensor": "L5",
+    "sensor_name": "Landsat 5",
+    "water_area_km2": 598.1,
+    "valid_coverage": 1.0,
+    "mean_observations": 2.9775,
+    "otsu_threshold": 0.1914,
+    "otsu_separability": 0.9352,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 6
+   },
+   {
+    "year": 2007,
+    "sensor": "L7",
+    "sensor_name": "Landsat 7",
+    "water_area_km2": 598.34,
+    "valid_coverage": 0.9935,
+    "mean_observations": 2.7575,
+    "otsu_threshold": 0.168,
+    "otsu_separability": 0.9322,
+    "confidence_level": "LOW",
+    "n_scenes": 5
+   },
+   {
+    "year": 2008,
+    "sensor": "L7",
+    "sensor_name": "Landsat 7",
+    "water_area_km2": 546.61,
+    "valid_coverage": 0.9733,
+    "mean_observations": 2.6152,
+    "otsu_threshold": 0.1367,
+    "otsu_separability": 0.9216,
+    "confidence_level": "LOW",
+    "n_scenes": 5
+   },
+   {
+    "year": 2009,
+    "sensor": "L5",
+    "sensor_name": "Landsat 5",
+    "water_area_km2": 554.57,
+    "valid_coverage": 0.9768,
+    "mean_observations": 2.5445,
+    "otsu_threshold": 0.1211,
+    "otsu_separability": 0.9333,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 5
+   },
+   {
+    "year": 2010,
+    "sensor": "L5",
+    "sensor_name": "Landsat 5",
+    "water_area_km2": 583.74,
+    "valid_coverage": 1.0,
+    "mean_observations": 2.6064,
+    "otsu_threshold": 0.1211,
+    "otsu_separability": 0.9072,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 4
+   },
+   {
+    "year": 2010,
+    "sensor": "L7",
+    "sensor_name": "Landsat 7",
+    "water_area_km2": 568.17,
+    "valid_coverage": 1.0,
+    "mean_observations": 4.04,
+    "otsu_threshold": 0.1914,
+    "otsu_separability": 0.9448,
+    "confidence_level": "LOW",
+    "n_scenes": 6
+   },
+   {
+    "year": 2011,
+    "sensor": "L5",
+    "sensor_name": "Landsat 5",
+    "water_area_km2": 549.59,
+    "valid_coverage": 1.0,
+    "mean_observations": 3.5314,
+    "otsu_threshold": 0.1133,
+    "otsu_separability": 0.953,
+    "confidence_level": "HIGH",
+    "n_scenes": 4
+   },
+   {
+    "year": 2012,
+    "sensor": "L7",
+    "sensor_name": "Landsat 7",
+    "water_area_km2": 549.55,
+    "valid_coverage": 0.9945,
+    "mean_observations": 2.5222,
+    "otsu_threshold": 0.1445,
+    "otsu_separability": 0.9356,
+    "confidence_level": "LOW",
+    "n_scenes": 6
+   },
+   {
+    "year": 2013,
+    "sensor": "L8",
+    "sensor_name": "Landsat 8",
+    "water_area_km2": 542.76,
+    "valid_coverage": 0.9996,
+    "mean_observations": 4.0003,
+    "otsu_threshold": 0.1367,
+    "otsu_separability": 0.9455,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 9
+   },
+   {
+    "year": 2014,
+    "sensor": "L7",
+    "sensor_name": "Landsat 7",
+    "water_area_km2": 531.38,
+    "valid_coverage": 0.9999,
+    "mean_observations": 3.6865,
+    "otsu_threshold": 0.1445,
+    "otsu_separability": 0.9509,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 6
+   },
+   {
+    "year": 2014,
+    "sensor": "L8",
+    "sensor_name": "Landsat 8",
+    "water_area_km2": 528.61,
+    "valid_coverage": 1.0,
+    "mean_observations": 5.2322,
+    "otsu_threshold": 0.1289,
+    "otsu_separability": 0.927,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 9
+   },
+   {
+    "year": 2015,
+    "sensor": "L7",
+    "sensor_name": "Landsat 7",
+    "water_area_km2": 505.66,
+    "valid_coverage": 0.9999,
+    "mean_observations": 2.9479,
+    "otsu_threshold": 0.1367,
+    "otsu_separability": 0.9569,
+    "confidence_level": "LOW",
+    "n_scenes": 5
+   },
+   {
+    "year": 2015,
+    "sensor": "L8",
+    "sensor_name": "Landsat 8",
+    "water_area_km2": 503.47,
+    "valid_coverage": 1.0,
+    "mean_observations": 3.8271,
+    "otsu_threshold": 0.1992,
+    "otsu_separability": 0.9596,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 7
+   },
+   {
+    "year": 2016,
+    "sensor": "L8",
+    "sensor_name": "Landsat 8",
+    "water_area_km2": 501.74,
+    "valid_coverage": 1.0,
+    "mean_observations": 4.833,
+    "otsu_threshold": 0.1445,
+    "otsu_separability": 0.9545,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 9
+   },
+   {
+    "year": 2017,
+    "sensor": "L7",
+    "sensor_name": "Landsat 7",
+    "water_area_km2": 498.18,
+    "valid_coverage": 1.0,
+    "mean_observations": 2.8435,
+    "otsu_threshold": 0.1133,
+    "otsu_separability": 0.9483,
+    "confidence_level": "LOW",
+    "n_scenes": 5
+   },
+   {
+    "year": 2017,
+    "sensor": "L8",
+    "sensor_name": "Landsat 8",
+    "water_area_km2": 496.68,
+    "valid_coverage": 1.0,
+    "mean_observations": 5.9279,
+    "otsu_threshold": 0.1289,
+    "otsu_separability": 0.9585,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 9
+   },
+   {
+    "year": 2017,
+    "sensor": "S2",
+    "sensor_name": "Sentinel-2",
+    "water_area_km2": 492.29,
+    "valid_coverage": 1.0,
+    "mean_observations": 4.7042,
+    "otsu_threshold": 0.0977,
+    "otsu_separability": 0.9493,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 6
+   },
+   {
+    "year": 2018,
+    "sensor": "L8",
+    "sensor_name": "Landsat 8",
+    "water_area_km2": 490.54,
+    "valid_coverage": 1.0,
+    "mean_observations": 2.3539,
+    "otsu_threshold": 0.1289,
+    "otsu_separability": 0.9426,
+    "confidence_level": "LOW",
+    "n_scenes": 7
+   },
+   {
+    "year": 2019,
+    "sensor": "L8",
+    "sensor_name": "Landsat 8",
+    "water_area_km2": 458.12,
+    "valid_coverage": 1.0,
+    "mean_observations": 3.253,
+    "otsu_threshold": 0.1758,
+    "otsu_separability": 0.962,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 8
+   },
+   {
+    "year": 2019,
+    "sensor": "S2",
+    "sensor_name": "Sentinel-2",
+    "water_area_km2": 460.98,
+    "valid_coverage": 1.0,
+    "mean_observations": 10.1558,
+    "otsu_threshold": 0.1211,
+    "otsu_separability": 0.9645,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 19
+   },
+   {
+    "year": 2020,
+    "sensor": "S2",
+    "sensor_name": "Sentinel-2",
+    "water_area_km2": 458.91,
+    "valid_coverage": 1.0,
+    "mean_observations": 7.2856,
+    "otsu_threshold": 0.1289,
+    "otsu_separability": 0.9507,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 19
+   },
+   {
+    "year": 2021,
+    "sensor": "L7",
+    "sensor_name": "Landsat 7",
+    "water_area_km2": 436.18,
+    "valid_coverage": 0.9966,
+    "mean_observations": 2.4576,
+    "otsu_threshold": 0.1602,
+    "otsu_separability": 0.9654,
+    "confidence_level": "LOW",
+    "n_scenes": 4
+   },
+   {
+    "year": 2021,
+    "sensor": "L8",
+    "sensor_name": "Landsat 8",
+    "water_area_km2": 436.68,
+    "valid_coverage": 1.0,
+    "mean_observations": 4.1057,
+    "otsu_threshold": 0.1602,
+    "otsu_separability": 0.9646,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 9
+   },
+   {
+    "year": 2021,
+    "sensor": "S2",
+    "sensor_name": "Sentinel-2",
+    "water_area_km2": 434.71,
+    "valid_coverage": 1.0,
+    "mean_observations": 8.9392,
+    "otsu_threshold": 0.1133,
+    "otsu_separability": 0.9536,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 19
+   },
+   {
+    "year": 2022,
+    "sensor": "L7",
+    "sensor_name": "Landsat 7",
+    "water_area_km2": 406.95,
+    "valid_coverage": 0.9978,
+    "mean_observations": 2.8263,
+    "otsu_threshold": 0.1758,
+    "otsu_separability": 0.9541,
+    "confidence_level": "LOW",
+    "n_scenes": 6
+   },
+   {
+    "year": 2022,
+    "sensor": "L8",
+    "sensor_name": "Landsat 8",
+    "water_area_km2": 408.39,
+    "valid_coverage": 1.0,
+    "mean_observations": 4.947,
+    "otsu_threshold": 0.1523,
+    "otsu_separability": 0.9453,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 9
+   },
+   {
+    "year": 2022,
+    "sensor": "L9",
+    "sensor_name": "Landsat 9",
+    "water_area_km2": 411.33,
+    "valid_coverage": 1.0,
+    "mean_observations": 5.7703,
+    "otsu_threshold": 0.1523,
+    "otsu_separability": 0.9524,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 9
+   },
+   {
+    "year": 2022,
+    "sensor": "S2",
+    "sensor_name": "Sentinel-2",
+    "water_area_km2": 410.46,
+    "valid_coverage": 1.0,
+    "mean_observations": 10.9918,
+    "otsu_threshold": 0.1055,
+    "otsu_separability": 0.9373,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 19
+   },
+   {
+    "year": 2023,
+    "sensor": "L7",
+    "sensor_name": "Landsat 7",
+    "water_area_km2": 372.51,
+    "valid_coverage": 0.968,
+    "mean_observations": 2.2402,
+    "otsu_threshold": 0.1523,
+    "otsu_separability": 0.9231,
+    "confidence_level": "LOW",
+    "n_scenes": 5
+   },
+   {
+    "year": 2023,
+    "sensor": "L8",
+    "sensor_name": "Landsat 8",
+    "water_area_km2": 388.49,
+    "valid_coverage": 1.0,
+    "mean_observations": 4.2935,
+    "otsu_threshold": 0.082,
+    "otsu_separability": 0.9354,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 8
+   },
+   {
+    "year": 2023,
+    "sensor": "L9",
+    "sensor_name": "Landsat 9",
+    "water_area_km2": 385.44,
+    "valid_coverage": 1.0,
+    "mean_observations": 5.2822,
+    "otsu_threshold": 0.082,
+    "otsu_separability": 0.9354,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 9
+   },
+   {
+    "year": 2023,
+    "sensor": "S2",
+    "sensor_name": "Sentinel-2",
+    "water_area_km2": 386.77,
+    "valid_coverage": 1.0,
+    "mean_observations": 9.9416,
+    "otsu_threshold": 0.0742,
+    "otsu_separability": 0.9162,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 19
+   },
+   {
+    "year": 2024,
+    "sensor": "L8",
+    "sensor_name": "Landsat 8",
+    "water_area_km2": 370.66,
+    "valid_coverage": 1.0,
+    "mean_observations": 2.5423,
+    "otsu_threshold": 0.0742,
+    "otsu_separability": 0.934,
+    "confidence_level": "LOW",
+    "n_scenes": 7
+   },
+   {
+    "year": 2024,
+    "sensor": "L9",
+    "sensor_name": "Landsat 9",
+    "water_area_km2": 367.23,
+    "valid_coverage": 1.0,
+    "mean_observations": 3.2154,
+    "otsu_threshold": 0.1211,
+    "otsu_separability": 0.9456,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 7
+   },
+   {
+    "year": 2024,
+    "sensor": "S2",
+    "sensor_name": "Sentinel-2",
+    "water_area_km2": 360.47,
+    "valid_coverage": 1.0,
+    "mean_observations": 9.6621,
+    "otsu_threshold": 0.082,
+    "otsu_separability": 0.9225,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 19
+   },
+   {
+    "year": 2025,
+    "sensor": "L8",
+    "sensor_name": "Landsat 8",
+    "water_area_km2": 350.34,
+    "valid_coverage": 1.0,
+    "mean_observations": 4.7085,
+    "otsu_threshold": 0.0742,
+    "otsu_separability": 0.9459,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 9
+   },
+   {
+    "year": 2025,
+    "sensor": "L9",
+    "sensor_name": "Landsat 9",
+    "water_area_km2": 351.57,
+    "valid_coverage": 1.0,
+    "mean_observations": 3.6502,
+    "otsu_threshold": 0.1133,
+    "otsu_separability": 0.9565,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 9
+   },
+   {
+    "year": 2025,
+    "sensor": "S2",
+    "sensor_name": "Sentinel-2",
+    "water_area_km2": 350.2,
+    "valid_coverage": 1.0,
+    "mean_observations": 11.844,
+    "otsu_threshold": 0.0898,
+    "otsu_separability": 0.9508,
+    "confidence_level": "MEDIUM",
+    "n_scenes": 24
+   }
+  ],
+  "annual": [
+   {
+    "year": 2000,
+    "area_mean": 590.26,
+    "area_min": 590.26,
+    "area_max": 590.26,
+    "n": 1
+   },
+   {
+    "year": 2001,
+    "area_mean": 587.69,
+    "area_min": 587.69,
+    "area_max": 587.69,
+    "n": 1
+   },
+   {
+    "year": 2004,
+    "area_mean": 597.86,
+    "area_min": 597.86,
+    "area_max": 597.86,
+    "n": 1
+   },
+   {
+    "year": 2005,
+    "area_mean": 607.45,
+    "area_min": 607.45,
+    "area_max": 607.45,
+    "n": 1
+   },
+   {
+    "year": 2006,
+    "area_mean": 577.88,
+    "area_min": 565.39,
+    "area_max": 590.36,
+    "n": 2
+   },
+   {
+    "year": 2007,
+    "area_mean": 598.22,
+    "area_min": 598.1,
+    "area_max": 598.34,
+    "n": 2
+   },
+   {
+    "year": 2008,
+    "area_mean": 546.61,
+    "area_min": 546.61,
+    "area_max": 546.61,
+    "n": 1
+   },
+   {
+    "year": 2009,
+    "area_mean": 554.57,
+    "area_min": 554.57,
+    "area_max": 554.57,
+    "n": 1
+   },
+   {
+    "year": 2010,
+    "area_mean": 575.95,
+    "area_min": 568.17,
+    "area_max": 583.74,
+    "n": 2
+   },
+   {
+    "year": 2011,
+    "area_mean": 549.59,
+    "area_min": 549.59,
+    "area_max": 549.59,
+    "n": 1
+   },
+   {
+    "year": 2012,
+    "area_mean": 549.55,
+    "area_min": 549.55,
+    "area_max": 549.55,
+    "n": 1
+   },
+   {
+    "year": 2013,
+    "area_mean": 542.76,
+    "area_min": 542.76,
+    "area_max": 542.76,
+    "n": 1
+   },
+   {
+    "year": 2014,
+    "area_mean": 530.0,
+    "area_min": 528.61,
+    "area_max": 531.38,
+    "n": 2
+   },
+   {
+    "year": 2015,
+    "area_mean": 504.57,
+    "area_min": 503.47,
+    "area_max": 505.66,
+    "n": 2
+   },
+   {
+    "year": 2016,
+    "area_mean": 501.74,
+    "area_min": 501.74,
+    "area_max": 501.74,
+    "n": 1
+   },
+   {
+    "year": 2017,
+    "area_mean": 495.72,
+    "area_min": 492.29,
+    "area_max": 498.18,
+    "n": 3
+   },
+   {
+    "year": 2018,
+    "area_mean": 490.54,
+    "area_min": 490.54,
+    "area_max": 490.54,
+    "n": 1
+   },
+   {
+    "year": 2019,
+    "area_mean": 459.55,
+    "area_min": 458.12,
+    "area_max": 460.98,
+    "n": 2
+   },
+   {
+    "year": 2020,
+    "area_mean": 458.91,
+    "area_min": 458.91,
+    "area_max": 458.91,
+    "n": 1
+   },
+   {
+    "year": 2021,
+    "area_mean": 435.86,
+    "area_min": 434.71,
+    "area_max": 436.68,
+    "n": 3
+   },
+   {
+    "year": 2022,
+    "area_mean": 409.28,
+    "area_min": 406.95,
+    "area_max": 411.33,
+    "n": 4
+   },
+   {
+    "year": 2023,
+    "area_mean": 383.3,
+    "area_min": 372.51,
+    "area_max": 388.49,
+    "n": 4
+   },
+   {
+    "year": 2024,
+    "area_mean": 366.12,
+    "area_min": 360.47,
+    "area_max": 370.66,
+    "n": 3
+   },
+   {
+    "year": 2025,
+    "area_mean": 350.7,
+    "area_min": 350.2,
+    "area_max": 351.57,
+    "n": 3
+   }
+  ],
+  "n_accepted": 44,
+  "n_evaluated": 61,
+  "years_present": [
+   2000,
+   2001,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "rejected": [
+   {
+    "year": 2000,
+    "sensor": "L7",
+    "qc_status": "FAIL"
+   },
+   {
+    "year": 2001,
+    "sensor": "L7",
+    "qc_status": "FAIL"
+   },
+   {
+    "year": 2002,
+    "sensor": "L5",
+    "qc_status": "FAIL"
+   },
+   {
+    "year": 2002,
+    "sensor": "L7",
+    "qc_status": "FAIL"
+   },
+   {
+    "year": 2003,
+    "sensor": "L7",
+    "qc_status": "FAIL"
+   },
+   {
+    "year": 2004,
+    "sensor": "L5",
+    "qc_status": "FAIL"
+   },
+   {
+    "year": 2005,
+    "sensor": "L5",
+    "qc_status": "FAIL"
+   },
+   {
+    "year": 2008,
+    "sensor": "L5",
+    "qc_status": "FAIL"
+   },
+   {
+    "year": 2009,
+    "sensor": "L7",
+    "qc_status": "FAIL"
+   },
+   {
+    "year": 2011,
+    "sensor": "L7",
+    "qc_status": "FAIL"
+   },
+   {
+    "year": 2013,
+    "sensor": "L7",
+    "qc_status": "FAIL"
+   },
+   {
+    "year": 2016,
+    "sensor": "L7",
+    "qc_status": "FAIL"
+   },
+   {
+    "year": 2016,
+    "sensor": "S2",
+    "qc_status": "FAIL"
+   },
+   {
+    "year": 2018,
+    "sensor": "L7",
+    "qc_status": "FAIL"
+   },
+   {
+    "year": 2019,
+    "sensor": "L7",
+    "qc_status": "FAIL"
+   },
+   {
+    "year": 2020,
+    "sensor": "L7",
+    "qc_status": "FAIL"
+   },
+   {
+    "year": 2020,
+    "sensor": "L8",
+    "qc_status": "FAIL"
+   }
+  ]
+ },
+ "coverage": {
+  "sensors": [
+   "L5",
+   "L7",
+   "L8",
+   "L9",
+   "S2"
+  ],
+  "sensor_names": {
+   "L5": "Landsat 5",
+   "L7": "Landsat 7",
+   "L8": "Landsat 8",
+   "L9": "Landsat 9",
+   "S2": "Sentinel-2"
+  },
+  "years": [
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "grid": {
+   "L5|2000": {
+    "scenes": 26,
+    "summer_lowcloud": 2
+   },
+   "L5|2001": {
+    "scenes": 32,
+    "summer_lowcloud": 2
+   },
+   "L5|2002": {
+    "scenes": 14,
+    "summer_lowcloud": 2
+   },
+   "L5|2004": {
+    "scenes": 2,
+    "summer_lowcloud": 1
+   },
+   "L5|2005": {
+    "scenes": 11,
+    "summer_lowcloud": 0
+   },
+   "L5|2006": {
+    "scenes": 20,
+    "summer_lowcloud": 4
+   },
+   "L5|2007": {
+    "scenes": 20,
+    "summer_lowcloud": 3
+   },
+   "L5|2008": {
+    "scenes": 16,
+    "summer_lowcloud": 1
+   },
+   "L5|2009": {
+    "scenes": 31,
+    "summer_lowcloud": 1
+   },
+   "L5|2010": {
+    "scenes": 24,
+    "summer_lowcloud": 1
+   },
+   "L5|2011": {
+    "scenes": 14,
+    "summer_lowcloud": 2
+   },
+   "L7|2000": {
+    "scenes": 16,
+    "summer_lowcloud": 0
+   },
+   "L7|2001": {
+    "scenes": 19,
+    "summer_lowcloud": 1
+   },
+   "L7|2002": {
+    "scenes": 18,
+    "summer_lowcloud": 2
+   },
+   "L7|2003": {
+    "scenes": 17,
+    "summer_lowcloud": 2
+   },
+   "L7|2004": {
+    "scenes": 30,
+    "summer_lowcloud": 3
+   },
+   "L7|2005": {
+    "scenes": 29,
+    "summer_lowcloud": 4
+   },
+   "L7|2006": {
+    "scenes": 29,
+    "summer_lowcloud": 5
+   },
+   "L7|2007": {
+    "scenes": 28,
+    "summer_lowcloud": 3
+   },
+   "L7|2008": {
+    "scenes": 35,
+    "summer_lowcloud": 2
+   },
+   "L7|2009": {
+    "scenes": 27,
+    "summer_lowcloud": 0
+   },
+   "L7|2010": {
+    "scenes": 28,
+    "summer_lowcloud": 5
+   },
+   "L7|2011": {
+    "scenes": 29,
+    "summer_lowcloud": 2
+   },
+   "L7|2012": {
+    "scenes": 35,
+    "summer_lowcloud": 4
+   },
+   "L7|2013": {
+    "scenes": 31,
+    "summer_lowcloud": 2
+   },
+   "L7|2014": {
+    "scenes": 34,
+    "summer_lowcloud": 5
+   },
+   "L7|2015": {
+    "scenes": 31,
+    "summer_lowcloud": 4
+   },
+   "L7|2016": {
+    "scenes": 25,
+    "summer_lowcloud": 1
+   },
+   "L7|2017": {
+    "scenes": 33,
+    "summer_lowcloud": 3
+   },
+   "L7|2018": {
+    "scenes": 28,
+    "summer_lowcloud": 2
+   },
+   "L7|2019": {
+    "scenes": 36,
+    "summer_lowcloud": 3
+   },
+   "L7|2020": {
+    "scenes": 33,
+    "summer_lowcloud": 2
+   },
+   "L7|2021": {
+    "scenes": 33,
+    "summer_lowcloud": 4
+   },
+   "L7|2022": {
+    "scenes": 30,
+    "summer_lowcloud": 4
+   },
+   "L7|2023": {
+    "scenes": 23,
+    "summer_lowcloud": 1
+   },
+   "L8|2013": {
+    "scenes": 38,
+    "summer_lowcloud": 2
+   },
+   "L8|2014": {
+    "scenes": 57,
+    "summer_lowcloud": 5
+   },
+   "L8|2015": {
+    "scenes": 54,
+    "summer_lowcloud": 6
+   },
+   "L8|2016": {
+    "scenes": 52,
+    "summer_lowcloud": 6
+   },
+   "L8|2017": {
+    "scenes": 60,
+    "summer_lowcloud": 9
+   },
+   "L8|2018": {
+    "scenes": 50,
+    "summer_lowcloud": 1
+   },
+   "L8|2019": {
+    "scenes": 63,
+    "summer_lowcloud": 6
+   },
+   "L8|2020": {
+    "scenes": 58,
+    "summer_lowcloud": 3
+   },
+   "L8|2021": {
+    "scenes": 62,
+    "summer_lowcloud": 5
+   },
+   "L8|2022": {
+    "scenes": 55,
+    "summer_lowcloud": 5
+   },
+   "L8|2023": {
+    "scenes": 64,
+    "summer_lowcloud": 4
+   },
+   "L8|2024": {
+    "scenes": 53,
+    "summer_lowcloud": 3
+   },
+   "L8|2025": {
+    "scenes": 61,
+    "summer_lowcloud": 4
+   },
+   "L9|2021": {
+    "scenes": 6,
+    "summer_lowcloud": 0
+   },
+   "L9|2022": {
+    "scenes": 61,
+    "summer_lowcloud": 6
+   },
+   "L9|2023": {
+    "scenes": 59,
+    "summer_lowcloud": 5
+   },
+   "L9|2024": {
+    "scenes": 53,
+    "summer_lowcloud": 2
+   },
+   "L9|2025": {
+    "scenes": 64,
+    "summer_lowcloud": 4
+   },
+   "S2|2015": {
+    "scenes": 1,
+    "summer_lowcloud": 0
+   },
+   "S2|2016": {
+    "scenes": 6,
+    "summer_lowcloud": 2
+   },
+   "S2|2017": {
+    "scenes": 20,
+    "summer_lowcloud": 6
+   },
+   "S2|2018": {
+    "scenes": 26,
+    "summer_lowcloud": 0
+   },
+   "S2|2019": {
+    "scenes": 144,
+    "summer_lowcloud": 10
+   },
+   "S2|2020": {
+    "scenes": 144,
+    "summer_lowcloud": 9
+   },
+   "S2|2021": {
+    "scenes": 147,
+    "summer_lowcloud": 8
+   },
+   "S2|2022": {
+    "scenes": 144,
+    "summer_lowcloud": 11
+   },
+   "S2|2023": {
+    "scenes": 141,
+    "summer_lowcloud": 13
+   },
+   "S2|2024": {
+    "scenes": 147,
+    "summer_lowcloud": 10
+   },
+   "S2|2025": {
+    "scenes": 175,
+    "summer_lowcloud": 11
+   }
+  }
+ },
+ "geoai": {
+  "status": "No model trained",
+  "n": 36,
+  "documented_slope": {
+   "value_km2_per_m": 110,
+   "approximate": true,
+   "source": "reports/WETLAND_STAGE_A_RESULTS.md",
+   "detail": "L7 112.2, L8 112.5, S2 107.6 km\u00b2 per metre of level; reported range 105-113"
+  },
+  "points": [
+   {
+    "level": -26.492,
+    "area": 590.3,
+    "year": 2000,
+    "sensor": "L5"
+   },
+   {
+    "level": -26.568,
+    "area": 587.7,
+    "year": 2001,
+    "sensor": "L5"
+   },
+   {
+    "level": -26.416,
+    "area": 597.9,
+    "year": 2004,
+    "sensor": "L7"
+   },
+   {
+    "level": -26.341,
+    "area": 607.5,
+    "year": 2005,
+    "sensor": "L7"
+   },
+   {
+    "level": -26.448,
+    "area": 590.4,
+    "year": 2006,
+    "sensor": "L5"
+   },
+   {
+    "level": -26.448,
+    "area": 565.4,
+    "year": 2006,
+    "sensor": "L7"
+   },
+   {
+    "level": -26.461,
+    "area": 598.1,
+    "year": 2007,
+    "sensor": "L5"
+   },
+   {
+    "level": -26.461,
+    "area": 598.3,
+    "year": 2007,
+    "sensor": "L7"
+   },
+   {
+    "level": -26.579,
+    "area": 546.6,
+    "year": 2008,
+    "sensor": "L7"
+   },
+   {
+    "level": -26.603,
+    "area": 554.6,
+    "year": 2009,
+    "sensor": "L5"
+   },
+   {
+    "level": -26.688,
+    "area": 583.7,
+    "year": 2010,
+    "sensor": "L5"
+   },
+   {
+    "level": -26.688,
+    "area": 568.2,
+    "year": 2010,
+    "sensor": "L7"
+   },
+   {
+    "level": -26.874,
+    "area": 549.6,
+    "year": 2011,
+    "sensor": "L5"
+   },
+   {
+    "level": -26.944,
+    "area": 549.5,
+    "year": 2012,
+    "sensor": "L7"
+   },
+   {
+    "level": -26.981,
+    "area": 542.8,
+    "year": 2013,
+    "sensor": "L8"
+   },
+   {
+    "level": -27.12,
+    "area": 531.4,
+    "year": 2014,
+    "sensor": "L7"
+   },
+   {
+    "level": -27.12,
+    "area": 528.6,
+    "year": 2014,
+    "sensor": "L8"
+   },
+   {
+    "level": -27.315,
+    "area": 505.7,
+    "year": 2015,
+    "sensor": "L7"
+   },
+   {
+    "level": -27.315,
+    "area": 503.5,
+    "year": 2015,
+    "sensor": "L8"
+   },
+   {
+    "level": -27.311,
+    "area": 501.7,
+    "year": 2016,
+    "sensor": "L8"
+   },
+   {
+    "level": -27.335,
+    "area": 498.2,
+    "year": 2017,
+    "sensor": "L7"
+   },
+   {
+    "level": -27.335,
+    "area": 496.7,
+    "year": 2017,
+    "sensor": "L8"
+   },
+   {
+    "level": -27.408,
+    "area": 490.5,
+    "year": 2018,
+    "sensor": "L8"
+   },
+   {
+    "level": -27.582,
+    "area": 458.1,
+    "year": 2019,
+    "sensor": "L8"
+   },
+   {
+    "level": -27.81,
+    "area": 436.2,
+    "year": 2021,
+    "sensor": "L7"
+   },
+   {
+    "level": -27.81,
+    "area": 436.7,
+    "year": 2021,
+    "sensor": "L8"
+   },
+   {
+    "level": -28.064,
+    "area": 406.9,
+    "year": 2022,
+    "sensor": "L7"
+   },
+   {
+    "level": -28.064,
+    "area": 408.4,
+    "year": 2022,
+    "sensor": "L8"
+   },
+   {
+    "level": -28.064,
+    "area": 411.3,
+    "year": 2022,
+    "sensor": "L9"
+   },
+   {
+    "level": -28.309,
+    "area": 372.5,
+    "year": 2023,
+    "sensor": "L7"
+   },
+   {
+    "level": -28.309,
+    "area": 388.5,
+    "year": 2023,
+    "sensor": "L8"
+   },
+   {
+    "level": -28.309,
+    "area": 385.4,
+    "year": 2023,
+    "sensor": "L9"
+   },
+   {
+    "level": -28.474,
+    "area": 370.7,
+    "year": 2024,
+    "sensor": "L8"
+   },
+   {
+    "level": -28.474,
+    "area": 367.2,
+    "year": 2024,
+    "sensor": "L9"
+   },
+   {
+    "level": -28.613,
+    "area": 350.3,
+    "year": 2025,
+    "sensor": "L8"
+   },
+   {
+    "level": -28.613,
+    "area": 351.6,
+    "year": 2025,
+    "sensor": "L9"
+   }
+  ],
+  "blocked": [
+   "Independent reference labels for C3, C4 and C5",
+   "A frozen label schema and dual independent interpretation",
+   "VHR imagery (not acquired; outside current authorisation)",
+   "A validation design with spatial blocking"
+  ]
+ },
+ "shorelines": {
+  "window": "15 July - 31 August 2022",
+  "crs": "EPSG:32639",
+  "aoi_crs_match": true,
+  "layers": [
+   {
+    "sensor": "L8",
+    "label": "Landsat 8",
+    "collection": "LANDSAT/LC08/C02/T1_L2",
+    "resolution": "30 m",
+    "colour": "#ff3d71",
+    "features": 96,
+    "length_km": 164.62,
+    "inside_aoi_pct": 100.0,
+    "valid_geometry": true,
+    "otsu": 0.1523,
+    "separability": 0.945,
+    "crs": "EPSG:32639"
+   },
+   {
+    "sensor": "S2",
+    "label": "Sentinel-2",
+    "collection": "COPERNICUS/S2_SR_HARMONIZED",
+    "resolution": "20 m (SWIR1)",
+    "colour": "#00e676",
+    "features": 202,
+    "length_km": 177.03,
+    "inside_aoi_pct": 100.0,
+    "valid_geometry": true,
+    "otsu": 0.1055,
+    "separability": 0.937,
+    "crs": "EPSG:32639"
+   }
+  ],
+  "source": "outputs/pilot_2022/shoreline_L8_2022_internal.gpkg, outputs/pilot_2022/shoreline_S2_2022_internal.gpkg",
+  "source_note": "outputs/shorelines/ is empty; these are the only existing extracted shoreline vectors in the project.",
+  "caveats": [
+   "Automated MNDWI/Otsu extraction. Not validated against independent reference data.",
+   "The AOI-edge clipping artefact was removed with a 60 m buffer; genuine coast near the AOI edge may also be missing.",
+   "Both layers are 2022 only. No temporal comparison or change is implied.",
+   "Raw (unfiltered) layers include about 62 km of AOI-boundary artefact and are not shown."
+  ]
+ },
+ "timeline": {
+  "years": [
+   {
+    "year": 2000,
+    "entries": [
+     {
+      "sensor": "L5",
+      "label": "Landsat 5",
+      "res": "30 m",
+      "colour": "#8b949e",
+      "preview": "L5_2000",
+      "area_km2": 590.26,
+      "coverage": 1.0,
+      "otsu": 0.19921875,
+      "separability": 0.935756,
+      "scenes": 4
+     }
+    ]
+   },
+   {
+    "year": 2001,
+    "entries": [
+     {
+      "sensor": "L5",
+      "label": "Landsat 5",
+      "res": "30 m",
+      "colour": "#8b949e",
+      "preview": "L5_2001",
+      "area_km2": 587.69,
+      "coverage": 1.0,
+      "otsu": 0.16015625,
+      "separability": 0.939011,
+      "scenes": 4
+     }
+    ]
+   },
+   {
+    "year": 2002,
+    "entries": []
+   },
+   {
+    "year": 2003,
+    "entries": []
+   },
+   {
+    "year": 2004,
+    "entries": [
+     {
+      "sensor": "L7",
+      "label": "Landsat 7",
+      "res": "30 m",
+      "colour": "#d29922",
+      "preview": "L7_2004",
+      "area_km2": 597.86,
+      "coverage": 0.97,
+      "otsu": 0.17578125,
+      "separability": 0.930319,
+      "scenes": 5
+     }
+    ]
+   },
+   {
+    "year": 2005,
+    "entries": [
+     {
+      "sensor": "L7",
+      "label": "Landsat 7",
+      "res": "30 m",
+      "colour": "#d29922",
+      "preview": "L7_2005",
+      "area_km2": 607.45,
+      "coverage": 0.998,
+      "otsu": 0.18359375,
+      "separability": 0.917788,
+      "scenes": 5
+     }
+    ]
+   },
+   {
+    "year": 2006,
+    "entries": [
+     {
+      "sensor": "L5",
+      "label": "Landsat 5",
+      "res": "30 m",
+      "colour": "#8b949e",
+      "preview": "L5_2006",
+      "area_km2": 590.36,
+      "coverage": 1.0,
+      "otsu": 0.15234375,
+      "separability": 0.93179,
+      "scenes": 6
+     },
+     {
+      "sensor": "L7",
+      "label": "Landsat 7",
+      "res": "30 m",
+      "colour": "#d29922",
+      "preview": "L7_2006",
+      "area_km2": 565.39,
+      "coverage": 0.952,
+      "otsu": 0.15234375,
+      "separability": 0.92911,
+      "scenes": 6
+     }
+    ]
+   },
+   {
+    "year": 2007,
+    "entries": [
+     {
+      "sensor": "L5",
+      "label": "Landsat 5",
+      "res": "30 m",
+      "colour": "#8b949e",
+      "preview": "L5_2007",
+      "area_km2": 598.1,
+      "coverage": 1.0,
+      "otsu": 0.19140625,
+      "separability": 0.9352,
+      "scenes": 6
+     },
+     {
+      "sensor": "L7",
+      "label": "Landsat 7",
+      "res": "30 m",
+      "colour": "#d29922",
+      "preview": "L7_2007",
+      "area_km2": 598.34,
+      "coverage": 0.994,
+      "otsu": 0.16796875,
+      "separability": 0.932233,
+      "scenes": 5
+     }
+    ]
+   },
+   {
+    "year": 2008,
+    "entries": [
+     {
+      "sensor": "L7",
+      "label": "Landsat 7",
+      "res": "30 m",
+      "colour": "#d29922",
+      "preview": "L7_2008",
+      "area_km2": 546.61,
+      "coverage": 0.973,
+      "otsu": 0.13671875,
+      "separability": 0.921644,
+      "scenes": 5
+     }
+    ]
+   },
+   {
+    "year": 2009,
+    "entries": [
+     {
+      "sensor": "L5",
+      "label": "Landsat 5",
+      "res": "30 m",
+      "colour": "#8b949e",
+      "preview": "L5_2009",
+      "area_km2": 554.57,
+      "coverage": 0.977,
+      "otsu": 0.12109375,
+      "separability": 0.933347,
+      "scenes": 5
+     }
+    ]
+   },
+   {
+    "year": 2010,
+    "entries": [
+     {
+      "sensor": "L5",
+      "label": "Landsat 5",
+      "res": "30 m",
+      "colour": "#8b949e",
+      "preview": "L5_2010",
+      "area_km2": 583.74,
+      "coverage": 1.0,
+      "otsu": 0.12109375,
+      "separability": 0.907169,
+      "scenes": 4
+     },
+     {
+      "sensor": "L7",
+      "label": "Landsat 7",
+      "res": "30 m",
+      "colour": "#d29922",
+      "preview": "L7_2010",
+      "area_km2": 568.17,
+      "coverage": 1.0,
+      "otsu": 0.19140625,
+      "separability": 0.944819,
+      "scenes": 6
+     }
+    ]
+   },
+   {
+    "year": 2011,
+    "entries": [
+     {
+      "sensor": "L5",
+      "label": "Landsat 5",
+      "res": "30 m",
+      "colour": "#8b949e",
+      "preview": "L5_2011",
+      "area_km2": 549.59,
+      "coverage": 1.0,
+      "otsu": 0.11328125,
+      "separability": 0.952988,
+      "scenes": 4
+     }
+    ]
+   },
+   {
+    "year": 2012,
+    "entries": [
+     {
+      "sensor": "L7",
+      "label": "Landsat 7",
+      "res": "30 m",
+      "colour": "#d29922",
+      "preview": "L7_2012",
+      "area_km2": 549.55,
+      "coverage": 0.995,
+      "otsu": 0.14453125,
+      "separability": 0.93557,
+      "scenes": 6
+     }
+    ]
+   },
+   {
+    "year": 2013,
+    "entries": [
+     {
+      "sensor": "L8",
+      "label": "Landsat 8",
+      "res": "30 m",
+      "colour": "#58a6ff",
+      "preview": "L8_2013",
+      "area_km2": 542.76,
+      "coverage": 1.0,
+      "otsu": 0.13671875,
+      "separability": 0.945506,
+      "scenes": 9
+     }
+    ]
+   },
+   {
+    "year": 2014,
+    "entries": [
+     {
+      "sensor": "L7",
+      "label": "Landsat 7",
+      "res": "30 m",
+      "colour": "#d29922",
+      "preview": "L7_2014",
+      "area_km2": 531.38,
+      "coverage": 1.0,
+      "otsu": 0.14453125,
+      "separability": 0.950857,
+      "scenes": 6
+     },
+     {
+      "sensor": "L8",
+      "label": "Landsat 8",
+      "res": "30 m",
+      "colour": "#58a6ff",
+      "preview": "L8_2014",
+      "area_km2": 528.61,
+      "coverage": 1.0,
+      "otsu": 0.12890625,
+      "separability": 0.926951,
+      "scenes": 9
+     }
+    ]
+   },
+   {
+    "year": 2015,
+    "entries": [
+     {
+      "sensor": "L7",
+      "label": "Landsat 7",
+      "res": "30 m",
+      "colour": "#d29922",
+      "preview": "L7_2015",
+      "area_km2": 505.66,
+      "coverage": 1.0,
+      "otsu": 0.13671875,
+      "separability": 0.956892,
+      "scenes": 5
+     },
+     {
+      "sensor": "L8",
+      "label": "Landsat 8",
+      "res": "30 m",
+      "colour": "#58a6ff",
+      "preview": "L8_2015",
+      "area_km2": 503.47,
+      "coverage": 1.0,
+      "otsu": 0.19921875,
+      "separability": 0.95965,
+      "scenes": 7
+     }
+    ]
+   },
+   {
+    "year": 2016,
+    "entries": [
+     {
+      "sensor": "L8",
+      "label": "Landsat 8",
+      "res": "30 m",
+      "colour": "#58a6ff",
+      "preview": "L8_2016",
+      "area_km2": 501.74,
+      "coverage": 1.0,
+      "otsu": 0.14453125,
+      "separability": 0.954452,
+      "scenes": 9
+     }
+    ]
+   },
+   {
+    "year": 2017,
+    "entries": [
+     {
+      "sensor": "L7",
+      "label": "Landsat 7",
+      "res": "30 m",
+      "colour": "#d29922",
+      "preview": "L7_2017",
+      "area_km2": 498.18,
+      "coverage": 1.0,
+      "otsu": 0.11328125,
+      "separability": 0.948267,
+      "scenes": 5
+     },
+     {
+      "sensor": "L8",
+      "label": "Landsat 8",
+      "res": "30 m",
+      "colour": "#58a6ff",
+      "preview": "L8_2017",
+      "area_km2": 496.68,
+      "coverage": 1.0,
+      "otsu": 0.12890625,
+      "separability": 0.95846,
+      "scenes": 9
+     },
+     {
+      "sensor": "S2",
+      "label": "Sentinel-2",
+      "res": "20 m",
+      "colour": "#3fb950",
+      "preview": "S2_2017",
+      "area_km2": 492.29,
+      "coverage": 1.0,
+      "otsu": 0.09765625,
+      "separability": 0.949342,
+      "scenes": 6
+     }
+    ]
+   },
+   {
+    "year": 2018,
+    "entries": [
+     {
+      "sensor": "L8",
+      "label": "Landsat 8",
+      "res": "30 m",
+      "colour": "#58a6ff",
+      "preview": "L8_2018",
+      "area_km2": 490.54,
+      "coverage": 1.0,
+      "otsu": 0.12890625,
+      "separability": 0.942551,
+      "scenes": 7
+     }
+    ]
+   },
+   {
+    "year": 2019,
+    "entries": [
+     {
+      "sensor": "L8",
+      "label": "Landsat 8",
+      "res": "30 m",
+      "colour": "#58a6ff",
+      "preview": "L8_2019",
+      "area_km2": 458.12,
+      "coverage": 1.0,
+      "otsu": 0.17578125,
+      "separability": 0.962017,
+      "scenes": 8
+     },
+     {
+      "sensor": "S2",
+      "label": "Sentinel-2",
+      "res": "20 m",
+      "colour": "#3fb950",
+      "preview": "S2_2019",
+      "area_km2": 460.98,
+      "coverage": 1.0,
+      "otsu": 0.12109375,
+      "separability": 0.964486,
+      "scenes": 19
+     }
+    ]
+   },
+   {
+    "year": 2020,
+    "entries": [
+     {
+      "sensor": "S2",
+      "label": "Sentinel-2",
+      "res": "20 m",
+      "colour": "#3fb950",
+      "preview": "S2_2020",
+      "area_km2": 458.91,
+      "coverage": 1.0,
+      "otsu": 0.12890625,
+      "separability": 0.950667,
+      "scenes": 19
+     }
+    ]
+   },
+   {
+    "year": 2021,
+    "entries": [
+     {
+      "sensor": "L7",
+      "label": "Landsat 7",
+      "res": "30 m",
+      "colour": "#d29922",
+      "preview": "L7_2021",
+      "area_km2": 436.18,
+      "coverage": 0.997,
+      "otsu": 0.16015625,
+      "separability": 0.96539,
+      "scenes": 4
+     },
+     {
+      "sensor": "L8",
+      "label": "Landsat 8",
+      "res": "30 m",
+      "colour": "#58a6ff",
+      "preview": "L8_2021",
+      "area_km2": 436.68,
+      "coverage": 1.0,
+      "otsu": 0.16015625,
+      "separability": 0.964601,
+      "scenes": 9
+     },
+     {
+      "sensor": "S2",
+      "label": "Sentinel-2",
+      "res": "20 m",
+      "colour": "#3fb950",
+      "preview": "S2_2021",
+      "area_km2": 434.71,
+      "coverage": 1.0,
+      "otsu": 0.11328125,
+      "separability": 0.953623,
+      "scenes": 19
+     }
+    ]
+   },
+   {
+    "year": 2022,
+    "entries": [
+     {
+      "sensor": "L7",
+      "label": "Landsat 7",
+      "res": "30 m",
+      "colour": "#d29922",
+      "preview": "L7_2022",
+      "area_km2": 406.95,
+      "coverage": 0.998,
+      "otsu": 0.17578125,
+      "separability": 0.954114,
+      "scenes": 6
+     },
+     {
+      "sensor": "L8",
+      "label": "Landsat 8",
+      "res": "30 m",
+      "colour": "#58a6ff",
+      "preview": "L8_2022",
+      "area_km2": 408.39,
+      "coverage": 1.0,
+      "otsu": 0.15234375,
+      "separability": 0.945263,
+      "scenes": 9
+     },
+     {
+      "sensor": "L9",
+      "label": "Landsat 9",
+      "res": "30 m",
+      "colour": "#a371f7",
+      "preview": "L9_2022",
+      "area_km2": 411.33,
+      "coverage": 1.0,
+      "otsu": 0.15234375,
+      "separability": 0.952383,
+      "scenes": 9
+     },
+     {
+      "sensor": "S2",
+      "label": "Sentinel-2",
+      "res": "20 m",
+      "colour": "#3fb950",
+      "preview": "S2_2022",
+      "area_km2": 410.46,
+      "coverage": 1.0,
+      "otsu": 0.10546875,
+      "separability": 0.937297,
+      "scenes": 19
+     }
+    ]
+   },
+   {
+    "year": 2023,
+    "entries": [
+     {
+      "sensor": "L7",
+      "label": "Landsat 7",
+      "res": "30 m",
+      "colour": "#d29922",
+      "preview": "L7_2023",
+      "area_km2": 372.51,
+      "coverage": 0.968,
+      "otsu": 0.15234375,
+      "separability": 0.923105,
+      "scenes": 5
+     },
+     {
+      "sensor": "L8",
+      "label": "Landsat 8",
+      "res": "30 m",
+      "colour": "#58a6ff",
+      "preview": "L8_2023",
+      "area_km2": 388.49,
+      "coverage": 1.0,
+      "otsu": 0.08203125,
+      "separability": 0.93537,
+      "scenes": 8
+     },
+     {
+      "sensor": "L9",
+      "label": "Landsat 9",
+      "res": "30 m",
+      "colour": "#a371f7",
+      "preview": "L9_2023",
+      "area_km2": 385.44,
+      "coverage": 1.0,
+      "otsu": 0.08203125,
+      "separability": 0.935363,
+      "scenes": 9
+     },
+     {
+      "sensor": "S2",
+      "label": "Sentinel-2",
+      "res": "20 m",
+      "colour": "#3fb950",
+      "preview": "S2_2023",
+      "area_km2": 386.77,
+      "coverage": 1.0,
+      "otsu": 0.07421875,
+      "separability": 0.916232,
+      "scenes": 19
+     }
+    ]
+   },
+   {
+    "year": 2024,
+    "entries": [
+     {
+      "sensor": "L8",
+      "label": "Landsat 8",
+      "res": "30 m",
+      "colour": "#58a6ff",
+      "preview": "L8_2024",
+      "area_km2": 370.66,
+      "coverage": 1.0,
+      "otsu": 0.07421875,
+      "separability": 0.934049,
+      "scenes": 7
+     },
+     {
+      "sensor": "L9",
+      "label": "Landsat 9",
+      "res": "30 m",
+      "colour": "#a371f7",
+      "preview": "L9_2024",
+      "area_km2": 367.23,
+      "coverage": 1.0,
+      "otsu": 0.12109375,
+      "separability": 0.945585,
+      "scenes": 7
+     },
+     {
+      "sensor": "S2",
+      "label": "Sentinel-2",
+      "res": "20 m",
+      "colour": "#3fb950",
+      "preview": "S2_2024",
+      "area_km2": 360.47,
+      "coverage": 1.0,
+      "otsu": 0.08203125,
+      "separability": 0.922511,
+      "scenes": 19
+     }
+    ]
+   },
+   {
+    "year": 2025,
+    "entries": [
+     {
+      "sensor": "L8",
+      "label": "Landsat 8",
+      "res": "30 m",
+      "colour": "#58a6ff",
+      "preview": "L8_2025",
+      "area_km2": 350.34,
+      "coverage": 1.0,
+      "otsu": 0.07421875,
+      "separability": 0.945854,
+      "scenes": 9
+     },
+     {
+      "sensor": "L9",
+      "label": "Landsat 9",
+      "res": "30 m",
+      "colour": "#a371f7",
+      "preview": "L9_2025",
+      "area_km2": 351.57,
+      "coverage": 1.0,
+      "otsu": 0.11328125,
+      "separability": 0.956499,
+      "scenes": 9
+     },
+     {
+      "sensor": "S2",
+      "label": "Sentinel-2",
+      "res": "20 m",
+      "colour": "#3fb950",
+      "preview": "S2_2025",
+      "area_km2": 350.2,
+      "coverage": 1.0,
+      "otsu": 0.08984375,
+      "separability": 0.950824,
+      "scenes": 24
+     }
+    ]
+   }
+  ],
+  "missing": [
+   2002,
+   2003
+  ],
+  "sensors": {
+   "L5": {
+    "label": "Landsat 5",
+    "res": "30 m",
+    "colour": "#8b949e"
+   },
+   "L7": {
+    "label": "Landsat 7",
+    "res": "30 m",
+    "colour": "#d29922"
+   },
+   "L8": {
+    "label": "Landsat 8",
+    "res": "30 m",
+    "colour": "#58a6ff"
+   },
+   "L9": {
+    "label": "Landsat 9",
+    "res": "30 m",
+    "colour": "#a371f7"
+   },
+   "S2": {
+    "label": "Sentinel-2",
+    "res": "20 m",
+    "colour": "#3fb950"
+   }
+  },
+  "n_previews": 44
+ },
+ "previews": [
+  "L5_2000",
+  "L5_2001",
+  "L5_2006",
+  "L5_2007",
+  "L5_2009",
+  "L5_2010",
+  "L5_2011",
+  "L7_2004",
+  "L7_2005",
+  "L7_2006",
+  "L7_2007",
+  "L7_2008",
+  "L7_2010",
+  "L7_2012",
+  "L7_2014",
+  "L7_2015",
+  "L7_2017",
+  "L7_2021",
+  "L7_2022",
+  "L7_2023",
+  "L8_2013",
+  "L8_2014",
+  "L8_2015",
+  "L8_2016",
+  "L8_2017",
+  "L8_2018",
+  "L8_2019",
+  "L8_2021",
+  "L8_2022",
+  "L8_2023",
+  "L8_2024",
+  "L8_2025",
+  "L9_2022",
+  "L9_2023",
+  "L9_2024",
+  "L9_2025",
+  "S2_2017",
+  "S2_2019",
+  "S2_2020",
+  "S2_2021",
+  "S2_2022",
+  "S2_2023",
+  "S2_2024",
+  "S2_2025"
+ ],
+ "sentinel1": {
+  "available": false,
+  "note": "Sentinel-1 is outside project scope. No SAR scenes are held, and none are implied by this demo."
+ },
+ "unvalidated": [
+  {
+   "code": "C3",
+   "name": "Wetland vegetation",
+   "note": "Hypothesis only. Requires independent VHR reference labels."
+  },
+  {
+   "code": "C4",
+   "name": "Moist / exposed sediment",
+   "note": "Hypothesis only. Hardest to separate from C3."
+  },
+  {
+   "code": "C5",
+   "name": "Dry land / bare surface",
+   "note": "Hypothesis only. No reference labels exist."
+  }
+ ]
+}
