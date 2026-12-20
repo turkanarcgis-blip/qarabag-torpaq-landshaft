@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarının torpaq-landşaft komplekslərinin aerokosmik materiallar və CİS texnologiyaları əsasında qiymətləndirilməsi və bərpası tədbirlərinin hazırlanması</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1220'/%3E%3Cpath d='M5 24 L12 10 L18 19 L23 12 L28 24 Z' fill='none' stroke='%2335d6a4' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
+<link rel="stylesheet" href="assets/css/style.css" />
+<style>
+  .pill-back { text-decoration: none; color: inherit; }
+  .pill-back:hover { border-color: rgba(53, 214, 164, .55); color: #35d6a4; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="30" height="30">
+        <path d="M4 24 L12 9 L18 19 L23 12 L29 24 Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+        <circle cx="23" cy="7" r="2.6" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <strong>GeoEcoMonitor</strong>
+      <span>Qarabağ və Şərqi Zəngəzur · torpaq-landşaft monitorinqi</span>
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab is-active" data-view="about">Layihə haqqında</button>
+    <button class="tab" data-view="overview">İcmal</button>
+    <button class="tab" data-view="map">Xəritə</button>
+    <button class="tab" data-view="data">Torpaq məlumatları</button>
+    <button class="tab" data-view="restore">Bərpa tədbirləri</button>
+  </nav>
+
+  <div class="topbar-right">
+    <a class="pill pill-back" href="../" title="Əsas MVP versiyasına keç">← Əsas MVP</a>
+    <span class="pill pill-demo" title="MVP versiyada göstəricilər nümunəvi (sintetik) məlumatlar əsasında hesablanır">Demo məlumat</span>
+    <span class="pill pill-live"><i></i>1990–2027</span>
+  </div>
+</header>
+
+<div class="doc-band">
+  <span class="doc-band-k">Elmi tədqiqat layihəsi</span>
+  <span class="doc-band-t">Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarının torpaq-landşaft komplekslərinin aerokosmik materiallar və CİS texnologiyaları əsasında qiymətləndirilməsi və bərpası tədbirlərinin hazırlanması</span>
+</div>
+
+<main>
+
+  <!-- ==================== İCMAL ==================== -->
+  <section class="view" id="view-overview">
+    <div class="page-head">
+      <div>
+        <h1>Aerokosmik monitorinq icmalı</h1>
+        <p class="lede">Sentinel-2 və Landsat arxiv görüntüləri, CİS overlay analizi və çöl tədqiqatları əsasında
+          torpaq-landşaft komplekslərinin ekocoğrafi vəziyyətinin qiymətləndirilməsi.</p>
+      </div>
+      <div class="page-head-actions">
+        <div class="segmented" id="scenarioSwitch" role="group" aria-label="Proqnoz ssenarisi">
+          <button class="is-active" data-scenario="base">Bazis</button>
+          <button data-scenario="dry">Quraqlıq</button>
+          <button data-scenario="restore">Bərpa</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="grid-2">
+      <article class="card card-chart">
+        <header class="card-head">
+          <div>
+            <h2>NDVI dinamikası, 1990–2027</h2>
+            <p class="sub">Landşaft vahidləri üzrə orta Normallaşdırılmış Nisbi Bitki Örtüyü İndeksi</p>
+          </div>
+          <div class="legend-inline" id="ndviLegend"></div>
+        </header>
+        <div class="canvas-wrap"><canvas id="chartNdvi"></canvas></div>
+        <footer class="card-foot" id="ndviFoot"></footer>
+      </article>
+
+      <article class="card card-chart">
+        <header class="card-head">
+          <div>
+            <h2>Deqradasiya dərəcəsi üzrə bölgü</h2>
+            <p class="sub">Sahə payı, % (münbitliyin azalması, eroziya, şorlaşma, çirklənmə, texnogen pozulma)</p>
+          </div>
+        </header>
+        <div class="split">
+          <div class="canvas-wrap canvas-donut"><canvas id="chartDeg"></canvas></div>
+          <ul class="chart-legend" id="degLegend"></ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="grid-3">
+      <article class="card card-chart">
+        <header class="card-head"><div><h2>Torpaqdan istifadə (LULC)</h2><p class="sub">Sahə, km²</p></div></header>
+        <div class="canvas-wrap canvas-tall"><canvas id="chartLulc"></canvas></div>
+      </article>
+
+      <article class="card card-chart">
+        <header class="card-head"><div><h2>Deqradasiya növləri</h2><p class="sub">Təsirlənmiş sahə, km²</p></div></header>
+        <div class="canvas-wrap canvas-tall"><canvas id="chartDegTypes"></canvas></div>
+      </article>
+
+      <article class="card">
+        <header class="card-head"><div><h2>Prioritet rayonlar</h2><p class="sub">Bərpa tədbirləri üzrə risk indeksi</p></div></header>
+        <ol class="rank-list" id="rankList"></ol>
+      </article>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <header class="card-head"><div><h2>Əsas nəticələr</h2><p class="sub">CİS overlay modelinin avtomatik xülasəsi</p></div></header>
+        <ul class="insight-list" id="insightList"></ul>
+      </article>
+      <article class="card">
+        <header class="card-head"><div><h2>İqlim və landşaft göstəriciləri</h2><p class="sub">Regionlar üzrə müqayisə</p></div></header>
+        <div class="table-scroll">
+          <table class="mini-table" id="regionTable"></table>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== XƏRİTƏ ==================== -->
+  <section class="view" id="view-map">
+    <div class="map-layout">
+      <aside class="map-side">
+        <div class="side-block">
+          <h3>Tematik qatlar</h3>
+          <div class="layer-list" id="layerList"></div>
+        </div>
+        <div class="side-block">
+          <h3>Qat parametrləri</h3>
+          <label class="field">
+            <span>Şəffaflıq <b id="opacityValue">78%</b></span>
+            <input type="range" id="layerOpacity" min="10" max="100" value="78" />
+          </label>
+          <label class="field">
+            <span>NDVI ili <b id="yearValue">2026</b></span>
+            <input type="range" id="yearRange" min="1990" max="2027" step="1" value="2026" />
+          </label>
+          <p class="hint" id="yearHint">İl slayderi yalnız NDVI qatına təsir edir.</p>
+        </div>
+        <div class="side-block">
+          <h3>Legenda</h3>
+          <ul class="legend" id="legend"></ul>
+          <p class="hint" id="layerDesc"></p>
+        </div>
+      </aside>
+
+      <div class="map-main">
+        <div id="map"></div>
+        <div class="map-toolbar">
+          <button class="tool" id="btnResetView" title="Görünüşü sıfırla">⌖</button>
+          <button class="tool" id="btnToggleDistricts" title="Rayon sərhədləri">▦</button>
+          <button class="tool" id="btnExportMap" title="Qatı PNG kimi yüklə">⭳</button>
+        </div>
+        <div class="map-stats" id="mapStats"></div>
+        <div class="map-info is-hidden" id="mapInfo"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MƏLUMATLAR ==================== -->
+  <section class="view" id="view-data">
+    <div class="page-head">
+      <div>
+        <h1>Torpaq-landşaft göstəriciləri</h1>
+        <p class="lede">İnzibati rayonlar üzrə sahə, NDVI, deqradasiya dərəcəsi və kənd təsərrüfatına yararlılıq.</p>
+      </div>
+      <div class="page-head-actions">
+        <input type="search" id="searchInput" class="input" placeholder="Rayon axtar…" />
+        <select id="regionFilter" class="input">
+          <option value="all">Bütün regionlar</option>
+          <option value="Qarabağ">Qarabağ</option>
+          <option value="Şərqi Zəngəzur">Şərqi Zəngəzur</option>
+        </select>
+        <button class="btn" id="btnExportCsv">CSV yüklə</button>
+      </div>
+    </div>
+    <article class="card card-table">
+      <div class="table-scroll">
+        <table class="data-table" id="dataTable">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <footer class="card-foot" id="tableFoot"></footer>
+    </article>
+  </section>
+
+  <!-- ==================== BƏRPA ==================== -->
+  <section class="view" id="view-restore">
+    <div class="page-head">
+      <div>
+        <h1>Bərpa tədbirlərinin generatoru</h1>
+        <p class="lede">Deqradasiya növü və dərəcəsinə görə elmi əsaslandırılmış tədbirlər paketi, təxmini xərc və müddət.</p>
+      </div>
+    </div>
+
+    <div class="restore-grid">
+      <article class="card">
+        <header class="card-head"><div><h2>Parametrlər</h2><p class="sub">Rayon və deqradasiya növünü seçin</p></div></header>
+        <label class="field">
+          <span>Rayon</span>
+          <select id="restDistrict" class="input"></select>
+        </label>
+        <label class="field">
+          <span>Deqradasiya növü</span>
+          <select id="restType" class="input"></select>
+        </label>
+        <label class="field">
+          <span>Təsirlənmiş sahə, ha</span>
+          <input type="number" id="restArea" class="input" min="100" step="100" value="5000" />
+        </label>
+        <button class="btn btn-primary" id="btnBuildPlan">Tədbir planını yarat</button>
+        <p class="hint">Hesablamalar normativ xərc göstəriciləri (AZN/ha) əsasında təxmini qiymətləndirmədir.</p>
+      </article>
+
+      <article class="card" id="planCard">
+        <header class="card-head">
+          <div><h2 id="planTitle">Tədbir planı</h2><p class="sub" id="planSub">Parametrləri seçib planı yaradın</p></div>
+          <button class="btn btn-ghost is-hidden" id="btnExportPlan">JSON yüklə</button>
+        </header>
+        <div id="planOutput" class="plan-output">
+          <p class="empty">Plan hələ yaradılmayıb.</p>
+        </div>
+      </article>
+    </div>
+
+    <article class="card">
+      <header class="card-head"><div><h2>Prioritet bərpa planı — bütün rayonlar</h2><p class="sub">Risk indeksi = deqradasiya dərəcəsi × sahə × ekoloji həssaslıq</p></div></header>
+      <div class="table-scroll">
+        <table class="data-table" id="priorityTable">
+          <thead>
+            <tr><th>#</th><th>Rayon</th><th>Region</th><th>Sahə, km²</th><th>Deqradasiya</th><th>Əsas problem</th><th>Tövsiyə olunan tədbir</th><th>Təxmini xərc, mln ₼</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <!-- ==================== LAYİHƏ ==================== -->
+  <section class="view is-active" id="view-about">
+    <div class="doc-head">
+      <span class="doc-kicker">1. Layihənin adı</span>
+      <h1 class="doc-title">Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarının torpaq-landşaft komplekslərinin
+        aerokosmik materiallar və CİS texnologiyaları əsasında qiymətləndirilməsi və bərpası tədbirlərinin
+        hazırlanması</h1>
+      <div class="doc-meta">
+        <span><b>Bakı Dövlət Universiteti</b> · Ekologiya və torpaqşünaslıq fakültəsi · Coğrafi ekologiya kafedrası</span>
+        <span>1990–2027</span>
+        <span>Sentinel-2 · Landsat 5/8/9 · ArcGIS</span>
+        <span>2 iqtisadi rayon · 14 inzibati rayon · 16 184 km²</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <header class="card-head">
+          <div><h2><span class="doc-num">2</span>Layihənin məqsədi və qısa məzmunu</h2></div>
+        </header>
+        <p class="prose">Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarının əraziləri işğaldan azad edildikdən sonra
+          qarşıda duran ən aktual məsələlərdən biri torpaq-landşaft örtüyünün bərpası və səmərəli istifadə
+          edilməsidir. Bu kontekstdə, torpaq-landşaft komplekslərinin işğaldan əvvəlki və mövcud vəziyyətinin
+          müəyyən edilməsi üçün ekoloji monitorinqin aparılması mühüm əhəmiyyət kəsb edir. Tədqiqatın məqsədi
+          yerüstü tədqiqatlar, CİS texnologiyaları və məsafədən zondlama məlumatlarından istifadə edərək,
+          Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarının torpaq-landşaft komplekslərinin aerokosmik materiallar
+          və CİS texnologiyaları əsasında ekocoğrafi vəziyyətinin qiymətləndirilməsinin aparılması və bunun
+          əsasında bərpa tədbirlərinin işlənib hazırlanmasıdır. Bu zaman torpaq və landşaftların bərpası
+          ayrı-ayrı tədbirlər şəklində deyil, təbii komponentlərin qarşılıqlı əlaqəsini nəzərə alan kompleks
+          ekocoğrafi yanaşma əsasında həyata keçiriləcəkdir.</p>
+        <p class="prose">Layihənin hazırlanması üçün müəyyən elmi tədqiqat bazası da mövcuddur. Qarabağ və Şərqi
+          Zəngəzur iqtisadi rayonlarının torpaq-landşaft örtüyünün ekoloji qiymətləndirilməsi, CİS texnologiyaları
+          əsasında torpaq və landşaft xəritələrinin hazırlanması və torpaq ehtiyatlarının təhlili üzrə müəyyən
+          elmi nəşrlər dərc edilmişdir.</p>
+      </article>
+
+      <article class="card">
+        <header class="card-head">
+          <div><h2><span class="doc-num">5</span>Məsul müəssisə (təşkilat)</h2></div>
+        </header>
+        <p class="prose"><b>Bakı Dövlət Universiteti</b><br/>Ekologiya və torpaqşünaslıq fakültəsi<br/>
+          Coğrafi ekologiya kafedrası</p>
+        <hr class="rule" />
+        <ul class="method-list">
+          <li><b>Peyk məlumatları</b><span>Sentinel-2 (10 m), Landsat 5 TM / 8 OLI / 9 OLI-2 arxiv seriyaları</span></li>
+          <li><b>İndekslər</b><span>NDVI, SAVİ, NDMİ, NDWİ, NDVİ, ΔNDVI</span></li>
+          <li><b>CİS analizi</b><span>ArcGIS proqramının ArcToolbox panelinin overlay funksiyası, raster kalkulyator</span></li>
+          <li><b>Çöl tədqiqatları</b><span>Torpaq-çöl tədqiqatları, laboratoriya analizləri, riyazi-statistik və sintatik təhlil</span></li>
+        </ul>
+        <p class="hint">Bu MVP tədqiqat layihəsinin nəticələrini vizuallaşdırmaq üçün interfeys prototipidir.
+          Göstəricilər nümunəvi (sintetik) məlumatlar əsasında generasiya olunur və rəsmi təsdiqlənmiş rəqəmlər deyil.</p>
+      </article>
+    </div>
+
+    <article class="card">
+      <header class="card-head">
+        <div><h2><span class="doc-num">3</span>Həyata keçirilməsi nəzərdə tutulan konkret fəaliyyətlər</h2></div>
+      </header>
+      <div class="prose-cols">
+        <p class="prose">Tədqiqatlar zamanı torpaq-çöl tədqiqatları, riyazi-statistik, sintatik təhlil, vizual
+          müşahidələr, laboratoriya analizləri, kartoqrafik üsullar və aerokosmik materiallardan istifadə
+          ediləcəkdir.</p>
+        <p class="prose">Tədqiqat ərazisindəki əsas torpaq yarımtip və növmüxtəlifliklərinin münbitlik
+          göstəriciləri üzrə 1990–2027-ci illəri əhatə edən ekoloji monitorinqi aparılacaq, torpaqların
+          deqradasiya uğrama dərəcəsi (münbitliyin azalması, eroziyaya uğrama, şorlaşma, şorakətləşmə,
+          çirklənmə, texnogen pozulma) üzrə qruplaşması aparılacaqdır.</p>
+        <p class="prose">Landşaftların tədqiqi zamanı Sentinel və Landsat peyk görüntüləri, o cümlədən NDVI
+          (Normallaşdırılmış Nisbi Bitki Örtüyü İndeksi), SAVİ (bitki örtüyünün tənzimləmə indeksi), NDMİ
+          (Normallaşdırılmış Fərq Rütubət İndeksi), NDWİ (Normallaşdırılmış Fərq Su İndeksi), NDVİ
+          (Normallaşdırılmış Fərq Bitki İndeksi) göstəricilərinin ayrı-ayrılıqda dəyişmə dərəcələri təhlil
+          ediləcək, ArcGİS proqramın Arctool box panelinin overlay funksiyasında istifadə edilərək,
+          landşaftlarda qeydə alınan dəyişikliklər müəyyən ediləcəkdir.</p>
+        <p class="prose">Torpaq-landşaft örtüyündə zaman kəsiyində deqradasiyanın səviyyəsi, məkan paylanması
+          və dinamikası əks olunan yüksək dəqiqlikli rəqəmsal tematik xəritələr hazırlanacaq və deqradasiya
+          riski yüksək olan ekoloji cəhətdən ən həssas landşaftlar müəyyən ediləcək.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <header class="card-head">
+        <div><h2><span class="doc-num">4</span>Gözlənilən nəticələr</h2></div>
+      </header>
+      <ul class="check-list">
+        <li>İqtisadi rayonların torpaq xəritələri (kartoqrafik materiallar və CİS texnologiyaları əsasında)</li>
+        <li>Yamacların meyilliliyi xəritələri və rəqəmsal relyef modeli</li>
+        <li>Bitki örtüyünün sıxlığı xəritələri, torpaqdan istifadə və torpaq örtüyü (LULC) xəritələri</li>
+        <li>Torpaqların deqradasiyası xəritələri</li>
+        <li>1990 və 2026-cı illər üçün müxtəlif indekslər üzrə xəritələr, landşaft–ΔNDVI overlay modeli</li>
+        <li>Təbii landşaftların xəritəsi və transformasiyanın məkan-zaman dinamikasının NDVI əsasında
+          qiymətləndirilməsi, iqlim dəyişmələrinin proqnozu</li>
+        <li>Kənd təsərrüfatına yararlılıq qiymətləndirməsi: inzibati rayonlar üzrə uqodyaların istifadəçilik
+          səviyyəsi, iqtisadi rayonlar üzrə inkişaf perspektivləri</li>
+        <li>Elmi əsaslandırılmış bərpa və davamlı idarəçilik tədbirləri sistemi</li>
+      </ul>
+      <hr class="rule" />
+      <div class="prose-cols">
+        <p class="prose">Əldə olunan nəticələr torpaq-landşaft ehtiyatlarının davamlı istifadəsi, kənd
+          təsərrüfatının səmərəliliyinin artırılması və ekoloji risklərin azaldılması üçün elmi və praktiki
+          əhəmiyyətə malik olacaq. Nəticələr regional planlaşdırmada, siyasi qərarların qəbul olunmasında, elmi
+          tədqiqatların inkişaf etdirilməsində, fermer və aqroklasterlərin fəaliyyətində, və uzunmüddətli
+          monitorinq sistemlərində geniş istifadə olunacaq, ekocoğrafi vəziyyətin qiymətləndirilməsi üçün CİS
+          texnologiyaları və məsafədən zondlama məlumatlarından istifadə etməklə texnoloji baza yaradılacaqdır.</p>
+        <p class="prose">Tədqiqatlar nəticəsində əldə edilən bütün yeni məlumatlar, nəticələr və tövsiyələr elmi
+          jurnallarda dərc olunacaq.</p>
+      </div>
+    </article>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <span>GeoEcoMonitor · MVP prototip · BDU, Coğrafi ekologiya kafedrası</span>
+  <span>Məlumat mənbələri: Sentinel-2 · Landsat · OSM</span>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<div id="errBox" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#3b0d13;color:#ffd7dc;border-top:1px solid #ef5b6b;padding:10px 16px;font:12px ui-monospace,monospace;white-space:pre-wrap;max-height:40vh;overflow:auto"></div>
+<script>
+window.addEventListener('error', (e) => {
+  const box = document.getElementById('errBox');
+  box.style.display = 'block';
+  box.textContent += (e.message + ' @ ' + (e.filename || '').split('/').pop() + ':' + e.lineno + ':' + e.colno) + '\n';
+});
+window.addEventListener('unhandledrejection', (e) => {
+  const box = document.getElementById('errBox');
+  box.style.display = 'block';
+  box.textContent += 'Promise: ' + (e.reason && e.reason.message || e.reason) + '\n';
+});
+</script>
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>

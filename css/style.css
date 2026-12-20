@@ -778,3 +778,7 @@ body::before {
   .view { display: block !important; page-break-after: always; }
   .card { break-inside: avoid; border-color: #ccc; }
 }
+
+/* version switcher link */
+a.badge { text-decoration: none; }
+.badge-link:hover { border-color: rgba(53, 208, 186, 0.5); color: var(--accent); }

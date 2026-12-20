@@ -3,9 +3,16 @@
 Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarının torpaq-landşaft komplekslərinin aerokosmik
 materiallar və CİS texnologiyaları əsasında qiymətləndirilməsi layihəsinin statik MVP təqdimatı.
 
-**Demo:** https://turkanarcgis-blip.github.io/qarabag-torpaq-landshaft/
+## İki versiya
 
-## Bölmələr
+| Versiya | Link | Xarakter |
+| --- | --- | --- |
+| Əsas MVP | https://turkanarcgis-blip.github.io/qarabag-torpaq-landshaft/ | 5 bölmə: layihə haqqında, fəaliyyətlər, xəritə, indekslər, nəticələr |
+| GeoEcoMonitor | https://turkanarcgis-blip.github.io/qarabag-torpaq-landshaft/geoecomonitor/ | Geniş versiya: icmal qrafikləri, 10 tematik qat, rayon cədvəli, bərpa tədbirləri generatoru |
+
+Versiyalar arasında keçid hər iki səhifənin yuxarı panelindədir.
+
+## Əsas MVP bölmələri
 
 | Bölmə | Məzmun |
 | --- | --- |
@@ -21,6 +28,7 @@ materiallar və CİS texnologiyaları əsasında qiymətləndirilməsi layihəsi
 - Leaflet və onun CSS-i `vendor/` qovluğunda lokaldır; xəritə altlığı Esri Dark Gray Canvas.
 - Bütün göstəricilər sintetik demo modelidir, real ölçmə nəticəsi deyil.
 - Məlumat: `js/data.js` (12 rayon, 4 indeks, deqradasiya və meyillilik sinifləri).
+- GeoEcoMonitor `geoecomonitor/` qovluğundadır (öz `assets/` strukturu ilə, ES modulları).
 
 ## Lokal işə salma
 
