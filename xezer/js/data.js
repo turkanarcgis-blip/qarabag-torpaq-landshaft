@@ -66,15 +66,15 @@ window.SEGMENTS = [
   }
 ];
 
-/* Ssenarilər: paylar aşağı sahənin (lowland) hissəsi kimi verilir */
-window.SCENARIOS = {
-  m05: { id: "m05", label: "−0,5 m", level: -0.5, mode: "drop", area: 0.13, bld: 0.09, road: 0.12, wet: 0.14,
-         hint: "Yerli stress-test: mülayim enmə" },
-  m15: { id: "m15", label: "−1,5 m", level: -1.5, mode: "drop", area: 0.34, bld: 0.28, road: 0.33, wet: 0.39,
-         hint: "Yerli stress-test: güclü enmə" },
-  p10: { id: "p10", label: "+1,0 m", level: 1.0, mode: "rise", area: 0.19, bld: 0.34, road: 0.26, wet: -0.22,
-         hint: "Geri qalxma ssenarisi: dayanıqlılıq yoxlaması" }
-};
+/* Səviyyə modeli: sahə payı = |səviyyə| × meyl (demo, sintetik) */
+window.LEVEL_MODEL = { dropSlope: 0.22, riseSlope: 0.19 };
+
+/* Hazır ssenari düymələri slayderi təyin edir */
+window.PRESETS = [
+  { id: "m05", label: "−0,5 m", level: -0.5 },
+  { id: "m15", label: "−1,5 m", level: -1.5 },
+  { id: "p10", label: "+1,0 m", level: 1.0 }
+];
 
 window.HORIZONS = {
   2030: { id: "2030", factor: 1, label: "2030" },

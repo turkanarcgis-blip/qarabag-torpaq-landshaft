@@ -426,3 +426,106 @@ h1 { margin: 0 0 8px; font-size: clamp(22px, 2.5vw, 31px); line-height: 1.2; let
   .map-kpi { min-width: 0; }
   .map-note { position: static; margin: 10px; }
 }
+
+/* ----------------------------- interactive bits ----------------------------- */
+.project-title { max-width: 34ch; }
+
+.control-slider { gap: 10px; }
+
+#levelSlider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 132px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent) 0 var(--pct, 40%), rgba(255, 255, 255, 0.14) var(--pct, 40%) 100%);
+  outline: none;
+  cursor: pointer;
+}
+#levelSlider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #e7f0f7;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.16);
+  cursor: grab;
+}
+#levelSlider::-moz-range-thumb {
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  background: #e7f0f7;
+  border: 2px solid var(--accent);
+  cursor: grab;
+}
+#levelSlider:active::-webkit-slider-thumb { cursor: grabbing; }
+#levelOut {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  min-width: 54px;
+}
+
+.detail-empty { margin: 0; font-size: 11.5px; color: var(--dim); line-height: 1.5; }
+.detail-title { margin: 0 0 2px; font-size: 13.5px; line-height: 1.3; }
+.detail-role { margin: 0 0 6px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+.detail-issue { margin: 0 0 10px; font-size: 11.5px; color: var(--muted); }
+
+.detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+.detail-grid > div {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+.detail-grid span { display: block; font-size: 9px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--dim); }
+.detail-grid b { font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.risk-row { display: flex; align-items: baseline; gap: 8px; font-size: 11.5px; color: var(--muted); }
+.risk-row b { font-size: 15px; font-variant-numeric: tabular-nums; }
+.risk-name { margin-left: auto; color: var(--dim); }
+.risk-bar { height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; margin: 6px 0 10px; }
+.risk-bar i { display: block; height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+.detail-sub { margin: 0 0 6px; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); }
+.mini-bars { display: grid; gap: 5px; }
+.mini-bar { display: grid; grid-template-columns: 46px 1fr 54px; gap: 6px; align-items: center; font-size: 10.5px; color: var(--muted); }
+.mini-track { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+.mini-track i { display: block; height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+.mini-v { text-align: right; font-variant-numeric: tabular-nums; color: var(--dim); }
+
+.chart-interactive { position: relative; }
+.chart-tip {
+  position: absolute;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: rgba(6, 14, 22, 0.95);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  font-size: 11px;
+  color: var(--text);
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 5;
+}
+.hover-zone { cursor: crosshair; }
+
+.tl-bar { transition: filter 0.2s ease; }
+.tl-row:hover .tl-bar { filter: brightness(1.18); }
+
+.reveal { opacity: 0; transform: translateY(10px); transition: opacity 0.45s ease, transform 0.45s ease; }
+.reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .risk-bar i, .mini-track i, .tl-bar { transition: none; }
+}
+
+@media (max-width: 980px) {
+  .control-slider { width: 100%; }
+  #levelSlider { flex: 1; width: auto; }
+}
+
+.panel-block + .panel-block { border-top: 1px solid var(--line); padding-top: 10px; }
+.bar-row { cursor: pointer; }
+.bar-row:hover rect { opacity: 0.95; }

@@ -5,42 +5,42 @@
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
 
   const nf = new Intl.NumberFormat("az-AZ");
-  const fmt = (n, digits) =>
-    digits === undefined
-      ? nf.format(Math.round(n))
-      : nf.format(Number(n).toFixed(digits)).replace(/\./g, ",");
-
+  const fmt = (n) => nf.format(Math.round(n));
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const num = (v) => String(v).replace(".", ",");
+  const signed = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1).replace(".", ",");
 
-  const state = {
-    view: "about",
-    scenario: "m15",
-    horizon: "2030",
-    selected: null
-  };
-
+  const state = { view: "about", level: -1.5, horizon: "2030", selected: null };
   const views = ["about", "problem", "map", "method", "scenario", "results"];
+
   let map = null;
   let shapes = null;
+  let rafId = 0;
 
-  /* ---------------------------- metrics ---------------------------- */
-  function metrics(seg, scenarioId, horizonId) {
-    const sc = window.SCENARIOS[scenarioId];
+  /* ---------------------------- model ---------------------------- */
+  function areaShare(level) {
+    const slope = level < 0 ? window.LEVEL_MODEL.dropSlope : window.LEVEL_MODEL.riseSlope;
+    return Math.min(Math.abs(level) * slope, 0.9);
+  }
+
+  function metrics(seg, level, horizonId) {
     const f = window.HORIZONS[horizonId].factor;
-    const share = Math.min(sc.area * f, 0.92);
+    const rise = level > 0;
+    const share = clamp(areaShare(level) * f, 0, 0.92);
     return {
+      share,
       area: Math.round(seg.lowland * share),
-      buildings: Math.round(seg.buildings * Math.min(sc.bld * f, 0.95)),
-      roads: Math.round(seg.roads * Math.min(sc.road * f, 0.95)),
-      wetland: Math.round(seg.wetland * sc.wet * f),
+      buildings: Math.round(seg.buildings * Math.min(share * (rise ? 1.79 : 0.82), 0.95)),
+      roads: Math.round(seg.roads * Math.min(share * (rise ? 1.37 : 0.97), 0.95)),
+      wetland: Math.round(seg.wetland * share * (rise ? 1.16 : 1.15)) * (rise ? 1 : -1),
       risk: clamp(Math.round(100 * (0.62 * Math.min(share / 0.55, 1) + 0.38 * seg.sensitivity)), 0, 99)
     };
   }
 
-  const totals = () =>
+  const totals = (level, horizonId) =>
     window.SEGMENTS.reduce(
       (acc, seg) => {
-        const m = metrics(seg, state.scenario, state.horizon);
+        const m = metrics(seg, level, horizonId);
         acc.area += m.area;
         acc.buildings += m.buildings;
         acc.roads += m.roads;
@@ -51,7 +51,9 @@
     );
 
   const riskColor = (r) => (r <= 45 ? "#4ade80" : r <= 60 ? "#fbbf24" : r <= 75 ? "#fb923c" : "#ef5b6b");
-  const riskClass = (r) => (r <= 45 ? "Aşağı" : r <= 60 ? "Orta" : r <= 75 ? "Yüksək" : "Çox yüksək");
+  const riskClass = (r) => (r <= 45 ? "aşağı" : r <= 60 ? "orta" : r <= 75 ? "yüksək" : "çox yüksək");
+  const levelWord = (l) =>
+    l > 0.05 ? "geri qalxma stress-testi" : l > -0.6 ? "mülayim enmə" : l > -1.6 ? "güclü enmə" : "kəskin enmə";
 
   /* ---------------------------- routing ---------------------------- */
   function show(view) {
@@ -66,7 +68,7 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  /* ---------------------------- tables ---------------------------- */
+  /* ---------------------------- static tables ---------------------------- */
   function fillTables() {
     $("#teamBody").innerHTML = window.TEAM.map(
       (t) => `<tr><td><b>${t.role}</b></td><td>${t.duty}</td></tr>`
@@ -104,12 +106,14 @@
 
     $("#sourceList").innerHTML = window.SOURCES.map((s) => `<li>${s}</li>`).join("");
 
-    $("#timeline").innerHTML = window.WORK_PACKAGES.map(
-      (w) => `<div class="tl-row">
+    $("#timeline").innerHTML =
+      window.WORK_PACKAGES.map(
+        (w) => `<div class="tl-row">
         <span class="tl-label"><b>${w.id}</b>${w.title}</span>
         <span class="tl-track"><span class="tl-bar" style="left:${((w.start - 1) / 24) * 100}%;width:${((w.end - w.start + 1) / 24) * 100}%">${w.start}–${w.end}</span></span>
       </div>`
-    ).join("") + `<div class="tl-scale"><span></span><span class="tl-months">
+      ).join("") +
+      `<div class="tl-scale"><span></span><span class="tl-months">
       <span>ay 1</span><span>6</span><span>12</span><span>18</span><span>24</span></span></div>`;
 
     $("#factGrid").innerHTML = [
@@ -119,20 +123,23 @@
       { v: "≈14 m", t: "2100-ə qədər enmə, SSP5-8.5", s: "model aralığı 11–21 m" },
       { v: "≈2 m", t: "2050-yə qədər əlavə enmə", s: "Dünya Bankı, Aktau hesabatı" },
       { v: "+1 m", t: "geri qalxma stress-testi", s: "proqnoz deyil, dayanıqlılıq yoxlaması" }
-    ].map((f) => `<article class="fact"><b>${f.v}</b><span>${f.t}</span><small>${f.s}</small></article>`).join("");
+    ]
+      .map((f) => `<article class="fact"><b>${f.v}</b><span>${f.t}</span><small>${f.s}</small></article>`)
+      .join("");
   }
 
   /* ---------------------------- map ---------------------------- */
   function initMap() {
     if (map) return;
-    map = L.map("mapCanvas", { zoomControl: true, attributionControl: true, minZoom: 6, maxZoom: 12 })
-      .setView([40.1, 49.3], 8);
+    map = L.map("mapCanvas", { zoomControl: true, attributionControl: true, minZoom: 6, maxZoom: 12 }).setView(
+      [40.1, 49.3],
+      8
+    );
 
     L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
       { maxZoom: 16, attribution: "Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ" }
     ).addTo(map);
-
     L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}",
       { maxZoom: 16, pane: "shadowPane" }
@@ -147,30 +154,32 @@
     shapes.clearLayers();
 
     window.SEGMENTS.forEach((seg) => {
-      const m = metrics(seg, state.scenario, state.horizon);
+      const m = metrics(seg, state.level, state.horizon);
       const radius = Math.sqrt((m.area * 1e6) / Math.PI) * 1.8;
       const color = riskColor(m.risk);
       const active = state.selected === seg.id;
 
       const circle = L.circle([seg.lat, seg.lng], {
-        radius: Math.max(radius, 4000),
+        radius: Math.max(radius, 3000),
         color: color,
-        weight: active ? 2.6 : 1.2,
+        weight: active ? 2.8 : 1.2,
         opacity: active ? 1 : 0.85,
         fillColor: color,
-        fillOpacity: active ? 0.42 : 0.22
+        fillOpacity: active ? 0.45 : 0.22
       }).addTo(shapes);
 
-      circle.bindTooltip(
-        `<b>${seg.name}</b><br>${m.area} km² · risk ${m.risk}`,
-        { className: "seg-tip", direction: "top", offset: [0, -6], permanent: !!seg.pilot }
-      );
+      circle.bindTooltip(`<b>${seg.name}</b><br>${m.area} km² · risk ${m.risk}`, {
+        className: "seg-tip",
+        direction: "top",
+        offset: [0, -6],
+        permanent: !!seg.pilot
+      });
 
       circle.bindPopup(
         `<b>${seg.name}</b><br><span style="color:#8aa3b5">${seg.role}</span><br><br>
-         <b>${m.area} km²</b> ${window.SCENARIOS[state.scenario].mode === "rise" ? "su altında qalan sahə" : "quruda açılan sahə"}<br>
-         Bina: ${m.buildings} · Yol: ${m.roads} km<br>
-         Sulaq dəyişməsi: ${m.wetland > 0 ? "-" : "+"}${Math.abs(m.wetland)} km²<br>
+         <b>${m.area} km²</b> ${state.level > 0 ? "su altında qalan sahə" : "quruda açılan sahə"}<br>
+         Bina: ${fmt(m.buildings)} · Yol: ${fmt(m.roads)} km<br>
+         Sulaq dəyişməsi: ${m.wetland > 0 ? "+" : "−"}${fmt(Math.abs(m.wetland))} km²<br>
          Risk indeksi: <b>${m.risk}</b> (${riskClass(m.risk)})`
       );
 
@@ -187,13 +196,14 @@
     state.selected = state.selected === id ? null : id;
     drawShapes();
     renderSegmentList();
+    renderSegmentDetail();
     const seg = window.SEGMENTS.find((s) => s.id === id);
     if (fly && seg && map) map.flyTo([seg.lat, seg.lng], 9, { duration: 0.8 });
   }
 
   function renderSegmentList() {
     $("#segmentList").innerHTML = window.SEGMENTS.map((seg) => {
-      const m = metrics(seg, state.scenario, state.horizon);
+      const m = metrics(seg, state.level, state.horizon);
       return `<li><button data-seg="${seg.id}" class="${state.selected === seg.id ? "is-active" : ""}">
         <i class="dot" style="--c:${riskColor(m.risk)}"></i>
         <span class="name">${seg.name}</span>
@@ -202,25 +212,76 @@
     }).join("");
   }
 
+  function renderSegmentDetail() {
+    const box = $("#segmentDetail");
+    const seg = window.SEGMENTS.find((s) => s.id === state.selected);
+    if (!seg) {
+      box.innerHTML = `<h2 class="panel-title">Seqment kartı</h2>
+        <p class="detail-empty">Xəritədə və ya siyahıda seqment seçin — göstəricilər burada açılır.</p>`;
+      return;
+    }
+    const m = metrics(seg, state.level, state.horizon);
+    const rise = state.level > 0;
+    const presetBars = window.PRESETS.map((p) => ({ label: p.label, ...metrics(seg, p.level, state.horizon) }));
+    const maxArea = Math.max.apply(null, presetBars.map((b) => b.area)) || 1;
+
+    box.innerHTML = `
+      <h2 class="panel-title">Seqment kartı</h2>
+      <h3 class="detail-title">${seg.name}</h3>
+      <p class="detail-role">${seg.role}</p>
+      <p class="detail-issue">${seg.issue}</p>
+      <div class="detail-grid">
+        <div><span>${rise ? "Su altında" : "Quruda açılan"}</span><b>${fmt(m.area)} km²</b></div>
+        <div><span>Bina</span><b>${fmt(m.buildings)}</b></div>
+        <div><span>Yol</span><b>${fmt(m.roads)} km</b></div>
+        <div><span>Sulaq dəyişməsi</span><b>${m.wetland > 0 ? "+" : "−"}${fmt(Math.abs(m.wetland))} km²</b></div>
+      </div>
+      <div class="risk-row"><span>Risk indeksi</span><b style="color:${riskColor(m.risk)}">${m.risk}</b>
+        <span class="risk-name">${riskClass(m.risk)}</span></div>
+      <div class="risk-bar"><i style="width:${m.risk}%;background:${riskColor(m.risk)}"></i></div>
+      <p class="detail-sub">Ssenari müqayisəsi · ${window.HORIZONS[state.horizon].label}</p>
+      <div class="mini-bars">
+        ${presetBars
+          .map(
+            (b) => `<div class="mini-bar">
+              <span class="mini-k">${b.label}</span>
+              <span class="mini-track"><i style="width:${(b.area / maxArea) * 100}%;background:${riskColor(b.risk)}"></i></span>
+              <span class="mini-v">${b.area} km²</span>
+            </div>`
+          )
+          .join("")}
+      </div>`;
+  }
+
   function renderMapKpis() {
-    const t = totals();
-    const rise = window.SCENARIOS[state.scenario].mode === "rise";
+    const t = totals(state.level, state.horizon);
+    const rise = state.level > 0;
     $("#mapKpis").innerHTML = `
       <div class="map-kpi"><span>${rise ? "Su altında qalan" : "Quruda açılan"}</span><b>${fmt(t.area)} km²</b></div>
       <div class="map-kpi"><span>Təsirə düşən bina</span><b>${fmt(t.buildings)}</b></div>
       <div class="map-kpi"><span>Yol uzunluğu</span><b>${fmt(t.roads)} km</b></div>
-      <div class="map-kpi"><span>Sulaq sahə dəyişməsi</span><b>${t.wetland > 0 ? "−" : "+"}${fmt(Math.abs(t.wetland))} km²</b></div>`;
-    $("#scenarioHint").textContent =
-      window.SCENARIOS[state.scenario].hint + " · " + window.HORIZONS[state.horizon].label + " üfüqü";
+      <div class="map-kpi"><span>Sulaq sahə dəyişməsi</span><b>${t.wetland > 0 ? "+" : "−"}${fmt(Math.abs(t.wetland))} km²</b></div>`;
+    $("#scenarioHint").textContent = `${signed(state.level)} m · ${levelWord(state.level)} · ${
+      window.HORIZONS[state.horizon].label
+    } üfüqü`;
   }
 
-  function renderSwitches() {
-    $("#scenarioSwitch").innerHTML = Object.values(window.SCENARIOS)
-      .map((s) => `<button data-sc="${s.id}" class="${state.scenario === s.id ? "is-active" : ""}">${s.label}</button>`)
-      .join("");
+  function renderControls() {
+    $("#scenarioSwitch").innerHTML = window.PRESETS.map(
+      (p) =>
+        `<button data-level="${p.level}" class="${
+          Math.abs(state.level - p.level) < 0.05 ? "is-active" : ""
+        }">${p.label}</button>`
+    ).join("");
+
     $("#horizonSwitch").innerHTML = Object.values(window.HORIZONS)
       .map((h) => `<button data-hz="${h.id}" class="${state.horizon === h.id ? "is-active" : ""}">${h.label}</button>`)
       .join("");
+
+    const slider = $("#levelSlider");
+    slider.value = String(state.level);
+    $("#levelOut").textContent = signed(state.level) + " m";
+    slider.style.setProperty("--pct", ((state.level - slider.min) / (slider.max - slider.min)) * 100 + "%");
   }
 
   /* ---------------------------- charts ---------------------------- */
@@ -228,31 +289,36 @@
     const svg = $("#barChart");
     const W = 620, H = 320;
     const padL = 150, padR = 56, padT = 14, padB = 22;
-    const rows = window.SEGMENTS
-      .map((s) => ({ name: s.name, ...metrics(s, state.scenario, state.horizon) }))
-      .sort((a, b) => b.area - a.area);
+    const rows = window.SEGMENTS.map((s) => ({ id: s.id, name: s.name, ...metrics(s, state.level, state.horizon) })).sort(
+      (a, b) => b.area - a.area
+    );
     const max = Math.max.apply(null, rows.map((r) => r.area)) || 1;
     const rowH = (H - padT - padB) / rows.length;
 
-    const bars = rows.map((r, i) => {
-      const w = ((W - padL - padR) * r.area) / max;
-      const y = padT + i * rowH + rowH * 0.18;
-      const h = rowH * 0.64;
-      const color = riskColor(r.risk);
-      const label = r.name.length > 22 ? r.name.slice(0, 21) + "…" : r.name;
-      return `<g>
+    svg.innerHTML = rows
+      .map((r, i) => {
+        const w = ((W - padL - padR) * r.area) / max;
+        const y = padT + i * rowH + rowH * 0.18;
+        const h = rowH * 0.64;
+        const color = riskColor(r.risk);
+        const label = r.name.length > 22 ? r.name.slice(0, 21) + "…" : r.name;
+        return `<g class="bar-row" data-seg="${r.id}">
+        <title>${r.name}: ${r.area} km² · risk ${r.risk}</title>
         <text x="${padL - 10}" y="${y + h / 2 + 4}" text-anchor="end" fill="#93a9bb" font-size="10.5">${label}</text>
         <rect x="${padL}" y="${y}" width="${W - padL - padR}" height="${h}" rx="4" fill="rgba(255,255,255,0.04)"></rect>
         <rect x="${padL}" y="${y}" width="${Math.max(w, 2)}" height="${h}" rx="4" fill="${color}" opacity="0.85"></rect>
-        <text x="${padL + Math.max(w, 2) + 8}" y="${y + h / 2 + 4}" fill="#dbe8f2" font-size="10.5" font-variant-numeric="tabular-nums">${r.area} km²</text>
+        <text x="${padL + Math.max(w, 2) + 8}" y="${y + h / 2 + 4}" fill="#dbe8f2" font-size="10.5">${r.area} km²</text>
       </g>`;
-    }).join("");
+      })
+      .join("");
 
-    svg.innerHTML = bars;
-    const rise = window.SCENARIOS[state.scenario].mode === "rise";
+    $$(".bar-row", svg).forEach((row) => {
+      row.addEventListener("click", () => selectSegment(row.dataset.seg, false));
+    });
+
     $("#barSub").textContent =
-      (rise ? "Su altında qalan sahə, km²" : "Quruda açılan sahə, km²") +
-      " · " + window.SCENARIOS[state.scenario].label + " · " + window.HORIZONS[state.horizon].label;
+      (state.level > 0 ? "Su altında qalan sahə, km²" : "Quruda açılan sahə, km²") +
+      " · " + signed(state.level) + " m · " + window.HORIZONS[state.horizon].label;
   }
 
   function levelChart() {
@@ -288,11 +354,20 @@
       return `<path d="M ${px(last[0])} ${py(last[1])} Q ${mx} ${py((last[1] + p.value) / 2)} ${px(p.year)} ${py(p.value)}"
           fill="none" stroke="rgba(56,189,248,0.55)" stroke-width="1.6" stroke-dasharray="5 4"/>
         <circle cx="${px(p.year)}" cy="${py(p.value)}" r="3" fill="#38bdf8"/>
-        <text x="${px(p.year) + 7}" y="${py(p.value) + 3.5}" fill="#9dc2dc" font-size="9.5">${fmt(p.value, 1)} m</text>`;
+        <text x="${px(p.year) + 7}" y="${py(p.value) + 3.5}" fill="#9dc2dc" font-size="9.5">${num(p.value.toFixed(1))} m</text>`;
     }).join("");
 
     const stress = `<line x1="${padL}" x2="${W - padR}" y1="${py(1)}" y2="${py(1)}" stroke="rgba(251,191,36,0.45)" stroke-width="1.2" stroke-dasharray="2 5"/>
       <text x="${W - padR + 4}" y="${py(1) + 3.5}" fill="#fbbf24" font-size="9.5">+1 m stress</text>`;
+
+    const hover = series
+      .map(([y, v], i) => {
+        const next = series[i + 1];
+        const right = next ? px(next[0]) : px(y) + 16;
+        return `<rect class="hover-zone" x="${px(y)}" y="${padT}" width="${right - px(y)}" height="${H - padT - padB}"
+          data-year="${y}" data-level="${v}" fill="transparent"></rect>`;
+      })
+      .join("");
 
     svg.innerHTML = `
       ${grid}${xTicks}${stress}
@@ -300,8 +375,25 @@
       <path d="${line}" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
       ${proj}
       <circle cx="${px(last[0])}" cy="${py(last[1])}" r="3.4" fill="#38bdf8"/>
-      <text x="${px(last[0]) - 6}" y="${py(last[1]) + 14}" text-anchor="end" fill="#dbe8f2" font-size="9.5">2024 · ${fmt(last[1], 2)} m</text>
-      <text x="${padL}" y="${padT - 4}" fill="#6f879a" font-size="9.5">1977 bazisinə nisbətən, m</text>`;
+      <text x="${px(last[0]) - 6}" y="${py(last[1]) + 14}" text-anchor="end" fill="#dbe8f2" font-size="9.5">2024 · ${num(
+      last[1].toFixed(2)
+    )} m</text>
+      <text x="${padL}" y="${padT - 4}" fill="#6f879a" font-size="9.5">1977 bazisinə nisbətən, m</text>
+      ${hover}`;
+
+    const tip = $("#levelTip");
+    const host = tip.parentElement;
+    $$(".hover-zone", svg).forEach((zone) => {
+      zone.addEventListener("mouseenter", () => {
+        tip.hidden = false;
+        tip.innerHTML = `<b>${zone.dataset.year}</b> · ${num(Number(zone.dataset.level).toFixed(2))} m`;
+        const box = zone.getBoundingClientRect();
+        const hostBox = host.getBoundingClientRect();
+        tip.style.left = box.left - hostBox.left + box.width / 2 + "px";
+        tip.style.top = box.top - hostBox.top + 4 + "px";
+      });
+      zone.addEventListener("mouseleave", () => (tip.hidden = true));
+    });
 
     $("#levelFoot").innerHTML =
       "Bərk xətt: 1977–1995 qalxma və 1995–2024 enmə (MMAP 2024 göstəriciləri əsasında təxmini interpolyasiya). " +
@@ -309,74 +401,102 @@
   }
 
   function scenarioTable() {
-    const horizon = state.horizon;
-    const rows = Object.values(window.SCENARIOS).map((sc) => {
-      const t = window.SEGMENTS.reduce(
-        (acc, seg) => {
-          const m = metrics(seg, sc.id, horizon);
-          acc.area += m.area;
-          acc.bld += m.buildings;
-          acc.road += m.roads;
-          acc.wet += m.wetland;
-          return acc;
-        },
-        { area: 0, bld: 0, road: 0, wet: 0 }
-      );
-      const active = state.scenario === sc.id;
+    $("#scenBody").innerHTML = window.PRESETS.map((p) => {
+      const t = totals(p.level, state.horizon);
+      const active = Math.abs(state.level - p.level) < 0.05;
       return `<tr${active ? ' style="background:rgba(56,189,248,0.07)"' : ""}>
-        <td><b>${sc.label}</b>${active ? " · seçilmiş" : ""}</td>
-        <td>${sc.level > 0 ? "+" : "−"}${String(Math.abs(sc.level)).replace(".", ",")} m</td>
+        <td><b>${p.label}</b>${active ? " · seçilmiş" : ""}</td>
+        <td>${signed(p.level)} m</td>
         <td>${fmt(t.area)} km²</td>
-        <td>${fmt(t.bld)}</td>
-        <td>${fmt(t.road)}</td>
-        <td>${t.wet > 0 ? "−" : "+"}${fmt(Math.abs(t.wet))} km²</td>
+        <td>${fmt(t.buildings)}</td>
+        <td>${fmt(t.roads)}</td>
+        <td>${t.wetland > 0 ? "+" : "−"}${fmt(Math.abs(t.wetland))} km²</td>
       </tr>`;
     }).join("");
-    $("#scenBody").innerHTML = rows;
-    $("#scenSub").textContent = horizon + " üfüqü üzrə cəmlənmiş demo göstəricilər";
+    $("#scenSub").textContent = window.HORIZONS[state.horizon].label + " üfüqü üzrə cəmlənmiş demo göstəricilər";
+  }
+
+  /* ---------------------------- render ---------------------------- */
+  function renderDynamic() {
+    renderControls();
+    drawShapes();
+    renderSegmentList();
+    renderSegmentDetail();
+    renderMapKpis();
+    barChart();
+    scenarioTable();
+  }
+
+  function scheduleRender() {
+    if (rafId) return;
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      renderDynamic();
+    });
+  }
+
+  /* ---------------------------- reveal ---------------------------- */
+  function initReveal() {
+    if (!("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-in");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
+    );
+    $$(".card, .kpi, .fact, .practice, .callout").forEach((el) => {
+      el.classList.add("reveal");
+      io.observe(el);
+    });
   }
 
   /* ---------------------------- wiring ---------------------------- */
   function init() {
     fillTables();
-    renderSwitches();
-    renderSegmentList();
-    renderMapKpis();
-    barChart();
+    renderDynamic();
     levelChart();
-    scenarioTable();
+    initReveal();
 
     $$(".tab").forEach((t) => (t.onclick = () => (location.hash = "#" + t.dataset.view)));
     $$("[data-goto]").forEach((b) => (b.onclick = () => (location.hash = "#" + b.dataset.goto)));
 
+    $("#levelSlider").addEventListener("input", (e) => {
+      state.level = Number(e.target.value);
+      scheduleRender();
+    });
+
     $("#scenarioSwitch").onclick = (e) => {
-      const b = e.target.closest("button[data-sc]");
+      const b = e.target.closest("button[data-level]");
       if (!b) return;
-      state.scenario = b.dataset.sc;
-      renderSwitches();
-      drawShapes();
-      renderSegmentList();
-      renderMapKpis();
-      barChart();
-      scenarioTable();
+      state.level = Number(b.dataset.level);
+      renderDynamic();
     };
 
     $("#horizonSwitch").onclick = (e) => {
       const b = e.target.closest("button[data-hz]");
       if (!b) return;
       state.horizon = b.dataset.hz;
-      renderSwitches();
-      drawShapes();
-      renderSegmentList();
-      renderMapKpis();
-      barChart();
-      scenarioTable();
+      renderDynamic();
     };
 
     $("#segmentList").onclick = (e) => {
       const b = e.target.closest("button[data-seg]");
       if (b) selectSegment(b.dataset.seg, true);
     };
+
+    document.addEventListener("keydown", (e) => {
+      if (state.view !== "map") return;
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        e.preventDefault();
+        state.level = clamp(Number((state.level + (e.key === "ArrowRight" ? 0.1 : -0.1)).toFixed(1)), -2, 1);
+        scheduleRender();
+      }
+    });
 
     window.addEventListener("hashchange", () => show(location.hash.replace("#", "")));
     show(location.hash.replace("#", "") || "about");

@@ -52,8 +52,10 @@
     <div class="page-head">
       <div>
         <p class="eyebrow">Elmi tədqiqat layihəsi · 2027–2029</p>
-        <h1>Su səviyyəsi, sahil xətti və ekosistemlər üçün sübuta əsaslanan qərar sistemi</h1>
-        <p class="lede">Azərbaycanın Xəzər sahili üzrə ümumi skrininq və iki pilot sahədə ətraflı tədqiqat:
+        <h1 class="project-title">Xəzər dənizinin səviyyə dəyişməsi şəraitində Azərbaycan sahillərinin
+          müşahidəsi və adaptiv idarə olunması</h1>
+        <p class="lede"><b>Su səviyyəsi, sahil xətti və ekosistemlər üçün sübuta əsaslanan qərar sistemi.</b>
+          Azərbaycanın Xəzər sahili üzrə ümumi skrininq və iki pilot sahədə ətraflı tədqiqat:
           peyk və stansiya müşahidələri, sahə ölçmələri, səviyyə ssenariləri və adaptasiya variantları.</p>
       </div>
       <div class="page-head-actions">
@@ -98,7 +100,7 @@
             <tr><th>Əsas istiqamətlər</th><td>Peyk və stansiya müşahidələri; sahil və ekosistem dəyişməsi; yaşayış və infrastruktur riski; adaptasiya variantları</td></tr>
             <tr><th>Əsas məhsullar</th><td>Açıq metodika, risk xəritələri, ssenari atlası, adaptasiya yolları, siyasət arayışı, elmi məqalə</td></tr>
             <tr><th>Müraciətçi</th><td>Bakı Dövlət Universiteti, Coğrafi ekologiya kafedrası</td></tr>
-            <tr><th>Rəhbərlər</th><td>Şahnaz Amanova və Türkan Məmişova</td></tr>
+            <tr><th>Rəhbərlər</th><td>Türkan Məmişova və Şahnaz Amanova</td></tr>
           </tbody>
         </table>
       </article>
@@ -155,7 +157,10 @@
           <h2>Səviyyə sırası və ssenari zolağı</h2>
           <p class="sub">1977 bazisinə nisbətən, metr · sintetik demo</p>
         </header>
-        <div class="chart-wrap"><svg id="levelChart" viewBox="0 0 640 300" role="img" aria-label="Xəzər səviyyəsinin təxmini sırası və proqnoz zolağı"></svg></div>
+        <div class="chart-wrap chart-interactive">
+          <svg id="levelChart" viewBox="0 0 640 300" role="img" aria-label="Xəzər səviyyəsinin təxmini sırası və proqnoz zolağı"></svg>
+          <div class="chart-tip" id="levelTip" hidden></div>
+        </div>
         <footer class="card-foot" id="levelFoot"></footer>
       </article>
     </div>
@@ -187,7 +192,13 @@
       <div class="map-toolbar">
         <div class="control">
           <span class="control-k">Ssenari</span>
-          <div class="segmented" id="scenarioSwitch" role="group" aria-label="Səviyyə ssenarisi"></div>
+          <div class="segmented" id="scenarioSwitch" role="group" aria-label="Hazır səviyyə ssenarisi"></div>
+        </div>
+        <div class="control control-slider">
+          <span class="control-k">Səviyyə</span>
+          <input type="range" id="levelSlider" min="-2" max="1" step="0.1" value="-1.5"
+                 aria-label="Su səviyyəsinin dəyişməsi, metr" />
+          <output id="levelOut">−1,5 m</output>
         </div>
         <div class="control">
           <span class="control-k">Zaman üfüqü</span>
@@ -202,6 +213,10 @@
         <div class="panel-block">
           <h2 class="panel-title">Sahil seqmentləri</h2>
           <ul class="layer-list" id="segmentList"></ul>
+        </div>
+        <div class="panel-block" id="segmentDetail">
+          <h2 class="panel-title">Seqment kartı</h2>
+          <p class="detail-empty">Xəritədə və ya siyahıda seqment seçin — göstəricilər burada açılır.</p>
         </div>
         <div class="panel-block">
           <h2 class="panel-title">Legenda</h2>
