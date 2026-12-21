@@ -159,7 +159,7 @@
         <div class="map-toolbar">
           <button class="tool" id="btnResetView" title="Görünüşü sıfırla">⌖</button>
           <button class="tool" id="btnToggleDistricts" title="Rayon sərhədləri">▦</button>
-          <button class="tool" id="btnExportMap" title="Qatı PNG kimi yüklə">⭳</button>
+          <button class="tool" id="btnExportMap" title="Xəritə qatını PNG məlumatı kimi yüklə" aria-label="Xəritə qatını PNG məlumatı kimi yüklə">⭳</button>
         </div>
         <div class="map-stats" id="mapStats"></div>
         <div class="map-info is-hidden" id="mapInfo"></div>
@@ -181,9 +181,10 @@
           <option value="Qarabağ">Qarabağ</option>
           <option value="Şərqi Zəngəzur">Şərqi Zəngəzur</option>
         </select>
-        <button class="btn" id="btnExportCsv">CSV yüklə</button>
+        <button class="btn" id="btnExportCsv" title="CSV məlumat faylını yüklə">CSV məlumatını yüklə</button>
       </div>
     </div>
+    <p class="hint">CSV faylı məlumat faylıdır; proqram təminatı deyil. Şəxsi məlumat toplanmır.</p>
     <article class="card card-table">
       <div class="table-scroll">
         <table class="data-table" id="dataTable">
@@ -226,13 +227,14 @@
       <article class="card" id="planCard">
         <header class="card-head">
           <div><h2 id="planTitle">Tədbir planı</h2><p class="sub" id="planSub">Parametrləri seçib planı yaradın</p></div>
-          <button class="btn btn-ghost is-hidden" id="btnExportPlan">JSON yüklə</button>
+          <button class="btn btn-ghost is-hidden" id="btnExportPlan" title="Plan məlumatını JSON faylı kimi yüklə">Plan məlumatını yüklə</button>
         </header>
         <div id="planOutput" class="plan-output">
           <p class="empty">Plan hələ yaradılmayıb.</p>
         </div>
       </article>
     </div>
+    <p class="hint">JSON faylı plan məlumatıdır; proqram təminatı deyil.</p>
 
     <article class="card">
       <header class="card-head"><div><h2>Prioritet bərpa planı — bütün rayonlar</h2><p class="sub">Risk indeksi = deqradasiya dərəcəsi × sahə × ekoloji həssaslıq</p></div></header>
@@ -260,6 +262,7 @@
         <span>Sentinel-2 · Landsat 5/8/9 · ArcGIS</span>
         <span>2 iqtisadi rayon · 14 inzibati rayon · 16 184 km²</span>
       </div>
+      <p class="notice">Bu sayt müstəqil elmi-tədqiqat MVP nümayişidir və Bakı Dövlət Universitetinin rəsmi portalı deyil. Şəxsi məlumat toplamır, giriş və ya qeydiyyat tələb etmir. CSV, PNG və JSON faylları məlumat fayllarıdır (proqram təminatı deyil).</p>
     </div>
 
     <div class="grid-2">
@@ -360,6 +363,7 @@
 <footer class="site-foot">
   <span>GeoEcoMonitor · MVP prototip · BDU, Coğrafi ekologiya kafedrası</span>
   <span>Məlumat mənbələri: Sentinel-2 · Landsat · OSM</span>
+  <span class="notice-foot">Independent research MVP. Not an official Baku State University portal. No personal data is collected. CSV/PNG/JSON are data files, not software.</span>
 </footer>
 
 <div class="toast" id="toast"></div>

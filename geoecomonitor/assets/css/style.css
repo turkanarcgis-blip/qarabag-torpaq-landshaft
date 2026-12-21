@@ -434,3 +434,16 @@ input[type="range"]::-moz-range-thumb { width: 13px; height: 13px; border-radius
 }
 .district-tip::before { border-top-color: rgba(148, 178, 214, 0.22) !important; }
 .raster-layer { image-rendering: auto; }
+
+/* ---------- transparency notices ---------- */
+.notice {
+  border: 1px solid rgba(53, 214, 164, .35);
+  background: rgba(53, 214, 164, .07);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  margin: 12px 0 0;
+}
+.site-foot .notice-foot { flex-basis: 100%; color: var(--muted-2); font-size: 11px; }
