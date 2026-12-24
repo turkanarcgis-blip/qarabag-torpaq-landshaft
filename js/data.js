@@ -58,7 +58,7 @@ window.DISTRICTS = [
 window.INDICES = {
   ndvi: {
     label: "NDVI",
-    full: "Normallaşdırılmış Nisbi Bitki Örtüyü İndeksi",
+    full: "Normallaşdırılmış Fərq Bitki İndeksi",
     formula: "(NIR − RED) / (NIR + RED)",
     min: 0,
     max: 1,

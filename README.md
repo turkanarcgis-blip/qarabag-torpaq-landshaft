@@ -20,7 +20,7 @@ Versiyalar arasında keçid hər iki səhifənin yuxarı panelindədir.
 | 01 Layihə haqqında | Məqsəd, qısa məzmun, elmi baza, məsul təşkilat |
 | 02 Fəaliyyətlər | 4 iş paketi və metodoloji ardıcıllıq |
 | 03 Xəritə | Rayonlar üzrə deqradasiya, meyillilik və NDVI qatları (Leaflet) |
-| 04 İndekslər | NDVI, SAVI, NDMI, NDWI — 1990 və 2026 müqayisəsi |
+| 04 İndekslər | NDVI, SAVI, NDMI, NDWI, ΔNDVI — 1990 və 2026 müqayisəsi |
 | 05 Gözlənilən nəticələr | Tematik xəritələr, qiymətləndirmə, bərpa tədbirləri |
 
 ## Texniki qeydlər

@@ -226,7 +226,7 @@ const RISK_CLASSES = [
 
 export const LAYERS = [
   { key: 'ndvi26', name: 'NDVI — bitki örtüyü indeksi', short: 'NDVI', swatch: '#2f7d4f', tag: 'indeks',
-    desc: 'Sentinel-2 əsasında hesablanmış Normallaşdırılmış Nisbi Bitki Örtüyü İndeksi.' },
+    desc: 'Sentinel-2 əsasında hesablanmış NDVI (Normallaşdırılmış Fərq Bitki İndeksi).' },
   { key: 'dndvi', name: 'ΔNDVI — vegetasiya dəyişməsi', short: 'ΔNDVI', swatch: '#d73027', tag: 'overlay',
     desc: '1990 və 2026-cı illər NDVI fərqi; mənfi qiymətlər bitki örtüyünün azalmasını göstərir.' },
   { key: 'degradation', name: 'Torpaq deqradasiyası', short: 'Deqradasiya', swatch: '#ef8a48', tag: 'tematik',

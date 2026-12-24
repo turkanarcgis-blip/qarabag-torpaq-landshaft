@@ -155,7 +155,7 @@ export const MEASURES = {
   ],
   monitoring: [
     { name: 'Sentinel-2 əsasında rüblük monitorinq', cost: 45, term: 'daimi',
-      desc: 'Buludsuz kompozitlər üzrə NDVI, SAVI, NDMI, NDWI indekslərinin hesablanması.' },
+      desc: 'Buludsuz kompozitlər üzrə NDVI, SAVI, NDMI, NDWI və ΔNDVI indekslərinin hesablanması.' },
     { name: 'Torpaq kəsimləri və laboratoriya analizləri', cost: 320, term: 'illik',
       desc: 'Humus, pH, duz tərkibi və ağır metallar üzrə nəzarət ölçmələri.' },
   ],
